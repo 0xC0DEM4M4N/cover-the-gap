@@ -459,12 +459,11 @@ html[data-theme="dark"] .lp { color-scheme: dark; }
   background: linear-gradient(transparent 54%, var(--lp-hi) 54%, var(--lp-hi) 92%, transparent 92%);
   padding: 0 4px;
 }
+/* Dark: same half-height stroke as light, but a see-through band behind
+   yellow lettering, so it reads as highlighter rather than a solid block. */
 html[data-theme="dark"] .lp-hi {
-  background: var(--lp-hi);
-  color: #23263A;
-  border-radius: 3px;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+  color: var(--lp-hi);
+  background: linear-gradient(transparent 58%, rgba(255, 228, 92, 0.26) 58%, rgba(255, 228, 92, 0.26) 90%, transparent 90%);
 }
 .lp-link-hi {
   color: var(--lp-ink);
