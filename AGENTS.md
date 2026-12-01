@@ -2,15 +2,15 @@
 
 ## Project type
 
-Next.js 14 static export + Cloudflare Pages Functions. No Next.js API routes — all backend logic lives in `functions/`.
+Next.js 14 static export served by a Cloudflare Worker with static assets. No Next.js API routes — backend handlers live in `functions/` and are routed by `worker/index.js`.
 
 ## Key conventions
 
 - **Static export**: `next.config.js` uses `output: 'export'`. Always build with `STATIC_EXPORT=1 next build` before deploying.
-- **Pages Functions**: add new API endpoints under `functions/api/`. Shared server helpers go in `functions/_shared/` (underscore prefix prevents them from becoming routes).
-- **Auth**: Auth0. The client logs in via the Auth0 Universal Login page, then sends the ID token as a `Bearer` token in the `Authorization` header. Pages Functions validate the JWT with `verifyAuth0Token(request, env)` and resolve the user with `getOrCreateUser(env, sub, email)` from `functions/_shared/auth.js`.
+- **API handlers**: add new endpoints under `functions/api/` as `onRequest(context)` and register the route in `worker/index.js` (paths must also match `run_worker_first` in `wrangler.toml`). Shared server helpers go in `functions/_shared/`.
+- **Auth**: Auth0. The client logs in via the Auth0 Universal Login page, then sends the ID token as a `Bearer` token in the `Authorization` header. The handlers validate the JWT with `verifyAuth0Token(request, env)` and resolve the user with `getOrCreateUser(env, sub, email)` from `functions/_shared/auth.js`.
 - **Database**: Cloudflare D1 bound as `COVER_THE_GAP_DB`. Use parameterised queries only.
-- **Secrets**: store production secrets with `wrangler pages secret put`:
+- **Secrets**: store production secrets with `wrangler secret put`:
   - `AUTH0_DOMAIN` — Auth0 tenant domain (also set in `wrangler.toml` `[vars]`)
   - `AUTH0_AUDIENCE` — Auth0 API identifier (also set in `wrangler.toml` `[vars]`)
   - `ALLOWED_ORIGINS` — optional, comma-separated extra origins allowed to call the API from a browser (same-site calls never need it). CORS goes through `functions/_shared/origin.js`; never reflect arbitrary origins.

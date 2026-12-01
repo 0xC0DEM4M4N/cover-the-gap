@@ -15,7 +15,7 @@ export default function RootRedirect() {
       const code = lang.split('-')[0]
       if (locales.includes(code as Locale)) locale = code
     }
-    window.location.replace('/' + locale + '/')
+    window.location.replace('/' + locale)
   }, [])
 
   return null

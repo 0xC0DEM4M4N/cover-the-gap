@@ -56,9 +56,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
-        <link rel="alternate" hrefLang="en" href="/en/" />
-        <link rel="alternate" hrefLang="fr" href="/fr/" />
-        <link rel="alternate" hrefLang="x-default" href="/en/" />
+        <link rel="alternate" hrefLang="en" href="/en" />
+        <link rel="alternate" hrefLang="fr" href="/fr" />
+        <link rel="alternate" hrefLang="x-default" href="/en" />
         <meta name="keywords" content="Breeze, parents holiday planner, school holiday planner, camp planner, activity scheduler, childcare planner, holiday planner" />
       </head>
       <body className={`${inter.className} ${display.variable} bg-page dark:bg-page-dark text-primary dark:text-primary-dark min-h-screen`}>

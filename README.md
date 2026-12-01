@@ -18,8 +18,7 @@ A parent's holiday planner. Build a visual cover plan for school holidays, track
 
 - **Frontend**: [Next.js 14](https://nextjs.org/) (App Router, static export), [React 18](https://react.dev/), [TypeScript](https://www.typescriptlang.org/), [Tailwind CSS](https://tailwindcss.com/)
 - **Internationalisation**: [next-intl](https://next-intl-docs.vercel.app/) (English & French)
-- **Hosting**: [Cloudflare Pages](https://pages.cloudflare.com/)
-- **Serverless functions**: [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/)
+- **Hosting**: [Cloudflare Workers](https://developers.cloudflare.com/workers/) with [static assets](https://developers.cloudflare.com/workers/static-assets/): the static export in `out/` is served directly; `worker/index.js` handles `/store`, `/load` and `/api/*` using the handlers in `functions/`
 - **Database**: [Cloudflare D1](https://developers.cloudflare.com/d1/) (users, sessions, boards)
 - **Share storage**: [Cloudflare KV](https://developers.cloudflare.com/kv/) (encrypted share blobs)
 - **Auth**: [Auth0](https://auth0.com/) (free tier: 25,000 monthly active users)
@@ -29,63 +28,43 @@ A parent's holiday planner. Build a visual cover plan for school holidays, track
 ```bash
 npm install
 cp .env.example .env.local        # browser settings (Auth0, site URL)
-cp .dev.vars.example .dev.vars    # server settings for Pages Functions
-npm run dev        # Next.js dev server
+cp .dev.vars.example .dev.vars    # server settings for the Worker
+npm run dev        # Next.js dev server (pages only, no API)
+npm run preview    # build, then run the full site with the Worker on http://localhost:8787
 npm test           # unit tests (plan format, coverage and costs)
 npm run typecheck
 ```
 
-The app uses a static export, so the Cloudflare Pages Functions are only available when running `wrangler pages dev`.
-
-## Running Pages Functions locally
-
-Copy `.dev.vars.example` to `.dev.vars` (server side) and `.env.example` to `.env.local` (exposed to the browser), fill them in, then run:
-
-```bash
-npx wrangler pages dev out --compatibility-date=2026-05-03
-```
-
-You will need to build the static export first (`npm run build`) so the `out/` directory exists.
+`npm run preview` uses local copies of KV and D1. For the database tables locally, run the migrations once with `npx wrangler d1 execute cover-the-gap-db --local --file=./migrations/001_initial.sql` (and `002_auth0.sql`).
 
 ## Deployment
 
+The site is a Cloudflare **Worker** (`wrangler.toml` has `main` and `[assets]`). Workers Builds deploys it on every push to `main`: build command `npm run build`, deploy command `npx wrangler deploy`.
+
 ### One-time setup
 
-1. Create a Cloudflare D1 database:
-
-   ```bash
-   npx wrangler d1 create cover-the-gap-db
-   ```
-
-2. Copy the `[[d1_databases]]` snippet from the output into `wrangler.toml`.
-
-3. Apply the schema:
+1. D1 database and KV namespace: their IDs are in `wrangler.toml`. For a fresh account, create them with `npx wrangler d1 create cover-the-gap-db` and `npx wrangler kv namespace create CALENDAR_DATA`, put the IDs in `wrangler.toml`, then apply the schema:
 
    ```bash
    npx wrangler d1 execute cover-the-gap-db --remote --file=./migrations/001_initial.sql
+   npx wrangler d1 execute cover-the-gap-db --remote --file=./migrations/002_auth0.sql
    ```
 
-4. Create an Auth0 account and tenant. In the Auth0 dashboard:
-   - Create a new **Single Page Application**.
-   - Add the allowed callback URLs: `http://localhost:3000/auth/callback`, `http://localhost:8788/auth/callback`, and your production URL (e.g. `https://7f62cd9b.breeze-planner.pages.dev/auth/callback`).
-   - Create an **API** with the identifier `https://breeze-planner.pages.dev/api`.
-   - Under the API's **Machine to Machine Applications** tab, find your SPA application and toggle it **ON**, then authorize it. Without this step login will fail with an `invalid_request` error on the callback.
+2. Auth0: create a **Single Page Application** and an **API**. Add `http://localhost:3000/auth/callback`, `http://localhost:8787/auth/callback` and `https://<your-site>/auth/callback` to the allowed callback URLs, and the same origins to logout URLs and web origins. Under the API's **Machine to Machine Applications** tab, toggle your SPA **ON**, or login fails with `invalid_request`.
 
-5. Set the production secrets / vars:
+3. Server secrets (each prompts for the value):
 
    ```bash
-   npx wrangler pages secret put AUTH0_DOMAIN   # e.g. your-auth0-domain.us.auth0.com
-   npx wrangler pages secret put AUTH0_AUDIENCE # e.g. https://breeze-planner.pages.dev/api
+   npx wrangler secret put AUTH0_DOMAIN     # your-tenant.eu.auth0.com, no https://
+   npx wrangler secret put AUTH0_AUDIENCE   # the API identifier, exactly as in Auth0
    ```
 
-   Also update `wrangler.toml` `[vars]` with the same values, and set the build-time env vars `NEXT_PUBLIC_AUTH0_DOMAIN`, `NEXT_PUBLIC_AUTH0_CLIENT_ID`, and `NEXT_PUBLIC_AUTH0_AUDIENCE` in your Cloudflare Pages build settings.
+4. Build variables: in the dashboard, Workers & Pages → cover-the-gap → Settings → Build → Variables and secrets, add `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_AUTH0_DOMAIN`, `NEXT_PUBLIC_AUTH0_CLIENT_ID` and `NEXT_PUBLIC_AUTH0_AUDIENCE`. They are read by `next build`, not at runtime.
 
-### Build and deploy
+### Deploy by hand
 
 ```bash
-rm -rf out .next
-STATIC_EXPORT=1 next build
-npx wrangler pages deploy out --project-name=cover-the-gap --branch=main
+npm run deploy     # next build && wrangler deploy
 ```
 
 ## Data & privacy
@@ -101,7 +80,8 @@ npx wrangler pages deploy out --project-name=cover-the-gap --branch=main
 ```
 app/[locale]/          # Next.js pages (landing, calendar, boards, compare, settings, demo)
 components/            # React components
-functions/             # Cloudflare Pages Functions
+functions/             # API handlers (onRequest), routed by worker/index.js
+worker/index.js        # Worker entry: routes /store, /load, /api/* to functions/
   api/boards/          # Board CRUD endpoints (Auth0-protected)
   store.js, load.js    # Encrypted share links (KV)
   _shared/             # Shared server helpers (auth, allowed origins)

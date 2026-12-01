@@ -1,4 +1,4 @@
-# Copy to .dev.vars for `wrangler pages dev`. Server-side only.
+# Copy to .dev.vars for `npm run preview` (wrangler dev). Server-side only.
 AUTH0_DOMAIN=your-tenant.eu.auth0.com
 AUTH0_AUDIENCE=https://breeze-planner.pages.dev/api
 # Extra sites allowed to call the API from a browser (comma separated). Same-site calls never need this.

@@ -24,14 +24,14 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
     title: { absolute: title },
     description: h.metaDescription,
     alternates: {
-      canonical: `/${params.locale}/`,
-      languages: { en: '/en/', fr: '/fr/', 'x-default': '/en/' },
+      canonical: `/${params.locale}`,
+      languages: { en: '/en', fr: '/fr', 'x-default': '/en' },
     },
     openGraph: {
       title,
       description: h.metaDescription,
       type: 'website',
-      url: `/${params.locale}/`,
+      url: `/${params.locale}`,
       siteName: siteConfig.name,
       locale: params.locale === 'fr' ? 'fr_FR' : 'en_GB',
     },
@@ -63,7 +63,7 @@ export default function HomePage({ params }: { params: { locale: string } }) {
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
     name,
-    url: `${siteConfig.url}/${locale}/`,
+    url: `${siteConfig.url}/${locale}`,
     description: h.metaDescription,
     applicationCategory: 'LifestyleApplication',
     operatingSystem: 'Any',
@@ -90,7 +90,7 @@ export default function HomePage({ params }: { params: { locale: string } }) {
               {(['en', 'fr'] as const).map(code => (
                 <li key={code}>
                   <a
-                    href={`/${code}/`}
+                    href={`/${code}`}
                     lang={code}
                     hrefLang={code}
                     aria-current={code === locale ? 'page' : undefined}
