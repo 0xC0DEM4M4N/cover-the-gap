@@ -1,0 +1,13 @@
+name = "cover-the-gap"
+pages_build_output_dir = "out"
+compatibility_date = "2026-05-03"
+
+[[kv_namespaces]]
+binding = "CALENDAR_DATA"
+id = "0e2b7474c7a04811b8f8dcb5fdf42d83"
+
+[[d1_databases]]
+binding = "COVER_THE_GAP_DB"
+database_name = "cover-the-gap-db"
+database_id = "884868db-92bd-4099-8fc1-f3a5ae79dd75"
+

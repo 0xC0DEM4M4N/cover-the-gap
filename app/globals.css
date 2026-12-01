@@ -1,0 +1,517 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --accent: #FF7A59;
+  --accent-hover: #E85F3E;
+  --accent-muted: #FFD4C8;
+  --success: #2D9E6E;
+  --warning: #E0913A;
+  --danger: #d94f4f;
+  --bg-header: #12A0A0;
+  --bg-page: #FAF9F7;
+  --bg-card: #FFFFFF;
+  --text-primary: #2B3E35;
+  --text-secondary: #6B7F76;
+  --text-muted: #8A9A8F;
+  --border: #E8E3DB;
+  --today-outline: #000;
+  --compare-match-border: #111827;
+  --compare-gap-border: #111827;
+}
+
+html[data-theme="dark"] {
+  --bg-header: #0B6E6E;
+  --bg-page: #0F1612;
+  --bg-card: #1A2420;
+  --text-primary: #E8EEE9;
+  --text-secondary: #8A9A8F;
+  --text-muted: #6B7F76;
+  --border: #2A3F35;
+  --today-outline: #fff;
+  --compare-match-border: #f3f4f6;
+  --compare-gap-border: #f3f4f6;
+}
+
+*,
+*::before,
+*::after {
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease, box-shadow 0.2s ease;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Day cell styles used in calendar */
+.day-cell {
+  aspect-ratio: 1;
+  width: 100%;
+  min-height: 60px;
+  border: 0.5px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 16px;
+  background: var(--bg-card);
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+  padding: 3px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.day-cell:not(.blank):not(.locked):hover {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(212, 165, 116, 0.15);
+}
+
+.day-cell.blank {
+  background: transparent;
+  border: none;
+  cursor: default;
+}
+
+.day-cell.blank:hover {
+  box-shadow: none;
+}
+
+.day-cell.event-split {
+  justify-content: space-between;
+  padding: 4px 2px;
+}
+
+.day-cell.event-split .day-date {
+  flex: 0 0 auto;
+  font-size: 13px;
+}
+
+.day-cell.event-full {
+  gap: 1px;
+}
+
+.half-label {
+  font-size: 6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  line-height: 1.2;
+  text-align: center;
+  word-break: break-word;
+  padding: 0 1px;
+  position: relative;
+  z-index: 10;
+}
+
+.day-cell.today {
+  outline: 3px solid var(--today-outline);
+  outline-offset: -3px;
+}
+
+.day-cell.selected {
+  outline: 2px solid white;
+  outline-offset: -2px;
+  z-index: 10;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.3);
+}
+
+.day-date {
+  position: relative;
+  z-index: 10;
+  color: var(--text-primary);
+}
+
+.day-cell.locked .day-date {
+  color: white;
+}
+
+.day-cell.locked::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.day-cell.locked.bank::before {
+  background: #D85A30;
+}
+
+.day-cell.event-full .day-date,
+.day-cell.event-full .event-label,
+.day-cell.event-split .day-date,
+.day-cell.event-split .event-label {
+  position: relative;
+  z-index: 10;
+}
+
+.event-label {
+  font-size: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-top: 1px;
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.day-cell.locked .event-label {
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .day-cell {
+    font-size: 12px;
+    border-radius: 6px;
+  }
+  .day-cell.event-split .day-date {
+    font-size: 11px;
+  }
+  .half-label {
+    font-size: 5px;
+  }
+  .event-label {
+    font-size: 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .day-cell {
+    font-size: 10px;
+    border-radius: 4px;
+    aspect-ratio: auto;
+    min-height: 40px;
+    padding: 2px;
+  }
+  .day-cell.event-split .day-date {
+    font-size: 9px;
+  }
+  .half-label {
+    font-size: 4px;
+  }
+  .event-label {
+    font-size: 5px;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .calendar-card {
+    border: none;
+    padding: 0;
+    max-width: 100%;
+    margin: 0;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .day-cell {
+    break-inside: avoid;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .day-cell.today {
+    border-color: #333;
+  }
+}
+
+.today-ring {
+  outline: 3px solid var(--today-outline);
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+
+.day-cell.compare-match {
+  outline: 2px solid var(--compare-match-border);
+  outline-offset: -2px;
+  z-index: 5;
+}
+
+.day-cell.compare-gap {
+  outline: 2px dashed var(--compare-gap-border);
+  outline-offset: -2px;
+  z-index: 5;
+}
+
+.day-cell .compare-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.day-cell .compare-half.morning {
+  top: 0;
+  border-top: 2px solid var(--compare-match-border);
+  border-left: 2px solid var(--compare-match-border);
+  border-right: 2px solid var(--compare-match-border);
+  border-bottom: 1px solid var(--compare-match-border);
+  border-radius: 10px 10px 0 0;
+}
+
+.day-cell .compare-half.afternoon {
+  bottom: 0;
+  border-left: 2px solid var(--compare-match-border);
+  border-right: 2px solid var(--compare-match-border);
+  border-bottom: 2px solid var(--compare-match-border);
+  border-top: 1px solid var(--compare-match-border);
+  border-radius: 0 0 10px 10px;
+}
+
+.day-cell .compare-half.gap {
+  border-style: dashed;
+}
+
+/* ------------------------------------------------------------------
+   Planner design tokens (v2 screens). Light is the default; dark comes
+   from html[data-theme="dark"], set by ThemeProvider (which follows the
+   device setting until the person picks one).
+   ------------------------------------------------------------------ */
+:root {
+  --pl-bg: #ECE6DB;
+  --pl-surface: #FFFFFF;
+  --pl-ink: #16201F;
+  --pl-ink2: #3E4A48;
+  --pl-muted: #5B6664;
+  --pl-line: #E6E1D8;
+  --pl-field: #CFC8BC;
+  --pl-subtle: #F4F1EB;
+  --pl-off: #F2EEE7;
+  --pl-accent: #0F6B63;
+  --pl-on-accent: #FFFFFF;
+  --pl-gap-ink: #A8321A;
+  --pl-gap-bg: #FDECE6;
+  --pl-hatch: #F6CFC2;
+  --pl-gap-edge: #E59A84;
+  --pl-ok-ink: #0F6B63;
+  --pl-ok-bg: #E3F1EE;
+  --pl-glass: rgba(255, 255, 255, 0.62);
+  --pl-glass-edge: rgba(255, 255, 255, 0.85);
+  --pl-fade1: rgba(15, 107, 99, 0.26);
+  --pl-fade2: rgba(244, 167, 143, 0.40);
+  --pl-fade3: rgba(255, 200, 120, 0.30);
+  --pl-shadow: rgba(22, 32, 31, 0.22);
+  --pl-focus: #0F6B63;
+}
+
+html[data-theme="dark"] {
+  --pl-bg: #111819;
+  --pl-surface: #1A2324;
+  --pl-ink: #EEF2F1;
+  --pl-ink2: #CDD6D4;
+  --pl-muted: #A6B1AF;
+  --pl-line: #2E3A3B;
+  --pl-field: #455253;
+  --pl-subtle: #232E2F;
+  --pl-off: #161E1F;
+  --pl-accent: #5CCBBA;
+  --pl-on-accent: #04211D;
+  --pl-gap-ink: #FFA28C;
+  --pl-gap-bg: #3B201B;
+  --pl-hatch: #5C2C22;
+  --pl-gap-edge: #B85A44;
+  --pl-ok-ink: #5CCBBA;
+  --pl-ok-bg: #163632;
+  --pl-glass: rgba(30, 42, 43, 0.62);
+  --pl-glass-edge: rgba(255, 255, 255, 0.10);
+  --pl-fade1: rgba(92, 203, 186, 0.16);
+  --pl-fade2: rgba(255, 140, 110, 0.14);
+  --pl-fade3: rgba(92, 203, 186, 0.07);
+  --pl-shadow: rgba(0, 0, 0, 0.55);
+  --pl-focus: #8BE6D8;
+}
+
+.pl-page {
+  background:
+    radial-gradient(1200px 620px at -5% -10%, var(--pl-fade1), transparent 65%),
+    radial-gradient(1000px 620px at 105% -5%, var(--pl-fade2), transparent 65%),
+    radial-gradient(1400px 800px at 50% 115%, var(--pl-fade3), transparent 70%),
+    var(--pl-bg);
+  background-attachment: fixed;
+  color: var(--pl-ink);
+  color-scheme: light;
+}
+html[data-theme="dark"] .pl-page { color-scheme: dark; }
+
+.pl-card {
+  background: var(--pl-surface);
+  border-radius: 22px;
+  box-shadow: 0 1px 2px rgba(22, 32, 31, 0.05), 0 8px 16px -10px rgba(22, 32, 31, 0.10), 0 30px 50px -26px var(--pl-shadow);
+}
+.pl-glass {
+  background: var(--pl-glass);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: inset 0 1px 0 var(--pl-glass-edge), 0 2px 6px rgba(22, 32, 31, 0.05), 0 24px 40px -20px var(--pl-shadow);
+}
+.pl-glass-gap {
+  background: var(--pl-gap-bg);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: inset 0 1px 0 var(--pl-glass-edge), 0 2px 6px rgba(168, 50, 26, 0.08), 0 24px 40px -18px var(--pl-shadow);
+}
+.pl-hatch {
+  background: repeating-linear-gradient(135deg, var(--pl-gap-bg) 0 6px, var(--pl-hatch) 6px 12px);
+  box-shadow: inset 0 0 0 1px var(--pl-gap-edge);
+  color: var(--pl-gap-ink);
+}
+.pl-page :focus-visible {
+  outline: 3px solid var(--pl-focus);
+  outline-offset: 2px;
+}
+.pl-skip {
+  position: absolute; left: -9999px; top: 8px; z-index: 60;
+  padding: 10px 14px; border-radius: 10px; background: var(--pl-ink); color: var(--pl-bg); font-weight: 600;
+}
+.pl-skip:focus { left: 16px; }
+.font-display { font-family: var(--font-display), 'Inter', system-ui, sans-serif; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+@media print {
+  .pl-page { background: #fff !important; }
+  .pl-card, .pl-glass, .pl-glass-gap { box-shadow: none !important; border: 1px solid #ddd; }
+}
+
+/* ── Home page ("exercise book") ───────────────────────────────────────────
+   Paper, ink and highlighter colours for the landing page, with a dark
+   version. Post-its keep their paper colours and dark ink in both themes. */
+:root {
+  --lp-paper: #F4EEDF;
+  --lp-paper2: #FBF8F0;
+  --lp-ink: #23263A;
+  --lp-ink2: #4A4E63;
+  --lp-red: #B42F26;
+  --lp-grid: #DCE3E8;
+  --lp-rule: #C9D7E3;
+  --lp-margin: #E8A39D;
+  --lp-hi: #FFE45C;
+  --lp-chip: #FFFFFF;
+  --lp-band: #23263A;
+  --lp-band-ink: #F4EEDF;
+  --lp-band-dot: #3A3E57;
+  --lp-shadow: rgba(35, 38, 58, 0.45);
+}
+html[data-theme="dark"] {
+  --lp-paper: #171A28;
+  --lp-paper2: #1C2030;
+  --lp-ink: #EFE9DA;
+  --lp-ink2: #BDBACB;
+  --lp-red: #FF8E80;
+  --lp-grid: #242839;
+  --lp-rule: #2D3348;
+  --lp-margin: #7A3A36;
+  --lp-hi: #FFE45C;
+  --lp-chip: #23263A;
+  --lp-band: #0F111B;
+  --lp-band-ink: #EFE9DA;
+  --lp-band-dot: #22263A;
+  --lp-shadow: rgba(0, 0, 0, 0.6);
+}
+.lp {
+  background: var(--lp-paper);
+  color: var(--lp-ink);
+  font-family: var(--font-body), 'Inter', system-ui, sans-serif;
+  color-scheme: light;
+}
+html[data-theme="dark"] .lp { color-scheme: dark; }
+.lp :focus-visible { outline: 3px solid var(--lp-red); outline-offset: 3px; border-radius: 4px; }
+.lp-serif { font-family: var(--font-serif), Georgia, serif; font-weight: 400; }
+.lp-graph {
+  background-color: var(--lp-paper);
+  background-image: linear-gradient(var(--lp-grid) 1px, transparent 1px), linear-gradient(90deg, var(--lp-grid) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.lp-ruled {
+  background-color: var(--lp-paper2);
+  background-image: linear-gradient(transparent 31px, var(--lp-rule) 31px, var(--lp-rule) 32px);
+  background-size: 100% 32px;
+}
+.lp-dots {
+  background-color: var(--lp-band);
+  background-image: radial-gradient(var(--lp-band-dot) 1.4px, transparent 1.6px);
+  background-size: 14px 14px;
+  color: var(--lp-band-ink);
+}
+.lp-pinking {
+  height: 16px;
+  background:
+    linear-gradient(135deg, var(--lp-hi) 8px, transparent 0) 0 0 / 16px 16px repeat-x,
+    linear-gradient(225deg, var(--lp-hi) 8px, transparent 0) 0 0 / 16px 16px repeat-x;
+}
+/* Highlighter: the highlighted words always use dark ink so they stay readable on yellow. */
+.lp-hi {
+  background: linear-gradient(transparent 54%, var(--lp-hi) 54%, var(--lp-hi) 92%, transparent 92%);
+  padding: 0 4px;
+}
+html[data-theme="dark"] .lp-hi {
+  background: var(--lp-hi);
+  color: #23263A;
+  border-radius: 3px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.lp-link-hi {
+  color: var(--lp-ink);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 10px 4px;
+  background: linear-gradient(transparent 58%, var(--lp-hi) 58%, var(--lp-hi) 88%, transparent 88%);
+}
+.lp-link-hi:hover { text-decoration: underline; text-underline-offset: 4px; }
+html[data-theme="dark"] .lp-link-hi { background: none; text-decoration: underline; text-decoration-color: var(--lp-hi); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.lp-postit-btn {
+  display: inline-flex; align-items: center; min-height: 52px;
+  padding: 14px 24px;
+  background: linear-gradient(180deg, #FFF3A6, #FFE97A);
+  color: #23263A; text-decoration: none;
+  font-family: var(--font-serif), Georgia, serif; font-size: 19px;
+  border: 1px solid rgba(160, 130, 0, 0.22);
+  border-radius: 2px 2px 3px 16px / 2px 2px 3px 10px;
+  transform: rotate(-1deg);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06), 0 16px 16px -14px rgba(60, 45, 0, 0.5);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.lp-postit-btn:hover { transform: rotate(0deg) translateY(-2px); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06), 0 20px 18px -14px rgba(60, 45, 0, 0.55); }
+.lp-note {
+  position: relative; color: #23263A;
+  padding: 34px 28px 30px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05), 0 22px 22px -18px var(--lp-note-shadow, rgba(60, 45, 0, 0.45));
+}
+html[data-theme="dark"] .lp-note { --lp-note-shadow: rgba(0, 0, 0, 0.7); }
+.lp-pin {
+  position: absolute; top: 12px; left: 50%; width: 14px; height: 14px; margin-left: -7px;
+  border-radius: 50%; box-shadow: 0 3px 4px rgba(0, 0, 0, 0.3);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lp-postit-btn:hover { transform: rotate(-1deg); }
+}
+
+/* Shift-click selects several days; stop it selecting the text in between. */
+.pl-page button { -webkit-user-select: none; user-select: none; }
+
+/* Selected lane: a ring drawn on top of the blocks, flush with the edge.
+   A thin light line inside keeps it visible against any block colour. */
+.pl-selected-ring {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit;
+  box-shadow: inset 0 0 0 2.5px var(--pl-ink), inset 0 0 0 4px rgba(255, 255, 255, 0.75);
+}
+html[data-theme="dark"] .pl-selected-ring {
+  box-shadow: inset 0 0 0 2.5px var(--pl-ink), inset 0 0 0 4px rgba(0, 0, 0, 0.55);
+}
+.pl-lift { box-shadow: 0 12px 24px -12px var(--pl-shadow); }
