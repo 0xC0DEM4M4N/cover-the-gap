@@ -22,7 +22,7 @@ export async function onRequest(context) {
     return errorResponse('Unauthorized', 401, corsHeaders(request, env))
   }
 
-  if (!env.BREEZE_PLANNER_DB) {
+  if (!env.COVER_THE_GAP_DB) {
     return errorResponse('Database binding missing', 500, corsHeaders(request, env))
   }
 
@@ -33,7 +33,7 @@ export async function onRequest(context) {
 
   if (request.method === 'GET') {
     try {
-      const { results } = await env.BREEZE_PLANNER_DB.prepare(
+      const { results } = await env.COVER_THE_GAP_DB.prepare(
         'SELECT id, name, updated_at FROM boards WHERE user_id = ?1 ORDER BY updated_at DESC'
       ).bind(user.id).all()
 
@@ -68,7 +68,7 @@ export async function onRequest(context) {
       const now = new Date().toISOString()
       const boardId = generateId('brd')
 
-      await env.BREEZE_PLANNER_DB.prepare(
+      await env.COVER_THE_GAP_DB.prepare(
         `INSERT INTO boards (id, user_id, name, state_json, created_at, updated_at)
          VALUES (?1, ?2, ?3, ?4, ?5, ?6)
          ON CONFLICT(user_id, name) DO UPDATE SET
@@ -76,7 +76,7 @@ export async function onRequest(context) {
            updated_at = excluded.updated_at`
       ).bind(boardId, user.id, name, stateJson, now, now).run()
 
-      const board = await env.BREEZE_PLANNER_DB.prepare(
+      const board = await env.COVER_THE_GAP_DB.prepare(
         'SELECT id, name, updated_at FROM boards WHERE user_id = ?1 AND name = ?2'
       ).bind(user.id, name).first()
 

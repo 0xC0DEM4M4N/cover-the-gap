@@ -9,7 +9,7 @@ Next.js 14 static export + Cloudflare Pages Functions. No Next.js API routes —
 - **Static export**: `next.config.js` uses `output: 'export'`. Always build with `STATIC_EXPORT=1 next build` before deploying.
 - **Pages Functions**: add new API endpoints under `functions/api/`. Shared server helpers go in `functions/_shared/` (underscore prefix prevents them from becoming routes).
 - **Auth**: Auth0. The client logs in via the Auth0 Universal Login page, then sends the ID token as a `Bearer` token in the `Authorization` header. Pages Functions validate the JWT with `verifyAuth0Token(request, env)` and resolve the user with `getOrCreateUser(env, sub, email)` from `functions/_shared/auth.js`.
-- **Database**: Cloudflare D1 bound as `BREEZE_PLANNER_DB`. Use parameterised queries only.
+- **Database**: Cloudflare D1 bound as `COVER_THE_GAP_DB`. Use parameterised queries only.
 - **Secrets**: store production secrets with `wrangler pages secret put`:
   - `AUTH0_DOMAIN` — Auth0 tenant domain (also set in `wrangler.toml` `[vars]`)
   - `AUTH0_AUDIENCE` — Auth0 API identifier (also set in `wrangler.toml` `[vars]`)

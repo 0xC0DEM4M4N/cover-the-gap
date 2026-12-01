@@ -1,0 +1,73 @@
+# Changes from the original code
+
+## Clean-up and fixes
+
+**Removed**
+- Build output (`out/`, `.next/`), Wrangler cache, macOS files, `tsconfig.tsbuildinfo`.
+- The old static HTML version of the app (`index.html`, `calendar.html`, `settings.html` in the root).
+- `holibrolly-redirect/` (redirect site for the earlier name; keep it in its own repo if it's still deployed).
+- `functions/shorten.js`: an open URL-shortener proxy the app never called.
+- Google Analytics. The landing page promises "No cookies" and "No analytics", and GA sets cookies (which in the UK needs a consent banner). If you want stats, Cloudflare Web Analytics is cookie-free; update the privacy copy if you add it.
+- `.env.local` / `.dev.vars` were not copied. Use the new `.env.example` and `.dev.vars.example`.
+
+**Share links (`functions/store.js`, `functions/load.js`)**
+- Links now last about 13 months, and each open pushes the expiry back, so a plan shared in spring still works in summer. Existing links get the longer life the next time they're opened.
+- Only the site itself (plus `ALLOWED_ORIGINS`) can upload. Uploads must be valid encrypted data under ~200 KB.
+- Link ids are validated, and new ids are 12 characters (old 8-character links still load).
+
+**API (`functions/api/*`)**
+- CORS no longer echoes back any website's origin. Same-site calls work as before; add local dev origins with `ALLOWED_ORIGINS`.
+
+**Privacy**
+- The plan is no longer written into the address bar on every save. It stays in the browser (or your account), and the address bar is cleared once a shared plan has been saved locally. Old bookmarked links with a plan in them still open.
+- Copy updated to match ("your plan is saved in this browser and only leaves it when you share it"), in English and French.
+
+**Defaults and settings**
+- The starter plan no longer contains family names ("Franck Holiday", "Hannah Holiday"). It has neutral activities, and its dates are the coming summer instead of fixed 2026 dates.
+- New **Currency** setting (Settings → Country). Prices no longer switch to € just because the language is French. Older plans keep their previous behaviour until a currency is picked.
+- Canonical URL comes from `NEXT_PUBLIC_SITE_URL` (it pointed at breeze.com).
+- Removed a duplicate `categories` block in both translation files (the second one silently overrode the first).
+
+## New plan format (v2), in `lib/plan/`
+
+- `types.ts`: people (with an optional day of their own), a configurable day, timed bookings that can cover several children, and activities priced per day, session or hour, or free.
+- `migrate.ts`: `toPlanV2()` converts any v1 plan or share link without losing anything. Morning and afternoon split at the middle of the day (13:00 by default), and costs keep their v1 totals.
+- `coverage.ts`: gaps in minutes, back-to-back segments for drawing blocks, clashes, days to cover, costs per child and per activity, with filters by child and date range.
+- `plan.test.ts`: 14 tests, including the exact example week from the mockups (5 h 30 m uncovered, £336).
+
+One behaviour change: a day that is half school now counts as a day to plan (v1 counted it as half a day).
+
+## Checked
+- `npm run typecheck`, `npm test` (14 passing), `next lint` (only the existing hook-dependency warnings), and a full static build. The build was run with a stand-in for Google Fonts because this environment can't reach it; on your machine it will download Inter as normal.
+
+## Round 2: the screens on the new format
+
+**Planner (`/calendar`)**
+- Week view with blocks sized to the hours, one column per child, gaps hatched and labelled. Each child's column is a button that reads out the whole day for screen readers.
+- Month view (tiles with a bar per child and a gap or cost badge) and list view (week tables), plus a day view for phones with a strip of the week's days.
+- Day panel: every booking and gap with times. Fill a gap, add an activity with real start and end times for one or more children, copy it to other days that week, edit or remove bookings. Painting over existing bookings replaces just that time.
+- Stats: uncovered hours, total cost per child, this week or month, days to cover and bank holidays. The child chips filter everything.
+- Activities panel: search (when there are more than 6), "used in this view" with hours, everything else folded away.
+- Start screen: name, dates, hours to cover, children. Open a saved plan or a shared link, or try the example.
+- Save (named, plus your account when signed in), share (view-only or an editable copy; no unencrypted fallback any more), print.
+- Opening a shared link is read-only, with a "Keep my own copy" button. Editable links become your own copy on the first change.
+
+**Other pages**
+- Settings rebuilt with six sections: people (each child can have their own hours), plan and day length, activities and prices (per day, session or hour, or free, with colours), language and region (currency, bank holidays), display (light, dark or match my device), and account and data (sign in, saved plans, download everything, delete the plan).
+- Saved plans page shows uncovered hours and cost for each plan.
+- Compare works one child at a time through an adapter, so it carries on working unchanged.
+- The demo is the two-child example from the designs, and nothing in it is saved.
+
+**Light/dark and accessibility**
+- Design tokens for light and dark, following the device until someone chooses. Glass stat cards over a soft colour wash. Cards have no borders.
+- Block text colour is picked by measured contrast. Gaps never rely on colour. There's a visible focus outline, a skip link, 44px targets, labelled form fields, focus-trapped dialogs that close on Escape, and reduced motion is respected.
+
+**Removed**: the old planner components (`CalendarGrid`, `EventModal`, `Legend`, the old modals, `CalendarProvider`, `DemoProvider`, `useCalendar`, guided tour) and the `react-joyride` dependency. The guided tour targeted the old layout.
+
+**Checked**: 28 unit tests, typecheck, lint, a full build, and a headless-browser run through the demo (select, fill a gap, month, list, dark, phone), creating a plan with two children, reload persistence, settings, French, an old saved plan and an old share link.
+
+## Not done yet
+- Landing page redesign and the new name (the app still says Breeze in a few places; the planner header uses `planner.appName`).
+- A guided tour for the new layout, if you want one back.
+- Sharing with people (invites with view/edit rights in D1).
+- Rate limiting on `/store`: add a Cloudflare rate-limiting rule for `POST /store` in the dashboard (e.g. 20 per minute per IP).

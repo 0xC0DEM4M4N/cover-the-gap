@@ -4,7 +4,7 @@
  */
 export const siteConfig = {
   name: 'Covered',
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://breeze-planner.pages.dev').replace(/\/$/, ''),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://cover-the-gap.pages.dev').replace(/\/$/, ''),
   buyMeACoffeeUrl: 'https://buymeacoffee.com/hmr0001j',
   buyMeACoffeeId: 'hmr0001j',
 }

@@ -136,19 +136,19 @@ export async function getOrCreateUser(env, sub, email) {
   const normalizedEmail = normalizeEmail(email)
 
   // Find by Auth0 sub first.
-  let user = await env.BREEZE_PLANNER_DB.prepare(
+  let user = await env.COVER_THE_GAP_DB.prepare(
     'SELECT id, email FROM users WHERE auth0_sub = ?1'
   ).bind(sub).first()
 
   if (user) return user
 
   // Existing user with the same email — link Auth0 sub.
-  user = await env.BREEZE_PLANNER_DB.prepare(
+  user = await env.COVER_THE_GAP_DB.prepare(
     'SELECT id, email FROM users WHERE email = ?1'
   ).bind(normalizedEmail).first()
 
   if (user) {
-    await env.BREEZE_PLANNER_DB.prepare(
+    await env.COVER_THE_GAP_DB.prepare(
       'UPDATE users SET auth0_sub = ?1 WHERE id = ?2'
     ).bind(sub, user.id).run()
     return user
@@ -156,7 +156,7 @@ export async function getOrCreateUser(env, sub, email) {
 
   // Create new user.
   const id = generateId('usr')
-  await env.BREEZE_PLANNER_DB.prepare(
+  await env.COVER_THE_GAP_DB.prepare(
     'INSERT INTO users (id, email, auth0_sub, created_at) VALUES (?1, ?2, ?3, ?4)'
   ).bind(id, normalizedEmail, sub, new Date().toISOString()).run()
 

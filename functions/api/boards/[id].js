@@ -19,7 +19,7 @@ export async function onRequest(context) {
     return errorResponse('Unauthorized', 401, corsHeaders(request, env))
   }
 
-  if (!env.BREEZE_PLANNER_DB) {
+  if (!env.COVER_THE_GAP_DB) {
     return errorResponse('Database binding missing', 500, corsHeaders(request, env))
   }
 
@@ -30,7 +30,7 @@ export async function onRequest(context) {
 
   if (request.method === 'GET') {
     try {
-      const board = await env.BREEZE_PLANNER_DB.prepare(
+      const board = await env.COVER_THE_GAP_DB.prepare(
         'SELECT id, name, state_json, updated_at FROM boards WHERE id = ?1 AND user_id = ?2'
       ).bind(id, user.id).first()
 
@@ -54,7 +54,7 @@ export async function onRequest(context) {
 
   if (request.method === 'DELETE') {
     try {
-      const result = await env.BREEZE_PLANNER_DB.prepare(
+      const result = await env.COVER_THE_GAP_DB.prepare(
         'DELETE FROM boards WHERE id = ?1 AND user_id = ?2'
       ).bind(id, user.id).run()
 

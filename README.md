@@ -54,7 +54,7 @@ You will need to build the static export first (`npm run build`) so the `out/` d
 1. Create a Cloudflare D1 database:
 
    ```bash
-   npx wrangler d1 create breeze-planner-db
+   npx wrangler d1 create cover-the-gap-db
    ```
 
 2. Copy the `[[d1_databases]]` snippet from the output into `wrangler.toml`.
@@ -62,7 +62,7 @@ You will need to build the static export first (`npm run build`) so the `out/` d
 3. Apply the schema:
 
    ```bash
-   npx wrangler d1 execute breeze-planner-db --remote --file=./migrations/001_initial.sql
+   npx wrangler d1 execute cover-the-gap-db --remote --file=./migrations/001_initial.sql
    ```
 
 4. Create an Auth0 account and tenant. In the Auth0 dashboard:
@@ -85,7 +85,7 @@ You will need to build the static export first (`npm run build`) so the `out/` d
 ```bash
 rm -rf out .next
 STATIC_EXPORT=1 next build
-npx wrangler pages deploy out --project-name=breeze-planner --branch=main
+npx wrangler pages deploy out --project-name=cover-the-gap --branch=main
 ```
 
 ## Data & privacy
