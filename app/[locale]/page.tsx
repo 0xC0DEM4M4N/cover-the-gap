@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Nunito } from 'next/font/google'
+import { Fredoka, Shantell_Sans } from 'next/font/google'
 import BrandMark from '@/components/BrandMark'
 import HomeCta from '@/components/home/HomeCta'
 import ThemeSwitch from '@/components/home/ThemeSwitch'
@@ -12,7 +12,9 @@ import enMessages from '@/messages/en.json'
 import frMessages from '@/messages/fr.json'
 import '@/styles/home/home.css'
 
-const nunito = Nunito({ subsets: ['latin'], weight: ['400', '700', '800'], display: 'swap', variable: '--font-nunito' })
+// Fredoka for the page; Shantell Sans, a marker hand, only on the post-its.
+const fredoka = Fredoka({ subsets: ['latin'], weight: ['400', '600', '700'], display: 'swap', variable: '--font-fredoka' })
+const shantell = Shantell_Sans({ subsets: ['latin'], weight: ['400', '800'], display: 'swap', variable: '--font-shantell' })
 
 type Home = typeof enMessages.home
 const homeByLocale: Record<string, Home> = { en: enMessages.home, fr: frMessages.home as Home }
@@ -91,7 +93,7 @@ export default function HomePage({ params }: { params: { locale: string } }) {
   }
 
   return (
-    <div className={`hm ${nunito.variable}`}>
+    <div className={`hm ${fredoka.variable} ${shantell.variable}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <a href="#start" className="pl-skip">{h.skip}</a>
 

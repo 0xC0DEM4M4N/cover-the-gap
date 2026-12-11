@@ -6,7 +6,7 @@ html, body { overflow-x: clip; }
 .hm :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 .hm .hm-paper :focus-visible, .hm .hm-note :focus-visible { outline-color: var(--color-link); }
 .hm a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
-.hm h1, .hm h2, .hm h3 { margin: 0; font-family: var(--font-display); font-weight: 800; font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.04; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+.hm h1, .hm h2, .hm h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.04; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 .hm h1 { max-width: 20ch; font-size: var(--text-display); }
 .hm h2 { max-width: 30ch; font-size: var(--text-section); }
 .hm h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.2; }
