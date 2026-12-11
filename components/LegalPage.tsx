@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import BrandMark from '@/components/BrandMark'
-import { legalDocs } from '@/lib/legal/content'
+import { legalDocs, OPERATOR } from '@/lib/legal/content'
 import { LEGAL_EFFECTIVE, LEGAL_VERSION, subprocessors, type Locale } from '@/lib/legal/subprocessors'
 import { siteConfig } from '@/lib/site'
 
@@ -32,7 +32,7 @@ export default function LegalPage({ kind, locale }: { kind: 'privacy' | 'terms';
           {doc.sections.map(s => (
             <section key={s.heading} className="mt-10">
               <h2 className="m-0 font-display text-2xl font-bold">{s.heading}</h2>
-              {s.paragraphs?.map(p => <p key={p} className="mt-3 max-w-[65ch] text-[16px] leading-relaxed">{p}</p>)}
+              {s.paragraphs?.map(p => <p key={p} className="mt-3 max-w-[65ch] text-[16px] leading-relaxed">{withEmailLink(p)}</p>)}
               {s.list && (
                 <ul className="mt-3 flex max-w-[65ch] list-disc flex-col gap-2 pl-5 text-[16px] leading-relaxed">
                   {s.list.map(i => <li key={i}>{i}</li>)}
@@ -69,5 +69,13 @@ export default function LegalPage({ kind, locale }: { kind: 'privacy' | 'terms';
         </article>
       </main>
     </div>
+  )
+}
+
+/** Turns the contact address in a paragraph into a mailto link. */
+function withEmailLink(text: string) {
+  const parts = text.split(OPERATOR.email)
+  return parts.flatMap((part, i) =>
+    i === 0 ? [part] : [<a key={i} href={`mailto:${OPERATOR.email}`} className="underline underline-offset-2">{OPERATOR.email}</a>, part],
   )
 }

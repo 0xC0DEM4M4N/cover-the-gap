@@ -74,7 +74,7 @@ One behaviour change: a day that is half school now counts as a day to plan (v1 
 ## 11 December 2026: legal pages, standards fixes and the new home page
 
 **Legal and privacy**
-- New `/privacy` and `/terms` pages in English and French, linked from every footer (including 404, the sign-in screen and the language picker). The text is a **draft for legal review**: fill in `[YOUR NAME OR BUSINESS NAME]`, `[CONTACT EMAIL]` and `[COUNTRY]` in `lib/legal/content.ts`.
+- New `/privacy` and `/terms` pages in English and French, linked from every footer (including 404, the sign-in screen and the language picker). The text is a **draft for legal review**. Operator: Hannah Redmond, contact@hannahredmond.co.uk; governing law England and Wales.
 - The outside services list lives in one place, `lib/legal/subprocessors.ts` (Cloudflare, Auth0, Nager.Date, Wikimedia Commons). Update it in the same change whenever a service is added.
 - Removed the floating Buy Me a Coffee widget and the Flaticon stylesheet, so no third-party script or stylesheet loads on any page (the only outside requests are the home photo and, on plans, bank-holiday dates). The coffee link stays in the footer.
 - Birth-year check (18+) before the first sign-in, in `components/AgeGate.tsx`. It is per device and client-side; an under-age answer blocks sign-in on that device for 24 hours.

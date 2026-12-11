@@ -1,12 +1,13 @@
 /**
  * DRAFT legal text for Covered, written as a starting point and NOT legal
- * advice. Have a lawyer review it before launch, and fill in every
- * [PLACEHOLDER] (listed in PLACEHOLDERS below). The outside services come from
+ * advice. Have a lawyer review it before launch. The operator details below
+ * were filled in on 11 December 2026. The outside services come from
  * ./subprocessors.ts, so keep that list true.
  */
 import type { Locale } from './subprocessors'
 
-export const PLACEHOLDERS = ['[YOUR NAME OR BUSINESS NAME]', '[CONTACT EMAIL]', '[COUNTRY]'] as const
+/** Who runs the site, as named in both pages. */
+export const OPERATOR = { name: 'Hannah Redmond', email: 'contact@hannahredmond.co.uk' } as const
 
 export interface Section {
   heading: string
@@ -31,7 +32,7 @@ const privacy: Record<Locale, LegalDoc> = {
     intro: 'Covered is a holiday-cover planner for parents and carers. It is built to need as little of your data as possible: you can plan without an account, and your plan stays in your own browser unless you choose to share it or save it to an account.',
     updated: 'Effective {date} · version {version}',
     sections: [
-      { heading: 'Who runs Covered', paragraphs: ['Covered is run by [YOUR NAME OR BUSINESS NAME]. For anything about your data, email [CONTACT EMAIL].'] },
+      { heading: 'Who runs Covered', paragraphs: ['Covered is run by Hannah Redmond. For anything about your data, email contact@hannahredmond.co.uk.'] },
       {
         heading: 'What we keep, and where',
         list: [
@@ -46,7 +47,7 @@ const privacy: Record<Locale, LegalDoc> = {
       { heading: 'Services that see your data', paragraphs: ['These outside services process data for us. Each has its own privacy policy.'], services: true },
       { heading: 'Cookies and storage', paragraphs: ['Covered sets no advertising or analytics cookies. It uses your browser’s storage to keep your plan and settings, and, if you sign in, Auth0 stores what it needs to keep you signed in. All of this is needed for the planner to work, so there is nothing to opt in to. The coffee link in the footer simply opens Buy Me a Coffee’s own site.'] },
       { heading: 'How long we keep it', list: ['Plans and settings on your device: until you clear them (Settings › Account & data) or clear your browser.', 'Shared links: about 13 months after they were last opened.', 'Account data: until you delete your plans or ask us to close your account.'] },
-      { heading: 'Your rights', paragraphs: ['You can ask to see, correct, export or delete the data we hold about you, or object to how we use it. Email [CONTACT EMAIL] and we will reply within one month. You can also complain to your data protection authority (in the UK, the ICO; in France, the CNIL).'] },
+      { heading: 'Your rights', paragraphs: ['You can ask to see, correct, export or delete the data we hold about you, or object to how we use it. Email contact@hannahredmond.co.uk and we will reply within one month. You can also complain to your data protection authority (in the UK, the ICO; in France, the CNIL).'] },
       { heading: 'Changes', paragraphs: ['If this policy changes, we will update the date and version above, and tell signed-in users of any important change.'] },
     ],
   },
@@ -56,7 +57,7 @@ const privacy: Record<Locale, LegalDoc> = {
     intro: 'Covered est un planning de garde pour les vacances, pensé pour les parents. Il utilise le moins de données possible : vous pouvez planifier sans compte, et votre planning reste dans votre navigateur, sauf si vous choisissez de le partager ou de l’enregistrer dans un compte.',
     updated: 'En vigueur le {date} · version {version}',
     sections: [
-      { heading: 'Qui gère Covered', paragraphs: ['Covered est géré par [YOUR NAME OR BUSINESS NAME]. Pour toute question sur vos données, écrivez à [CONTACT EMAIL].'] },
+      { heading: 'Qui gère Covered', paragraphs: ['Covered est géré par Hannah Redmond. Pour toute question sur vos données, écrivez à contact@hannahredmond.co.uk.'] },
       {
         heading: 'Ce que nous conservons, et où',
         list: [
@@ -71,7 +72,7 @@ const privacy: Record<Locale, LegalDoc> = {
       { heading: 'Les services qui voient vos données', paragraphs: ['Ces services externes traitent des données pour nous. Chacun a sa propre politique de confidentialité.'], services: true },
       { heading: 'Cookies et stockage', paragraphs: ['Covered ne dépose aucun cookie publicitaire ni de mesure d’audience. Il utilise le stockage de votre navigateur pour conserver votre planning et vos réglages et, si vous vous connectez, Auth0 conserve ce qui est nécessaire pour vous garder connecté. Tout cela est indispensable au fonctionnement du planning : il n’y a donc rien à accepter. Le lien « café » du pied de page ouvre simplement le site de Buy Me a Coffee.'] },
       { heading: 'Durée de conservation', list: ['Plannings et réglages sur votre appareil : jusqu’à ce que vous les effaciez (Réglages › Compte et données) ou vidiez votre navigateur.', 'Liens partagés : environ 13 mois après leur dernière ouverture.', 'Données du compte : jusqu’à ce que vous supprimiez vos plannings ou nous demandiez de fermer votre compte.'] },
-      { heading: 'Vos droits', paragraphs: ['Vous pouvez demander à consulter, corriger, exporter ou supprimer vos données, ou vous opposer à leur utilisation. Écrivez à [CONTACT EMAIL] : nous répondrons sous un mois. Vous pouvez aussi saisir l’autorité de protection des données (en France, la CNIL ; au Royaume-Uni, l’ICO).'] },
+      { heading: 'Vos droits', paragraphs: ['Vous pouvez demander à consulter, corriger, exporter ou supprimer vos données, ou vous opposer à leur utilisation. Écrivez à contact@hannahredmond.co.uk : nous répondrons sous un mois. Vous pouvez aussi saisir l’autorité de protection des données (en France, la CNIL ; au Royaume-Uni, l’ICO).'] },
       { heading: 'Modifications', paragraphs: ['Si cette politique change, nous mettrons à jour la date et la version ci-dessus, et préviendrons les utilisateurs connectés de tout changement important.'] },
     ],
   },
@@ -84,7 +85,7 @@ const terms: Record<Locale, LegalDoc> = {
     intro: 'These terms cover your use of Covered. By using it you agree to them. If you don’t agree, please don’t use it.',
     updated: 'Effective {date} · version {version}',
     sections: [
-      { heading: 'Who we are', paragraphs: ['Covered is run by [YOUR NAME OR BUSINESS NAME]. Contact: [CONTACT EMAIL].'] },
+      { heading: 'Who we are', paragraphs: ['Covered is run by Hannah Redmond. Contact: contact@hannahredmond.co.uk.'] },
       { heading: 'The service', paragraphs: ['Covered is a free planner for working out childcare cover during school holidays. You can use it without an account. We may change, pause or stop features, and will try to give notice of anything that affects saved plans.'] },
       { heading: 'Accounts', paragraphs: ['Accounts are optional and only for people aged 18 or over. Keep your sign-in details to yourself; you are responsible for what happens under your account.'] },
       { heading: 'Your plans', paragraphs: ['Your plans are yours. You give us permission to store and show them only so the service can work for you, for example to keep a shared link or a saved plan. Plans saved only in your browser can be lost if your browser storage is cleared, so keep a shared link or an account copy of anything important.'] },
@@ -95,7 +96,7 @@ const terms: Record<Locale, LegalDoc> = {
       },
       { heading: 'If something goes wrong', paragraphs: ['Covered is provided as it is. We work to keep it accurate and available, but we can’t promise it will always be either, and it doesn’t replace checking bookings with the camps and people involved. As far as the law allows, we are not liable for indirect losses, and our total liability is limited to £100. Nothing here limits liability that cannot be limited by law.'] },
       { heading: 'Ending use', paragraphs: ['You can stop using Covered at any time and delete your data as described in the privacy policy. We may suspend an account or remove a shared link that breaks these terms.'] },
-      { heading: 'Changes and law', paragraphs: ['We may update these terms; the date and version above will change, and signed-in users will be told about important changes. These terms are governed by the law of [COUNTRY].'] },
+      { heading: 'Changes and law', paragraphs: ['We may update these terms; the date and version above will change, and signed-in users will be told about important changes. These terms are governed by the law of England and Wales, and the courts of England and Wales have jurisdiction. If you live elsewhere, you keep any protections your local consumer law gives you.'] },
     ],
   },
   fr: {
@@ -104,7 +105,7 @@ const terms: Record<Locale, LegalDoc> = {
     intro: 'Ces conditions encadrent votre utilisation de Covered. En l’utilisant, vous les acceptez. Si vous n’êtes pas d’accord, merci de ne pas l’utiliser.',
     updated: 'En vigueur le {date} · version {version}',
     sections: [
-      { heading: 'Qui nous sommes', paragraphs: ['Covered est géré par [YOUR NAME OR BUSINESS NAME]. Contact : [CONTACT EMAIL].'] },
+      { heading: 'Qui nous sommes', paragraphs: ['Covered est géré par Hannah Redmond. Contact : contact@hannahredmond.co.uk.'] },
       { heading: 'Le service', paragraphs: ['Covered est un planning gratuit pour organiser la garde des enfants pendant les vacances scolaires. Vous pouvez l’utiliser sans compte. Nous pouvons modifier, suspendre ou arrêter des fonctions, et tâcherons de prévenir de tout ce qui touche aux plannings enregistrés.'] },
       { heading: 'Comptes', paragraphs: ['Les comptes sont facultatifs et réservés aux personnes de 18 ans ou plus. Gardez vos identifiants pour vous : vous êtes responsable de ce qui se passe sur votre compte.'] },
       { heading: 'Vos plannings', paragraphs: ['Vos plannings vous appartiennent. Vous nous autorisez à les stocker et les afficher uniquement pour faire fonctionner le service, par exemple pour conserver un lien partagé ou un planning enregistré. Un planning gardé seulement dans votre navigateur peut être perdu si son stockage est vidé : gardez un lien partagé ou une copie dans un compte pour ce qui compte.'] },
@@ -115,7 +116,7 @@ const terms: Record<Locale, LegalDoc> = {
       },
       { heading: 'En cas de problème', paragraphs: ['Covered est fourni tel quel. Nous faisons en sorte qu’il soit exact et disponible, sans pouvoir le garantir en permanence, et il ne remplace pas la vérification des réservations auprès des stages et des personnes concernées. Dans la mesure permise par la loi, nous ne sommes pas responsables des pertes indirectes et notre responsabilité totale est limitée à 100 €. Rien ici ne limite une responsabilité que la loi ne permet pas de limiter.'] },
       { heading: 'Arrêter d’utiliser Covered', paragraphs: ['Vous pouvez arrêter à tout moment et supprimer vos données comme décrit dans la politique de confidentialité. Nous pouvons suspendre un compte ou supprimer un lien partagé qui enfreint ces conditions.'] },
-      { heading: 'Modifications et droit applicable', paragraphs: ['Nous pouvons mettre à jour ces conditions ; la date et la version ci-dessus changeront, et les utilisateurs connectés seront prévenus des changements importants. Ces conditions sont régies par le droit de [COUNTRY].'] },
+      { heading: 'Modifications et droit applicable', paragraphs: ['Nous pouvons mettre à jour ces conditions ; la date et la version ci-dessus changeront, et les utilisateurs connectés seront prévenus des changements importants. Ces conditions sont régies par le droit de l’Angleterre et du pays de Galles, et les tribunaux d’Angleterre et du pays de Galles sont compétents. Si vous résidez ailleurs, vous conservez les protections que vous accorde le droit de la consommation de votre pays.'] },
     ],
   },
 }
