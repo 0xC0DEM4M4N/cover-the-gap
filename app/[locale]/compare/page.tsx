@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { useTheme } from '@/components/ThemeProvider'
 import { useAuth } from '@/components/AuthProvider'
 import AuthButton from '@/components/AuthButton'
+import { Icon } from '@/components/planner/ui'
 import LocaleSwitcher from '@/components/LocaleSwitcher'
 import BrandMark from '@/components/BrandMark'
 import ReadOnlyCalendarGrid from '@/components/ReadOnlyCalendarGrid'
@@ -193,6 +194,7 @@ function ComparePageInner() {
 
   return (
     <div className="min-h-screen bg-page dark:bg-page-dark text-primary dark:text-primary-dark font-sans">
+      <a href="#main" className="pl-skip">{ct('skipToContent')}</a>
       <header className="bg-gradient-to-br from-header to-header-dark text-white no-print">
         <div className="max-w-7xl mx-auto px-6 py-6">
           <div className="flex flex-col sm:flex-row sm:justify-between gap-4">
@@ -227,9 +229,9 @@ function ComparePageInner() {
         </div>
       </header>
 
-      <main className="max-w-7xl mx-auto px-6 py-8">
+      <main id="main" tabIndex={-1} className="max-w-7xl mx-auto px-6 py-8 outline-none">
         {loading ? (
-          <div className="text-center py-16 text-muted dark:text-muted-dark">{ct('loading')}</div>
+          <div className="text-center py-16 text-pl-muted">{ct('loading')}</div>
         ) : loadError ? (
           <div className="bg-rose-50 dark:bg-rose-900/20 border border-rose-200 dark:border-rose-800 rounded-xl p-4 text-sm text-rose-700 dark:text-rose-300">
             {loadError}
@@ -237,13 +239,13 @@ function ComparePageInner() {
         ) : boards.length === 0 ? (
           <div className="text-center py-16 bg-card dark:bg-card-dark border border-border dark:border-border-dark rounded-xl">
             <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-teal-100 dark:bg-teal-900/30 flex items-center justify-center">
-              <i className="fi fi-rr-folder text-2xl text-teal-600 dark:text-teal-400"></i>
+              <Icon name="folder" size={28} className="text-teal-600 dark:text-teal-400" />
             </div>
             <h2 className="text-lg font-medium text-primary dark:text-primary-dark mb-2">{t('needTwoBoards')}</h2>
-            <p className="text-sm text-muted dark:text-muted-dark mb-6 max-w-sm mx-auto">{t('needTwoBoardsDesc')}</p>
+            <p className="text-sm text-pl-muted mb-6 max-w-sm mx-auto">{t('needTwoBoardsDesc')}</p>
             <Link
               href={`/${locale}/calendar?new`}
-              className="inline-block px-5 py-2.5 rounded-lg text-sm font-medium cursor-pointer transition-all bg-accent text-white border-none hover:bg-accent-hover no-underline"
+              className="inline-block px-5 py-2.5 rounded-lg text-sm font-medium cursor-pointer transition-colors bg-pl-accent text-pl-onaccent border-none hover:brightness-110 no-underline"
             >
               {ct('createNew')}
             </Link>
@@ -283,7 +285,7 @@ function ComparePageInner() {
               <div className="mb-4">
                 <div className="flex items-center gap-2 mb-2">
                   <label className="text-sm font-medium text-primary dark:text-primary-dark">{t('boardBLabel')}</label>
-                  <label className="flex items-center gap-1.5 text-xs text-muted dark:text-muted-dark cursor-pointer ml-auto">
+                  <label className="flex items-center gap-1.5 text-xs text-pl-muted cursor-pointer ml-auto">
                     <input
                       type="checkbox"
                       className="w-3.5 h-3.5 rounded border-border dark:border-border-dark"
@@ -353,7 +355,7 @@ function ComparePageInner() {
               </div>
 
               <button
-                className="px-5 py-2.5 rounded-lg text-sm font-medium font-sans cursor-pointer transition-all bg-accent text-white border-none hover:bg-accent-hover disabled:opacity-60"
+                className="px-5 py-2.5 rounded-lg text-sm font-medium font-sans cursor-pointer transition-colors bg-pl-accent text-pl-onaccent border-none hover:brightness-110 disabled:opacity-60"
                 onClick={handleCompare}
                 disabled={!canCompare}
               >
@@ -371,9 +373,9 @@ function ComparePageInner() {
               <>
                 {comparison.message === 'noOverlap' ? (
                   <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-5 text-center">
-                    <i className="fi fi-rr-info text-amber-600 dark:text-amber-400 text-2xl mb-2"></i>
+                    <Icon name="info" size={28} className="mx-auto mb-2 text-amber-600 dark:text-amber-400" />
                     <h2 className="text-lg font-semibold text-primary dark:text-primary-dark mb-1">{t('noOverlapTitle')}</h2>
-                    <p className="text-sm text-muted dark:text-muted-dark">{t('noOverlapDesc')}</p>
+                    <p className="text-sm text-pl-muted">{t('noOverlapDesc')}</p>
                   </div>
                 ) : (
                   <>
@@ -391,24 +393,24 @@ function ComparePageInner() {
                     <div className="border-t border-border dark:border-border-dark pt-8">
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-4">
                         <h2 className="text-lg font-semibold text-primary dark:text-primary-dark flex items-center gap-2">
-                          <i className="fi fi-rr-intersection text-accent"></i>
+                          <Icon name="compare" size={18} className="text-accent" />
                           {t('comparisonTitle')}
                         </h2>
                         <div className="flex items-center gap-2">
-                          <span className="text-xs text-muted dark:text-muted-dark">
+                          <span className="text-xs text-pl-muted">
                             {new Date(comparison.overlapStart + 'T12:00:00').toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                             {' — '}
                             {new Date(comparison.overlapEnd + 'T12:00:00').toLocaleDateString(locale === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}
                           </span>
                           <div className="flex items-center bg-page dark:bg-page-dark rounded-lg p-0.5 border border-border dark:border-border-dark">
                             <button
-                              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${viewMode === 'calendar' ? 'bg-card dark:bg-card-dark text-primary dark:text-primary-dark shadow-sm' : 'text-muted dark:text-muted-dark hover:text-primary dark:hover:text-primary-dark'}`}
+                              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${viewMode === 'calendar' ? 'bg-card dark:bg-card-dark text-primary dark:text-primary-dark shadow-sm' : 'text-pl-muted hover:text-primary dark:hover:text-primary-dark'}`}
                               onClick={() => setViewMode('calendar')}
                             >
                               {t('viewCalendar')}
                             </button>
                             <button
-                              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${viewMode === 'list' ? 'bg-card dark:bg-card-dark text-primary dark:text-primary-dark shadow-sm' : 'text-muted dark:text-muted-dark hover:text-primary dark:hover:text-primary-dark'}`}
+                              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors ${viewMode === 'list' ? 'bg-card dark:bg-card-dark text-primary dark:text-primary-dark shadow-sm' : 'text-pl-muted hover:text-primary dark:hover:text-primary-dark'}`}
                               onClick={() => setViewMode('list')}
                             >
                               {t('viewList')}
@@ -419,7 +421,7 @@ function ComparePageInner() {
 
                       {viewMode === 'calendar' && (
                         <>
-                          <div className="flex flex-wrap items-center gap-4 mb-4 text-xs text-muted dark:text-muted-dark">
+                          <div className="flex flex-wrap items-center gap-4 mb-4 text-xs text-pl-muted">
                             <span className="flex items-center gap-1.5">
                               <span className="inline-block w-4 h-4 rounded border-2 border-teal-600 dark:border-teal-400" />
                               {t('legendMatch')}

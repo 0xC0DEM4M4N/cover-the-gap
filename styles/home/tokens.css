@@ -1,0 +1,68 @@
+/* Covered home page tokens (Idea C: paper on a linen desk). Scoped to .hm so the
+   planner keeps its own system. Hum's scale and paper; linen ground; ink pills. */
+.hm {
+  color-scheme: light;
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-sm: 0.875rem; --text-md: 1.0625rem; --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.3125rem);
+  --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.5625rem); --text-section: clamp(2.25rem, 2.5vw + 1rem, 3.25rem);
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --dur-micro: 120ms; --dur-short: 200ms;
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px;
+  --z-raised: 10; --z-note: 20;
+
+  --color-desk: oklch(87.5% 0.017 85);
+  --color-desk-ink: oklch(24% 0.022 270);
+  --color-desk-muted: oklch(36% 0.016 265);
+  --color-thread: oklch(45% 0.03 80 / 0.08);
+  --color-vignette: oklch(35% 0.03 80 / 0.22);
+  --color-paper: oklch(97.2% 0.012 95);
+  --color-paper-2: oklch(94.5% 0.016 95);
+  --color-ink: oklch(24% 0.022 270);
+  --color-ink-2: oklch(33% 0.022 270);
+  --color-muted: oklch(44% 0.016 265);
+  --color-rule: oklch(86% 0.014 90);
+  --color-card: oklch(99.4% 0.003 95);
+  --color-link: oklch(48% 0.17 258);
+  --color-focus: oklch(50% 0.18 258);
+  --color-primary: oklch(24% 0.022 270); --color-primary-hover: oklch(33% 0.026 270); --color-primary-ink: oklch(97.5% 0.02 95);
+  --color-band: oklch(24% 0.022 270); --color-band-ink: oklch(96.5% 0.014 95); --color-band-muted: oklch(84% 0.016 95);
+  --color-band-tick: oklch(87% 0.175 96);
+  --color-scrim: oklch(18% 0.02 270 / 0.62); --color-scrim-0: oklch(18% 0.02 270 / 0);
+  --color-on-photo: oklch(97.5% 0.02 85);
+  --color-sun-1: oklch(83% 0.11 70); --color-sun-2: oklch(58% 0.08 70);
+  --color-note-ink: oklch(24% 0.022 270);
+  --color-note-yellow: oklch(95.5% 0.1 102); --color-note-yellow-2: oklch(91.5% 0.12 98);
+  --color-note-pink: oklch(93% 0.045 10); --color-note-pink-2: oklch(89.5% 0.06 10);
+  --color-note-blue: oklch(94% 0.035 236); --color-note-blue-2: oklch(90.5% 0.05 236);
+  --color-pin-1: oklch(62% 0.19 28); --color-pin-1b: oklch(75% 0.14 28);
+  --color-pin-2: oklch(50% 0.17 258); --color-pin-2b: oklch(70% 0.12 258);
+  --color-pin-3: oklch(55% 0.12 155); --color-pin-3b: oklch(78% 0.1 155);
+  --color-fringe: oklch(99% 0.008 95);
+  --shadow-sheet: drop-shadow(0 0 1px oklch(99% 0.01 90 / 0.5)) drop-shadow(0 2px 2px oklch(20% 0.02 270 / 0.22)) drop-shadow(0 20px 26px oklch(20% 0.02 270 / 0.28));
+  --shadow-note: 0 1px 1px oklch(20% 0.02 270 / 0.06), 0 22px 22px -18px oklch(30% 0.06 80 / 0.5);
+  --shadow-pin: 0 3px 4px oklch(15% 0.02 270 / 0.3);
+  --shadow-btn: 0 10px 20px -10px oklch(20% 0.02 270 / 0.6);
+
+  --font-display: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --font-body: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --radius-card: 22px; --radius-shot: 14px; --radius-pill: 999px;
+  --tracking-display: -0.03em;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  --fibre: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .22' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .26 0 0 0 0 .14 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+/* Dark: the same paper on a dark table. Sheets, post-its and screenshots keep
+   their own colours (they are objects); only the desk and what sits on it change. */
+html[data-theme="dark"] .hm {
+  color-scheme: dark;
+  --color-desk: oklch(25% 0.012 262);
+  --color-desk-ink: oklch(95% 0.012 90);
+  --color-desk-muted: oklch(82% 0.012 90);
+  --color-thread: oklch(85% 0.02 80 / 0.045);
+  --color-vignette: oklch(5% 0.01 262 / 0.55);
+  --color-focus: oklch(78% 0.13 258);
+  --color-band: oklch(33% 0.024 268); --color-band-muted: oklch(86% 0.014 95);
+  --shadow-sheet: drop-shadow(0 0 1px oklch(99% 0.01 90 / 0.35)) drop-shadow(0 2px 2px oklch(5% 0.01 262 / 0.5)) drop-shadow(0 22px 28px oklch(5% 0.01 262 / 0.6));
+  --shadow-note: 0 1px 1px oklch(5% 0.01 262 / 0.3), 0 22px 22px -18px oklch(5% 0.01 262 / 0.75);
+}

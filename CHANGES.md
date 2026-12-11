@@ -67,7 +67,26 @@ One behaviour change: a day that is half school now counts as a day to plan (v1 
 **Checked**: 28 unit tests, typecheck, lint, a full build, and a headless-browser run through the demo (select, fill a gap, month, list, dark, phone), creating a plan with two children, reload persistence, settings, French, an old saved plan and an old share link.
 
 ## Not done yet
-- Landing page redesign and the new name (the app still says Breeze in a few places; the planner header uses `planner.appName`).
 - A guided tour for the new layout, if you want one back.
 - Sharing with people (invites with view/edit rights in D1).
 - Rate limiting on `/store`: add a Cloudflare rate-limiting rule for `POST /store` in the dashboard (e.g. 20 per minute per IP).
+
+## 11 December 2026: legal pages, standards fixes and the new home page
+
+**Legal and privacy**
+- New `/privacy` and `/terms` pages in English and French, linked from every footer (including 404, the sign-in screen and the language picker). The text is a **draft for legal review**: fill in `[YOUR NAME OR BUSINESS NAME]`, `[CONTACT EMAIL]` and `[COUNTRY]` in `lib/legal/content.ts`.
+- The outside services list lives in one place, `lib/legal/subprocessors.ts` (Cloudflare, Auth0, Nager.Date, Wikimedia Commons). Update it in the same change whenever a service is added.
+- Removed the floating Buy Me a Coffee widget and the Flaticon stylesheet, so no third-party script or stylesheet loads on any page (the only outside requests are the home photo and, on plans, bank-holiday dates). The coffee link stays in the footer.
+- Birth-year check (18+) before the first sign-in, in `components/AgeGate.tsx`. It is per device and client-side; an under-age answer blocks sign-in on that device for 24 hours.
+
+**Search and sharing**
+- Every page has its own title, description and canonical, with English/French alternates (`lib/seo.ts`). App pages are `noindex`; home, the example, privacy and terms are indexed.
+- New sharing image (`app/opengraph-image.png`). "Breeze" is gone from all copy.
+
+**Accessibility**
+- Activity colours now always reach 4.5:1 for their text (tested), the week view's time labels are full strength, and the compare page uses the planner's colours.
+- Skip links on saved plans and compare. The example plan's banner is now a labelled region.
+
+**Home page (Idea C from the design board)**
+- Torn paper on a linen desk: the menu is printed on the hero sheet, the real week sits under it with two post-its, then three steps, the month view, privacy and a photo band. Light and dark, English and French, with phone captures on phones.
+- Font is Nunito. Real screenshots are in `public/home/en|fr/`. The closing photograph is hotlinked from Wikimedia Commons and credited in the footer; swap in your own photo when you have one.

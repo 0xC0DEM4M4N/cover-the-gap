@@ -31,15 +31,16 @@
     "no": "Non",
     "language": "Langue",
     "backToHome": "Retour à l'accueil",
-    "appName": "Breeze",
+    "appName": "Covered",
     "loading": "Chargement…",
     "sending": "Envoi…",
     "syncing": "Synchronisation…",
     "error": "Une erreur s'est produite",
-    "importBoard": "Enregistrer une copie"
+    "importBoard": "Enregistrer une copie",
+    "skipToContent": "Aller au contenu"
   },
   "calendar": {
-    "title": "Breeze",
+    "title": "Covered",
     "lastUpdated": "Dernière mise à jour : ",
     "editCoverPeriod": "Modifier la période de couverture",
     "weekends": "Week-ends",
@@ -67,10 +68,10 @@
     "applyToSelected": "Appliquer aux {count, plural, =1 {jour sélectionné} other {jours sélectionnés}}",
     "legendHint": "Sélectionnez un ou plusieurs jours et choisissez une catégorie pour commencer à remplir le calendrier",
     "importFromUrl": "Importer depuis une URL",
-    "importFromUrlDesc": "Collez un lien de partage Breeze pour importer un tableau.",
+    "importFromUrlDesc": "Collez un lien de partage Covered pour importer un tableau.",
     "importUrlPlaceholder": "https://breeze-planner.pages.dev/en/calendar#s:...",
     "importButton": "Importer",
-    "importFailed": "Impossible de charger ce lien. Assurez-vous qu'il s'agit d'un lien de partage Breeze valide.",
+    "importFailed": "Impossible de charger ce lien. Assurez-vous qu'il s'agit d'un lien de partage Covered valide.",
     "importNameRequired": "Entrez un nom de tableau avant d'importer.",
     "importSuccess": "Tableau importé. Donnez-lui un nom et enregistrez-le."
   },
@@ -101,12 +102,12 @@
     "account": "Compte",
     "accountDesc": "Connectez-vous pour sauvegarder vos tableaux et y accéder depuis n'importe quel appareil.",
     "tier": "Formule",
-    "lightBreeze": "Light Breeze",
-    "fullBreeze": "Full Breeze",
+    "lightBreeze": "Sur cet appareil",
+    "fullBreeze": "Votre compte",
     "lightBreezeDesc": "Vos tableaux sont enregistrés localement dans ce navigateur.",
     "fullBreezeDesc": "Vos tableaux sont sauvegardés dans votre compte et disponibles sur tous vos appareils.",
-    "upgradeToFullBreeze": "Passer à Full Breeze",
-    "signedInBenefits": "Avantages Full Breeze",
+    "upgradeToFullBreeze": "Enregistrer dans votre compte",
+    "signedInBenefits": "Avec un compte",
     "signedInAs": "Connecté en tant que {email}",
     "syncLocalToCloud": "Sauvegarder les tableaux locaux dans le compte",
     "syncSuccess": "Tableaux sauvegardés avec succès.",
@@ -130,7 +131,7 @@
     "boardALabel": "Tableau A",
     "boardBLabel": "Tableau B",
     "useSharedLink": "Utiliser un lien partagé",
-    "linkPlaceholder": "Collez un lien partagé Breeze",
+    "linkPlaceholder": "Collez un lien partagé Covered",
     "sharedBoard": "Tableau partagé",
     "local": "local",
     "cloud": "cloud",
@@ -140,7 +141,7 @@
     "selectBoardA": "Veuillez d'abord sélectionner votre tableau.",
     "selectBoardB": "Veuillez sélectionner le deuxième tableau.",
     "pasteLink": "Veuillez coller un lien partagé.",
-    "invalidLink": "Impossible de charger ce lien partagé. Assurez-vous qu'il s'agit d'un lien Breeze valide.",
+    "invalidLink": "Impossible de charger ce lien partagé. Assurez-vous qu'il s'agit d'un lien Covered valide.",
     "selectDifferent": "Veuillez sélectionner deux tableaux différents.",
     "needTwoBoards": "Deux tableaux nécessaires",
     "needTwoBoardsDesc": "Enregistrez au moins deux tableaux avant de pouvoir les comparer.",
@@ -172,8 +173,8 @@
     "deleteMessage": "Êtes-vous sûr de vouloir supprimer \"{name}\" ? Cette action est irréversible.",
     "cloudBoards": "Tableaux en ligne",
     "noCloudBoards": "Aucun tableau enregistré dans votre compte.",
-    "syncAcrossDevices": "Full Breeze",
-    "signInToSync": "Connectez-vous pour passer à Full Breeze et enregistrer des tableaux dans votre compte. Accédez-y depuis n'importe quel appareil ou navigateur.",
+    "syncAcrossDevices": "Votre compte",
+    "signInToSync": "Connectez-vous pour enregistrer vos plannings dans votre compte et les ouvrir sur n'importe quel appareil ou navigateur.",
     "localBoards": "Tableaux locaux",
     "compare": "Comparer",
     "deleteCloudTitle": "Supprimer le tableau en ligne",
@@ -194,7 +195,7 @@
       "saveFailed": "Échec de l'enregistrement"
     },
     "auth": {
-      "title": "Se connecter à Breeze",
+      "title": "Se connecter à Covered",
       "desc": "Saisissez votre email et nous vous enverrons un lien magique pour vous connecter. Aucun mot de passe requis.",
       "emailPlaceholder": "vous@exemple.com",
       "sendLink": "Envoyer le lien magique",
@@ -217,12 +218,12 @@
       "email": "Email",
       "whatsapp": "WhatsApp",
       "sms": "SMS",
-      "fallbackTitle": "Breeze",
-      "emailSubject": "{title} — Breeze",
-      "emailBody": "Voici mon plan Breeze :\n\n{url}\n\nPartagé via Breeze",
-      "whatsappText": "{title} — Breeze\n\n{url}",
-      "smsText": "{title} - Breeze : {url}",
-      "clipboardText": "{title} — Breeze\n\n{url}"
+      "fallbackTitle": "Covered",
+      "emailSubject": "{title} — Covered",
+      "emailBody": "Voici mon plan Covered :\n\n{url}\n\nPartagé via Covered",
+      "whatsappText": "{title} — Covered\n\n{url}",
+      "smsText": "{title} - Covered : {url}",
+      "clipboardText": "{title} — Covered\n\n{url}"
     },
     "dateEdit": {
       "title": "Modifier la période de couverture",
@@ -290,11 +291,33 @@
     "NZ": "Nouvelle-Zélande"
   },
   "seo": {
-    "title": "Breeze — Planner Vacances pour Parents",
-    "description": "Un planner pour parents, pour chaque vacances, par tous les temps. Organisez camps, clubs et calme avec Breeze.",
-    "ogTitle": "Breeze",
-    "ogDescription": "Un planner pour parents, pour chaque vacances, par tous les temps. Camps, clubs et calme — tout en un seul endroit.",
-    "keywords": "Breeze, planner vacances parents, planificateur vacances scolaires, planificateur de camps, planificateur d'activités, planning de garde, planner familial"
+    "title": "Covered · Planning des vacances scolaires pour parents",
+    "description": "Organisez la garde des enfants pendant les vacances, heure par heure et enfant par enfant. Repérez chaque trou et le coût des stages, clubs et coups de main.",
+    "ogTitle": "Covered",
+    "ogDescription": "Organisez la garde des vacances heure par heure pour chaque enfant, avec chaque trou et son coût.",
+    "keywords": "planning vacances scolaires, garde enfants vacances, stages vacances, parents qui travaillent",
+    "pages": {
+      "calendar": {
+        "title": "Votre planning des vacances",
+        "description": "Votre planning des vacances scolaires : la journée de chaque enfant heure par heure, les réservations, chaque trou visible et le coût total."
+      },
+      "demo": {
+        "title": "Exemple de planning",
+        "description": "Un exemple de planning des vacances pour deux enfants : stages, grands-parents et jours de congé réservés, avec les trous et le coût de la semaine calculés."
+      },
+      "boards": {
+        "title": "Plannings enregistrés",
+        "description": "Vos plannings de vacances enregistrés dans ce navigateur ou votre compte : ouvrez-en un, voyez ses heures non couvertes et son coût, ou comparez-en deux."
+      },
+      "settings": {
+        "title": "Réglages",
+        "description": "Les réglages de votre planning : les enfants et leurs horaires, les dates et la durée de la journée, les activités et tarifs, la langue, la région et le compte."
+      },
+      "compare": {
+        "title": "Comparer des plannings",
+        "description": "Comparez deux plannings de vacances côte à côte pour voir les jours couverts dans les deux, ceux qui ont des trous, et la différence de coût."
+      }
+    }
   },
   "categories": {
     "cat_sch": "École",
@@ -600,32 +623,14 @@
       "toLight": "Passer au thème clair",
       "home": "Accueil {name}"
     },
-    "eyebrow": "Vacances scolaires · planning",
-    "heroTitle": "Chaque jour des vacances,",
-    "heroTitleHi": "couvert.",
+    "heroTitle": "Chaque jour des vacances, couvert.",
     "heroText": "Prévoyez stages, clubs et coups de main de la famille, heure par heure et pour chaque enfant. Repérez les trous avant qu'ils ne vous surprennent, et sachez ce que tout cela va coûter.",
     "ctaStart": "Créer un planning, c'est gratuit",
     "ctaOpen": "Ouvrir votre planning",
-    "ctaExample": "ou voir un exemple",
+    "ctaExample": "Voir un exemple",
     "noSignup": "Sans inscription. Votre planning reste dans ce navigateur jusqu'à ce que vous choisissiez de le synchroniser.",
-    "preview": {
-      "title": "Vacances d'été · semaine 1",
-      "hours": "08:00–18:00",
-      "uncovered": "Non couvert cette semaine",
-      "cost": "Cette semaine",
-      "camp": "Stage",
-      "gran": "Mamie",
-      "swim": "Piscine",
-      "dad": "Papa en congé",
-      "gap": "Trou",
-      "gapKey": "Non couvert",
-      "maya": "Maya",
-      "leo": "Léo",
-      "summary": "Semaine d'exemple pour {a} et {b} : {uncovered} reste à couvrir, et la semaine coûte {cost}."
-    },
     "how": {
-      "title": "Trois étapes.",
-      "titleRed": "Une soirée, à peu près.",
+      "title": "Trois étapes, une soirée à peu près.",
       "steps": [
         {
           "title": "Fixez les dates et votre journée",
@@ -642,9 +647,7 @@
       ]
     },
     "why": {
-      "before": "Votre agenda montre des événements. Ici, vous voyez ce qui",
-      "word": "n'est pas",
-      "after": "couvert."
+      "title": "Votre agenda montre des événements. Ici, vous voyez ce qui n'est pas couvert."
     },
     "notes": {
       "gapsTitle": "Les trous au quart d'heure près",
@@ -666,11 +669,19 @@
         "Pas de pub, pas de pistage",
         "Liens partagés chiffrés",
         "Vos données, à emporter ou à supprimer"
-      ]
+      ],
+      "link": "Lire la politique de confidentialité"
     },
     "final": {
       "title": "Six semaines d'été. Bouclées avant le coucher.",
       "text": "Marche aussi pour la Toussaint, Noël, Pâques et les journées pédagogiques surprises."
+    },
+    "shots": {
+      "week": "Une semaine du planning pour Maya et Léo : stage, Mamie et piscine remplissent la plupart des jours, et les heures sans solution sont marquées comme des trous.",
+      "start": "La création d'un planning : les dates des vacances, chaque enfant et les heures où il vous faut une solution.",
+      "day": "Une journée pour un enfant : stage de 9 h à 15 h, puis Mamie, avec le coût de la journée.",
+      "share": "Le menu de partage : un lien en lecture seule ou une copie modifiable.",
+      "month": "Le mois entier pour deux enfants, avec la couverture de chaque jour et les trous."
     }
   },
   "footer": {
@@ -682,6 +693,19 @@
     "coffee": "Offrez-moi un café",
     "coffeeLabel": "Offrez-moi un café (s'ouvre dans un nouvel onglet)",
     "otherLang": "English",
-    "otherLangCode": "en"
+    "otherLangCode": "en",
+    "terms": "Conditions",
+    "photo": "Photographie :"
+  },
+  "age": {
+    "title": "Avant de vous connecter",
+    "question": "En quelle année êtes-vous né(e) ?",
+    "hint": "Les comptes Covered sont réservés aux parents et aux personnes qui gardent des enfants, âgés de {age} ans ou plus. Nous vérifions seulement l'année, sans la conserver.",
+    "continue": "Continuer",
+    "cancel": "Annuler",
+    "invalid": "Saisissez une année à quatre chiffres, par exemple 1985.",
+    "blockedTitle": "Désolé, vous ne pouvez pas créer de compte",
+    "blocked": "Les comptes Covered sont réservés aux personnes de {age} ans ou plus. Vous pouvez quand même planifier sans compte : votre planning reste dans ce navigateur.",
+    "close": "Fermer"
   }
 }

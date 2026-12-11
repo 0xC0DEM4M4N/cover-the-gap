@@ -37,7 +37,7 @@ html[data-theme="dark"] {
 *,
 *::before,
 *::after {
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease, box-shadow 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.15s ease;
 }
 
 body {
@@ -52,7 +52,7 @@ body {
   border: 0.5px solid var(--border);
   border-radius: 10px;
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   position: relative;
   overflow: hidden;
   display: flex;
@@ -386,119 +386,6 @@ html[data-theme="dark"] .pl-page { color-scheme: dark; }
 @media print {
   .pl-page { background: #fff !important; }
   .pl-card, .pl-glass, .pl-glass-gap { box-shadow: none !important; border: 1px solid #ddd; }
-}
-
-/* ── Home page ("exercise book") ───────────────────────────────────────────
-   Paper, ink and highlighter colours for the landing page, with a dark
-   version. Post-its keep their paper colours and dark ink in both themes. */
-:root {
-  --lp-paper: #F4EEDF;
-  --lp-paper2: #FBF8F0;
-  --lp-ink: #23263A;
-  --lp-ink2: #4A4E63;
-  --lp-red: #B42F26;
-  --lp-grid: #DCE3E8;
-  --lp-rule: #C9D7E3;
-  --lp-margin: #E8A39D;
-  --lp-hi: #FFE45C;
-  --lp-chip: #FFFFFF;
-  --lp-band: #23263A;
-  --lp-band-ink: #F4EEDF;
-  --lp-band-dot: #3A3E57;
-  --lp-shadow: rgba(35, 38, 58, 0.45);
-}
-html[data-theme="dark"] {
-  --lp-paper: #171A28;
-  --lp-paper2: #1C2030;
-  --lp-ink: #EFE9DA;
-  --lp-ink2: #BDBACB;
-  --lp-red: #FF8E80;
-  --lp-grid: #242839;
-  --lp-rule: #2D3348;
-  --lp-margin: #7A3A36;
-  --lp-hi: #FFE45C;
-  --lp-chip: #23263A;
-  --lp-band: #0F111B;
-  --lp-band-ink: #EFE9DA;
-  --lp-band-dot: #22263A;
-  --lp-shadow: rgba(0, 0, 0, 0.6);
-}
-.lp {
-  background: var(--lp-paper);
-  color: var(--lp-ink);
-  font-family: var(--font-body), 'Inter', system-ui, sans-serif;
-  color-scheme: light;
-}
-html[data-theme="dark"] .lp { color-scheme: dark; }
-.lp :focus-visible { outline: 3px solid var(--lp-red); outline-offset: 3px; border-radius: 4px; }
-.lp-serif { font-family: var(--font-serif), Georgia, serif; font-weight: 400; }
-.lp-graph {
-  background-color: var(--lp-paper);
-  background-image: linear-gradient(var(--lp-grid) 1px, transparent 1px), linear-gradient(90deg, var(--lp-grid) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-.lp-ruled {
-  background-color: var(--lp-paper2);
-  background-image: linear-gradient(transparent 31px, var(--lp-rule) 31px, var(--lp-rule) 32px);
-  background-size: 100% 32px;
-}
-.lp-dots {
-  background-color: var(--lp-band);
-  background-image: radial-gradient(var(--lp-band-dot) 1.4px, transparent 1.6px);
-  background-size: 14px 14px;
-  color: var(--lp-band-ink);
-}
-.lp-pinking {
-  height: 16px;
-  background:
-    linear-gradient(135deg, var(--lp-hi) 8px, transparent 0) 0 0 / 16px 16px repeat-x,
-    linear-gradient(225deg, var(--lp-hi) 8px, transparent 0) 0 0 / 16px 16px repeat-x;
-}
-/* Highlighter: the highlighted words always use dark ink so they stay readable on yellow. */
-.lp-hi {
-  background: linear-gradient(transparent 54%, var(--lp-hi) 54%, var(--lp-hi) 92%, transparent 92%);
-  padding: 0 4px;
-}
-/* Dark: same half-height stroke as light, but a see-through band behind
-   yellow lettering, so it reads as highlighter rather than a solid block. */
-html[data-theme="dark"] .lp-hi {
-  color: var(--lp-hi);
-  background: linear-gradient(transparent 58%, rgba(255, 228, 92, 0.26) 58%, rgba(255, 228, 92, 0.26) 90%, transparent 90%);
-}
-.lp-link-hi {
-  color: var(--lp-ink);
-  font-weight: 700;
-  text-decoration: none;
-  padding: 10px 4px;
-  background: linear-gradient(transparent 58%, var(--lp-hi) 58%, var(--lp-hi) 88%, transparent 88%);
-}
-.lp-link-hi:hover { text-decoration: underline; text-underline-offset: 4px; }
-html[data-theme="dark"] .lp-link-hi { background: none; text-decoration: underline; text-decoration-color: var(--lp-hi); text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.lp-postit-btn {
-  display: inline-flex; align-items: center; min-height: 52px;
-  padding: 14px 24px;
-  background: linear-gradient(180deg, #FFF3A6, #FFE97A);
-  color: #23263A; text-decoration: none;
-  font-family: var(--font-serif), Georgia, serif; font-size: 19px;
-  border: 1px solid rgba(160, 130, 0, 0.22);
-  border-radius: 2px 2px 3px 16px / 2px 2px 3px 10px;
-  transform: rotate(-1deg);
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06), 0 16px 16px -14px rgba(60, 45, 0, 0.5);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-}
-.lp-postit-btn:hover { transform: rotate(0deg) translateY(-2px); box-shadow: 0 1px 1px rgba(0, 0, 0, 0.06), 0 20px 18px -14px rgba(60, 45, 0, 0.55); }
-.lp-note {
-  position: relative; color: #23263A;
-  padding: 34px 28px 30px;
-  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.05), 0 22px 22px -18px var(--lp-note-shadow, rgba(60, 45, 0, 0.45));
-}
-html[data-theme="dark"] .lp-note { --lp-note-shadow: rgba(0, 0, 0, 0.7); }
-.lp-pin {
-  position: absolute; top: 12px; left: 50%; width: 14px; height: 14px; margin-left: -7px;
-  border-radius: 50%; box-shadow: 0 3px 4px rgba(0, 0, 0, 0.3);
-}
-@media (prefers-reduced-motion: reduce) {
-  .lp-postit-btn:hover { transform: rotate(-1deg); }
 }
 
 /* Shift-click selects several days; stop it selecting the text in between. */

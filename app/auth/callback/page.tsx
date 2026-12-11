@@ -3,6 +3,8 @@
 import { useEffect } from 'react'
 import { useAuth0 } from '@auth0/auth0-react'
 import Link from 'next/link'
+import { Icon } from '@/components/planner/ui'
+import BasicFooter from '@/components/BasicFooter'
 
 export default function AuthCallbackPage() {
   const { isLoading, isAuthenticated, error } = useAuth0()
@@ -15,10 +17,11 @@ export default function AuthCallbackPage() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-page dark:bg-page-dark flex items-center justify-center px-6">
+      <>
+      <main className="min-h-screen bg-page dark:bg-page-dark flex items-center justify-center px-6">
         <div className="bg-card dark:bg-card-dark border border-border dark:border-border-dark rounded-xl p-6 max-w-md w-full shadow-xl text-center">
           <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-rose-100 dark:bg-rose-900/40 flex items-center justify-center">
-            <i className="fi fi-rr-exclamation text-rose-600 dark:text-rose-400 text-xl"></i>
+            <Icon name="alert" size={24} className="text-rose-600 dark:text-rose-400" />
           </div>
           <h1 className="text-lg font-semibold text-primary dark:text-primary-dark mb-2">Sign-in failed</h1>
           <p className="text-sm text-muted dark:text-muted-dark mb-4">
@@ -31,12 +34,15 @@ export default function AuthCallbackPage() {
             Back to home
           </Link>
         </div>
-      </div>
+      </main>
+      <BasicFooter />
+      </>
     )
   }
 
   return (
-    <div className="min-h-screen bg-page dark:bg-page-dark flex items-center justify-center px-6">
+    <>
+    <main className="min-h-screen bg-page dark:bg-page-dark flex items-center justify-center px-6">
       <div className="text-center">
         <div className="relative h-12 w-12 mx-auto mb-4">
           <div className="absolute inset-0 rounded-full border-4 border-blue-200 dark:border-blue-900" />
@@ -44,6 +50,8 @@ export default function AuthCallbackPage() {
         </div>
         <p className="text-primary dark:text-primary-dark">Signing you in…</p>
       </div>
-    </div>
+    </main>
+    <BasicFooter />
+    </>
   )
 }

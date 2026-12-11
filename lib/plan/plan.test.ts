@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { ACTIVITY_COLOURS } from './edit'
+import { textOn } from './color'
 import { shortLabels, personColor, nextPersonColor, PERSON_COLOURS } from './people'
 import { contrastRatio } from './color'
 import type { CalendarState } from '../types'
@@ -210,5 +212,12 @@ describe('people', () => {
   })
   it('uses colours that take white text', () => {
     for (const c of PERSON_COLOURS) expect(contrastRatio(c, '#FFFFFF')).toBeGreaterThanOrEqual(4.5)
+  })
+})
+
+
+describe('labels on activity colours', () => {
+  it('reach 4.5:1 on every built-in colour', () => {
+    for (const c of ACTIVITY_COLOURS) expect(contrastRatio(c, textOn(c))).toBeGreaterThanOrEqual(4.5)
   })
 })

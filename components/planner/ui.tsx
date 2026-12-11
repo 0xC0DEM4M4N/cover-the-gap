@@ -95,6 +95,7 @@ const paths: Record<string, ReactNode> = {
   calendar: <><rect x="3" y="4" width="18" height="17" rx="3" /><path d="M3 9h18M8 2v4M16 2v4" /></>,
   list: <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />,
   alert: <><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.5v.5" /></>,
+  info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></>,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   compare: <path d="M4 4h7v16H4zM13 4h7v16h-7z" />,
 }

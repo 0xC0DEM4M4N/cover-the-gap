@@ -133,14 +133,14 @@ function Board({ plan, locale }: { plan: PlanV2; locale: string }) {
       />
 
       {(mode === 'demo' || readOnly) && (
-        <div className="mx-auto mt-4 max-w-[1400px] px-4 sm:px-6 no-print">
+        <section aria-label={mode === 'demo' ? t('demoBanner') : t('sharedBanner')} className="mx-auto mt-4 max-w-[1400px] px-4 sm:px-6 no-print">
           <div className="pl-glass flex flex-wrap items-center justify-between gap-3 rounded-[18px] px-4 py-3">
             <p className="m-0 text-sm font-semibold">{mode === 'demo' ? t('demoBanner') : t('sharedBanner')}</p>
             {mode === 'demo'
               ? <Link href={`/${locale}/calendar`} className="flex min-h-[40px] items-center rounded-[10px] bg-pl-accent px-4 text-sm font-semibold text-pl-onaccent no-underline">{t('startOwn')}</Link>
               : <Button variant="primary" size="sm" onClick={() => { keepCopy(); flash(t('copyKept')) }}>{t('keepCopy')}</Button>}
           </div>
-        </div>
+        </section>
       )}
 
       <main id="main" tabIndex={-1} className="mx-auto max-w-[1400px] px-4 pb-16 pt-5 sm:px-6">

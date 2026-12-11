@@ -123,7 +123,7 @@ export default function WeekView({ plan, dates, people, selection, onSelect, loc
                           style={{ top: top + 1, height, ...(a ? { background: a.color, color: textOn(a.color) } : {}) }}
                         >
                           {showName && <span className="line-clamp-2">{a ? a.name : t('uncovered')}</span>}
-                          {showTime && <span className="font-medium opacity-90">{formatTime(s.start)}–{formatTime(s.end)}</span>}
+                          {showTime && <span className="font-medium">{formatTime(s.start)}–{formatTime(s.end)}</span>}
                         </div>
                       )
                     })}

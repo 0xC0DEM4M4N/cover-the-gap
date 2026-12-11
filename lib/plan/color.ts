@@ -15,9 +15,17 @@ export function contrastRatio(a: string, b: string): number {
 }
 
 const DARK = '#16201F'
+const DEEP = '#050807'
 const LIGHT = '#FFFFFF'
 
-/** Whichever of white or near-black reads better on this colour. */
+/**
+ * Whichever of white or near-black reads better on this colour. Mid-tones
+ * (ochre, burnt orange) where neither reaches 4.5:1 get an even deeper ink, so
+ * small labels on blocks always pass.
+ */
 export function textOn(bg: string): string {
-  return contrastRatio(bg, LIGHT) >= contrastRatio(bg, DARK) ? LIGHT : DARK
+  const light = contrastRatio(bg, LIGHT), dark = contrastRatio(bg, DARK)
+  const best = light >= dark ? LIGHT : DARK
+  if (Math.max(light, dark) >= 4.5) return best
+  return contrastRatio(bg, DEEP) > light ? DEEP : LIGHT
 }

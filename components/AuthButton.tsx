@@ -3,7 +3,10 @@
 import { useAuth0 } from '@auth0/auth0-react'
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
+import { useState } from 'react'
 import { useAuth } from '@/components/AuthProvider'
+import AgeGate from '@/components/AgeGate'
+import { ageBlocked, ageConfirmed } from '@/lib/age'
 
 interface AuthButtonProps {
   variant?: 'light' | 'dark' | 'accent'
@@ -15,6 +18,7 @@ export default function AuthButton({ variant = 'light' }: AuthButtonProps) {
   const t = useTranslations('auth')
   const params = useParams() as { locale?: string }
   const locale = params.locale || 'en'
+  const [asking, setAsking] = useState(false)
   if (isLoading) {
     return (
       <div className="w-20 h-9 rounded-lg bg-white/10 animate-pulse" />
@@ -27,23 +31,35 @@ export default function AuthButton({ variant = 'light' }: AuthButtonProps) {
     accent: 'bg-accent hover:bg-accent-hover text-white',
   }
 
+  const signIn = () => {
+    const redirectUri = `${window.location.origin}/auth/callback`
+    loginWithRedirect({
+      appState: { returnTo: `/${locale}/boards` },
+      authorizationParams: {
+        redirect_uri: redirectUri,
+        scope: 'openid profile email',
+      },
+    })
+  }
+
   if (!user) {
     return (
-      <button
-        className={`px-3 py-2 rounded-lg text-sm font-medium transition-colors ${baseClasses[variant]}`}
-        onClick={() => {
-          const redirectUri = `${window.location.origin}/auth/callback`
-          loginWithRedirect({
-            appState: { returnTo: `/${locale}/boards` },
-            authorizationParams: {
-              redirect_uri: redirectUri,
-              scope: 'openid profile email',
-            },
-          })
-        }}
-      >
-        {t('signIn')}
-      </button>
+      <>
+        <button
+          type="button"
+          className={`min-h-[44px] px-3 py-2 rounded-lg text-sm font-medium transition-colors ${baseClasses[variant]}`}
+          onClick={() => (ageConfirmed() && !ageBlocked() ? signIn() : setAsking(true))}
+        >
+          {t('signIn')}
+        </button>
+        {asking && (
+          <AgeGate
+            onPass={() => { setAsking(false); signIn() }}
+            onFail={() => { /* the blocked message stays until closed */ }}
+            onCancel={() => setAsking(false)}
+          />
+        )}
+      </>
     )
   }
 

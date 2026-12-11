@@ -5,11 +5,20 @@ import { useParams, usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { siteConfig } from '@/lib/site'
 
+/** The home page photograph's credit (CC BY 2.0 asks for it). */
+export const HOME_PHOTO_CREDIT = {
+  author: 'Shixart1985',
+  page: 'https://commons.wikimedia.org/wiki/File:Mother_holding_child_while_walking_through_a_field_during_golden_hour_undefined.jpg',
+  licence: 'CC BY 2.0',
+  licenceUrl: 'https://creativecommons.org/licenses/by/2.0/',
+}
+
 /**
- * The one footer, on every page. The home page gets the exercise-book look;
- * the app pages get a slim strip in the planner colours.
+ * The one footer, on every page under /en and /fr. The app pages get a slim
+ * strip in the planner colours from the locale layout; the home page renders
+ * the linen-desk variant itself, inside its .hm wrapper.
  */
-export default function SiteFooter() {
+export default function SiteFooter({ variant = 'app' }: { variant?: 'app' | 'home' }) {
   const t = useTranslations('footer')
   const { locale } = useParams() as { locale: string }
   const pathname = usePathname() || ''
@@ -18,8 +27,9 @@ export default function SiteFooter() {
   const year = new Date().getFullYear()
 
   const links = (
-    <ul className="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-1 p-0">
-      {isHome && <li><a href="#privacy" className="inline-block py-2.5 underline-offset-4 hover:underline">{t('privacy')}</a></li>}
+    <ul className="footer-links m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-1 p-0">
+      <li><Link href={`/${locale}/privacy`} className="inline-block py-2.5 underline-offset-4 hover:underline">{t('privacy')}</Link></li>
+      <li><Link href={`/${locale}/terms`} className="inline-block py-2.5 underline-offset-4 hover:underline">{t('terms')}</Link></li>
       <li><Link href={`/${locale}/demo`} className="inline-block py-2.5 underline-offset-4 hover:underline">{t('example')}</Link></li>
       <li><Link href={`/${locale}/boards`} className="inline-block py-2.5 underline-offset-4 hover:underline">{t('plans')}</Link></li>
       <li><a href={otherPath} lang={t('otherLangCode')} hrefLang={t('otherLangCode')} className="inline-block py-2.5 underline-offset-4 hover:underline">{t('otherLang')}</a></li>
@@ -37,12 +47,23 @@ export default function SiteFooter() {
     </ul>
   )
 
-  if (isHome) {
+  // The home page draws its own footer inside its themed wrapper (variant="home").
+  if (isHome && variant === 'app') return null
+
+  if (variant === 'home') {
     return (
-      <footer aria-label={t('label')} className="lp border-t-2 border-[var(--lp-ink)] print:hidden">
-        <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-4 px-7 py-4 text-[15px]">
-          <span>© {year} {siteConfig.name} · {t('madeBy')}</span>
+      <footer aria-label={t('label')} className="hm-footer print:hidden">
+        <div className="hm-footer-inner">
+          <p className="hm-footer-mark">{siteConfig.name}</p>
           {links}
+          <p className="hm-footer-small">
+            © {year} {siteConfig.name} · {t('madeBy')}
+          </p>
+          <p className="hm-footer-small" data-credits>
+            {t('photo')}{' '}
+            <a href={HOME_PHOTO_CREDIT.page} target="_blank" rel="noopener noreferrer">{HOME_PHOTO_CREDIT.author}</a>,{' '}
+            <a href={HOME_PHOTO_CREDIT.licenceUrl} target="_blank" rel="noopener noreferrer">{HOME_PHOTO_CREDIT.licence}</a>, Wikimedia Commons
+          </p>
         </div>
       </footer>
     )

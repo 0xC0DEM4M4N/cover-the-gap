@@ -3,7 +3,7 @@ import { siteConfig } from '@/lib/site'
 
 export const dynamic = 'force-static'
 
-const pages = ['', '/demo']
+const pages = ['', '/demo', '/privacy', '/terms']
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return pages.flatMap(path => (['en', 'fr'] as const).map(locale => ({

@@ -31,15 +31,16 @@
     "no": "No",
     "language": "Language",
     "backToHome": "Back to home",
-    "appName": "Breeze",
+    "appName": "Covered",
     "loading": "Loading…",
     "sending": "Sending…",
     "syncing": "Syncing…",
     "error": "Something went wrong",
-    "importBoard": "Save a Copy"
+    "importBoard": "Save a Copy",
+    "skipToContent": "Skip to content"
   },
   "calendar": {
-    "title": "Breeze",
+    "title": "Covered",
     "lastUpdated": "Last updated: ",
     "editCoverPeriod": "Edit cover period",
     "weekends": "Weekends",
@@ -67,10 +68,10 @@
     "applyToSelected": "Apply to selected {count, plural, =1 {day} other {days}}",
     "legendHint": "Select one or more days and choose a category to start filling up the calendar",
     "importFromUrl": "Import from URL",
-    "importFromUrlDesc": "Paste a Breeze share link to import a board.",
+    "importFromUrlDesc": "Paste a Covered share link to import a board.",
     "importUrlPlaceholder": "https://breeze-planner.pages.dev/en/calendar#s:...",
     "importButton": "Import",
-    "importFailed": "Could not load that link. Make sure it is a valid Breeze share link.",
+    "importFailed": "Could not load that link. Make sure it is a valid Covered share link.",
     "importNameRequired": "Enter a board name before importing.",
     "importSuccess": "Board imported. Give it a name and save it."
   },
@@ -101,12 +102,12 @@
     "account": "Account",
     "accountDesc": "Sign in to back up your boards and access them on any device.",
     "tier": "Plan tier",
-    "lightBreeze": "Light Breeze",
-    "fullBreeze": "Full Breeze",
+    "lightBreeze": "This device only",
+    "fullBreeze": "Your account",
     "lightBreezeDesc": "Your boards are saved locally in this browser.",
     "fullBreezeDesc": "Your boards are backed up to your account and available on any device.",
-    "upgradeToFullBreeze": "Upgrade to Full Breeze",
-    "signedInBenefits": "Full Breeze benefits",
+    "upgradeToFullBreeze": "Save to your account",
+    "signedInBenefits": "With an account",
     "signedInAs": "Signed in as {email}",
     "syncLocalToCloud": "Back up local boards to account",
     "syncSuccess": "Boards backed up successfully.",
@@ -130,7 +131,7 @@
     "boardALabel": "Board A",
     "boardBLabel": "Board B",
     "useSharedLink": "Use a shared link",
-    "linkPlaceholder": "Paste a Breeze share link",
+    "linkPlaceholder": "Paste a Covered share link",
     "sharedBoard": "Shared board",
     "local": "local",
     "cloud": "cloud",
@@ -140,7 +141,7 @@
     "selectBoardA": "Please select your board first.",
     "selectBoardB": "Please select the second board.",
     "pasteLink": "Please paste a share link.",
-    "invalidLink": "Could not load that share link. Make sure it is a valid Breeze link.",
+    "invalidLink": "Could not load that share link. Make sure it is a valid Covered link.",
     "selectDifferent": "Please select two different boards.",
     "needTwoBoards": "Need two boards",
     "needTwoBoardsDesc": "Save at least two boards before you can compare them.",
@@ -172,8 +173,8 @@
     "deleteMessage": "Are you sure you want to delete \"{name}\"? This cannot be undone.",
     "cloudBoards": "Cloud Boards",
     "noCloudBoards": "No boards saved to your account yet.",
-    "syncAcrossDevices": "Full Breeze",
-    "signInToSync": "Sign in to upgrade to Full Breeze and save boards to your account. Access them on any device, any browser.",
+    "syncAcrossDevices": "Your account",
+    "signInToSync": "Sign in to save plans to your account and open them on any device or browser.",
     "localBoards": "Local Boards",
     "compare": "Compare",
     "deleteCloudTitle": "Delete Cloud Board",
@@ -194,7 +195,7 @@
       "saveFailed": "Failed to save"
     },
     "auth": {
-      "title": "Sign in to Breeze",
+      "title": "Sign in to Covered",
       "desc": "Enter your email and we'll send you a magic link to sign in. No password needed.",
       "emailPlaceholder": "you@example.com",
       "sendLink": "Send magic link",
@@ -217,12 +218,12 @@
       "email": "Email",
       "whatsapp": "WhatsApp",
       "sms": "SMS",
-      "fallbackTitle": "Breeze",
-      "emailSubject": "{title} — Breeze",
-      "emailBody": "Here's my Breeze plan:\n\n{url}\n\nShared via Breeze",
-      "whatsappText": "{title} — Breeze\n\n{url}",
-      "smsText": "{title} - Breeze: {url}",
-      "clipboardText": "{title} — Breeze\n\n{url}"
+      "fallbackTitle": "Covered",
+      "emailSubject": "{title} — Covered",
+      "emailBody": "Here's my Covered plan:\n\n{url}\n\nShared via Covered",
+      "whatsappText": "{title} — Covered\n\n{url}",
+      "smsText": "{title} - Covered: {url}",
+      "clipboardText": "{title} — Covered\n\n{url}"
     },
     "dateEdit": {
       "title": "Edit Cover Period",
@@ -290,11 +291,33 @@
     "NZ": "New Zealand"
   },
   "seo": {
-    "title": "Breeze — Parents Holiday Planner",
-    "description": "A parents planner for every holiday, whatever the weather. Organise camps, clubs and calm in one place with Breeze.",
-    "ogTitle": "Breeze",
-    "ogDescription": "A parents planner for every holiday, whatever the weather. Camp, clubs & calm — all in one place.",
-    "keywords": "Breeze, parents holiday planner, school holiday planner, camp planner, activity scheduler, childcare planner, holiday planner"
+    "title": "Covered · School holiday planner for working parents",
+    "description": "Plan school holiday childcare hour by hour for each child. See every gap, and what camps, clubs and family help will cost. Free, with no sign-up needed.",
+    "ogTitle": "Covered",
+    "ogDescription": "Plan school holiday childcare hour by hour for each child, and see every gap and its cost.",
+    "keywords": "school holiday planner, childcare planner, holiday camp planner, half-term planner, working parents",
+    "pages": {
+      "calendar": {
+        "title": "Your holiday plan",
+        "description": "Your school holiday plan: each child’s day hour by hour, with camps, clubs and family help booked in, every gap shown and the total cost added up."
+      },
+      "demo": {
+        "title": "Example holiday plan",
+        "description": "See an example school holiday plan for two children: camps, grandparents and days off booked in, with the gaps and the weekly cost worked out."
+      },
+      "boards": {
+        "title": "Saved plans",
+        "description": "Your saved school holiday plans, in this browser or in your account: open one, see its uncovered hours and cost, or compare two side by side."
+      },
+      "settings": {
+        "title": "Settings",
+        "description": "Settings for your holiday plan: the children and their hours, the dates and day length, activities and prices, language, region, display and account."
+      },
+      "compare": {
+        "title": "Compare plans",
+        "description": "Compare two school holiday plans side by side, to see which days are covered in both, which still have gaps, and how much each one will cost."
+      }
+    }
   },
   "categories": {
     "cat_sch": "School",
@@ -600,32 +623,14 @@
       "toLight": "Switch to light theme",
       "home": "{name} home page"
     },
-    "eyebrow": "School holidays · planner",
-    "heroTitle": "Every day of the holidays,",
-    "heroTitleHi": "covered.",
+    "heroTitle": "Every day of the holidays, covered.",
     "heroText": "Plan camps, clubs and family help hour by hour, for each child. Spot the gaps before they spot you, and know what it'll all cost.",
     "ctaStart": "Start a plan, it's free",
     "ctaOpen": "Open your plan",
-    "ctaExample": "or look at an example",
+    "ctaExample": "Look at an example",
     "noSignup": "No sign-up. Your plan stays in this browser until you choose to sync.",
-    "preview": {
-      "title": "Summer holidays · week 1",
-      "hours": "08:00–18:00",
-      "uncovered": "Uncovered this week",
-      "cost": "This week",
-      "camp": "Camp",
-      "gran": "Grandma",
-      "swim": "Swim",
-      "dad": "Dad off",
-      "gap": "Gap",
-      "gapKey": "Uncovered",
-      "maya": "Maya",
-      "leo": "Leo",
-      "summary": "Example week for {a} and {b}: {uncovered} still needs cover, and the week costs {cost}."
-    },
     "how": {
-      "title": "Three steps.",
-      "titleRed": "About one evening.",
+      "title": "Three steps, about one evening.",
       "steps": [
         {
           "title": "Set the dates and your day",
@@ -642,9 +647,7 @@
       ]
     },
     "why": {
-      "before": "Your calendar shows events. This shows what",
-      "word": "isn't",
-      "after": "covered."
+      "title": "Your calendar shows events. This shows what isn't covered."
     },
     "notes": {
       "gapsTitle": "Gaps to the quarter hour",
@@ -666,11 +669,19 @@
         "No ads, no tracking",
         "Shared links are encrypted",
         "Take your data or bin it"
-      ]
+      ],
+      "link": "Read the privacy notice"
     },
     "final": {
       "title": "Six weeks of summer. Sorted by bedtime.",
       "text": "Works for half-term, Easter, Christmas and those surprise inset days too."
+    },
+    "shots": {
+      "week": "A week in the planner for Maya and Leo: camp, Grandma and swimming fill most days, and the uncovered hours are marked as gaps.",
+      "start": "Setting up a plan: the holiday dates, each child, and the hours you need cover.",
+      "day": "One day for one child: camp from 9 to 3, then Grandma, with the cost of the day.",
+      "share": "The share menu: a view-only link or a copy someone else can edit.",
+      "month": "The whole month for two children, with each day's cover and the gaps."
     }
   },
   "footer": {
@@ -682,6 +693,19 @@
     "coffee": "Buy me a coffee",
     "coffeeLabel": "Buy me a coffee (opens in a new tab)",
     "otherLang": "Français",
-    "otherLangCode": "fr"
+    "otherLangCode": "fr",
+    "terms": "Terms",
+    "photo": "Photograph:"
+  },
+  "age": {
+    "title": "Before you sign in",
+    "question": "What year were you born?",
+    "hint": "Covered accounts are for parents and carers aged {age} or over. We only check the year here and don't keep it.",
+    "continue": "Continue",
+    "cancel": "Cancel",
+    "invalid": "Enter a four-digit year, like 1985.",
+    "blockedTitle": "Sorry, you can't have an account",
+    "blocked": "Covered accounts are for people aged {age} or over. You can still plan without an account: your plan stays in this browser.",
+    "close": "Close"
   }
 }

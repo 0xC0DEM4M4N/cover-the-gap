@@ -4,6 +4,8 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { useAuth0 } from '@auth0/auth0-react'
 import { setTokenGetter } from '@/lib/auth'
 import type { AuthUser } from '@/lib/auth'
+import AgeGate from '@/components/AgeGate'
+import { ageConfirmed } from '@/lib/age'
 
 interface AuthContextType {
   user: AuthUser | null
@@ -30,6 +32,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   } = useAuth0()
 
   const [user, setUser] = useState<AuthUser | null>(null)
+  // Signed in on a device that hasn't answered the age question yet: ask before
+  // anything uses the account (no cloud calls happen while user is null).
+  const [needsAge, setNeedsAge] = useState(false)
 
   useEffect(() => {
     setTokenGetter(async () => {
@@ -46,8 +51,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (isLoading) return
 
     if (isAuthenticated && auth0User && auth0User.email && auth0User.sub) {
-      setUser({ id: auth0User.sub, email: auth0User.email })
+      if (ageConfirmed()) {
+        setNeedsAge(false)
+        setUser({ id: auth0User.sub, email: auth0User.email })
+      } else {
+        setNeedsAge(true)
+        setUser(null)
+      }
     } else {
+      setNeedsAge(false)
       setUser(null)
     }
   }, [isLoading, isAuthenticated, auth0User])
@@ -67,6 +79,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   return (
     <AuthContext.Provider value={{ user, isLoading, refresh, logout }}>
       {children}
+      {needsAge && auth0User?.sub && auth0User.email && (
+        <AgeGate
+          onPass={() => { setNeedsAge(false); setUser({ id: auth0User.sub as string, email: auth0User.email as string }) }}
+          onFail={() => { /* the blocked message shows first; closing it signs out */ }}
+          onCancel={logout}
+        />
+      )}
     </AuthContext.Provider>
   )
 }

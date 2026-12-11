@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { siteConfig } from '@/lib/site'
+import BasicFooter from '@/components/BasicFooter'
 
 export const metadata = { title: `Page not found · ${siteConfig.name}`, robots: { index: false } }
 
@@ -15,12 +16,7 @@ export default function NotFound() {
           <Link href="/fr" lang="fr" className="inline-flex min-h-[44px] items-center px-2 underline">Retour à l&apos;accueil</Link>
         </p>
       </main>
-      <footer className="border-t border-pl-line px-6 py-4 text-sm text-pl-ink2">
-        © {new Date().getFullYear()} {siteConfig.name} ·{' '}
-        <a href={siteConfig.buyMeACoffeeUrl} target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee (opens in a new tab)" className="font-semibold underline">
-          <span aria-hidden="true">☕ </span>Buy me a coffee
-        </a>
-      </footer>
+      <BasicFooter />
     </div>
   )
 }

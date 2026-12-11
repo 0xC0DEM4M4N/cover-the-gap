@@ -1,0 +1,153 @@
+/* Hallmark · shape: Feature Stack (redesign, from the user's Idea C on the design canvas) · genre: playful · theme: Hum (deal 1/3, seed school-holiday-childcare-planner-5b38·c5bc582d·2026-12-11·r0), linen desk and ink pills by the user's choice · redesign: full
+ * hero: Stage, stacked (the paper sheet over the real week) · nav: printed on the hero sheet · footer: mast on the desk · imagery: screenshots 6 (captured from the app, en and fr), photographs 1 (Wikimedia stand-in, natural) · signature: the real week tucked under a torn sheet of paper, the gap pinned with a post-it
+ * axes: light/rounded-sans/ink-on-linen · posture: restrained (ink actions, post-its as paper objects) · contrast: pass · fold: pass · job: start a plan · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: P, a calm page more than an argument; the post-its carry the one pointed claim (what isn't covered) */
+/* Hallmark · waive 38iii · the headline "Every day of the holidays, covered." is set in one ink, the old highlighter on covered is gone */
+/* Hallmark · reworded "#main" to "#start" · the skip link now lands on the headline, inside the hero sheet */
+/* Hallmark · reworded "or look at an example →" to "Look at an example" · 63 names the glued arrow */
+/* Hallmark · dropped "School holidays · planner" eyebrow · 54 names it; its fact lives in the page title and description */
+@import url("./tokens.css");
+@import url("./base.css");
+
+/* ── Paper sheets ─────────────────────────────────────────────────────────
+   A sheet is a wrapper that casts the shadow, and a paper inside it cut by a
+   torn clip-path (set per sheet as --tear, from components/home/torn.ts). */
+.hm-sheet { position: relative; filter: var(--shadow-sheet); }
+.hm-paper { position: relative; background: var(--grain), var(--fibre), var(--color-paper); color: var(--color-ink); clip-path: var(--tear, none); }
+.hm-frame { position: relative; background: var(--color-card); clip-path: var(--tear, none); }
+.hm-shot { display: block; width: 100%; height: auto; border-radius: var(--radius-shot); }
+
+/* ── Controls, all states ─────────────────────────────────────────────── */
+.hm .hm-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
+  min-height: 52px; padding: 0 var(--space-lg); border-radius: var(--radius-pill);
+  font: 800 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer;
+  color: var(--color-ink); background: var(--color-paper); border: 0; box-shadow: inset 0 0 0 1.5px var(--color-ink);
+  transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+}
+.hm .hm-btn:hover { background: var(--color-card); }
+.hm .hm-btn:active { transform: translateY(1px); }
+.hm .hm-btn:focus-visible { outline: 3px solid var(--color-link); outline-offset: 3px; }
+.hm .hm-btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+.hm .hm-btn--primary { color: var(--color-primary-ink); background: var(--color-primary); box-shadow: var(--shadow-btn); }
+.hm .hm-btn--primary:hover { background: var(--color-primary-hover); }
+.hm .hm-btn--sm { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
+
+.hm-nav { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2xs); }
+.hm-wordmark { display: flex; align-items: center; gap: var(--space-sm); margin-right: auto; min-height: 44px; color: var(--color-ink); text-decoration: none; font-weight: 800; font-size: 1.375rem; letter-spacing: -0.02em; }
+.hm .hm-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-sm); color: var(--color-ink); font-weight: 700; font-size: 0.9375rem; text-decoration: none; border-radius: var(--space-xs); }
+.hm .hm-link:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+.hm-seg { display: flex; margin: 0 var(--space-2xs); padding: 0; list-style: none; border-radius: var(--radius-pill); overflow: hidden; box-shadow: inset 0 0 0 1.5px var(--color-ink); font-weight: 800; font-size: var(--text-sm); }
+.hm-seg a { display: flex; align-items: center; min-height: 44px; padding: 0 var(--space-sm); color: var(--color-ink); text-decoration: none; }
+.hm-seg a:hover { background: var(--color-paper-2); }
+.hm-seg a[aria-current="page"] { background: var(--color-ink); color: var(--color-paper); }
+.hm .hm-iconbtn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 1.5px var(--color-ink); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
+.hm .hm-iconbtn:hover { background: var(--color-paper-2); }
+.hm .hm-iconbtn:active { transform: translateY(1px); }
+
+/* ── Hero: the paper sheet over the real week ─────────────────────────── */
+.hm-hero { padding-top: var(--space-xl); }
+.hm-hero-sheet { z-index: 2; rotate: -0.4deg; }
+.hm-hero-paper { padding: var(--space-lg) var(--space-2xl) var(--space-2xl); }
+.hm-hero-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: end; margin-top: var(--space-xl); }
+.hm-hero h1 { max-width: 13ch; color: var(--color-ink); }
+.hm-hero-side { display: flex; flex-direction: column; gap: var(--space-lg); padding-bottom: var(--space-xs); }
+.hm-hero-side .lead { color: var(--color-ink); }
+.hm-actions { display: flex; flex-wrap: wrap; gap: var(--space-md); }
+.hm-week { position: relative; z-index: 1; margin-top: calc(var(--space-xl) * -1); }
+.hm-week .hm-frame { border-radius: 28px 28px 0 0; padding: 56px var(--space-md) var(--space-lg); }
+.hm .hm-terms { margin-top: calc(var(--space-2xl) + var(--space-lg)); font-size: var(--text-sm); font-weight: 700; color: var(--color-desk-ink); }
+
+/* ── Post-its: the user's three papers and their pins ─────────────────── */
+.hm-note { position: relative; padding: var(--space-xl) var(--space-lg) var(--space-lg); color: var(--color-note-ink); box-shadow: var(--shadow-note); }
+.hm-note h2, .hm-note h3, .hm-note p { color: var(--color-note-ink); }
+.hm-note h2, .hm-note h3 { font-size: 1.1875rem; line-height: 1.25; letter-spacing: -0.01em; }
+.hm-note p { margin-top: var(--space-xs); font-size: 0.9375rem; line-height: 1.5; }
+.hm-note--yellow { background: var(--grain), linear-gradient(180deg, var(--color-note-yellow), var(--color-note-yellow-2)); border-radius: 2px 2px 4px 22px / 2px 2px 4px 14px; }
+.hm-note--pink { background: var(--grain), linear-gradient(180deg, var(--color-note-pink), var(--color-note-pink-2)); border-radius: 2px 2px 22px 4px / 2px 2px 14px 4px; }
+.hm-note--blue { background: var(--grain), linear-gradient(180deg, var(--color-note-blue), var(--color-note-blue-2)); border-radius: 2px 2px 4px 20px / 2px 2px 4px 12px; }
+.hm-pin { position: absolute; top: var(--space-sm); left: 50%; width: 14px; height: 14px; translate: -50% 0; border-radius: 50%; box-shadow: var(--shadow-pin); }
+.hm-pin--1 { background: radial-gradient(circle at 35% 35%, var(--color-pin-1b), var(--color-pin-1)); }
+.hm-pin--2 { background: radial-gradient(circle at 35% 35%, var(--color-pin-2b), var(--color-pin-2)); }
+.hm-pin--3 { background: radial-gradient(circle at 35% 35%, var(--color-pin-3b), var(--color-pin-3)); }
+.hm-week .hm-note { position: absolute; z-index: var(--z-note); width: 250px; }
+.hm-note--gap { left: 23%; bottom: -40px; rotate: -3deg; }
+.hm-note--cost { right: var(--space-xl); top: 60px; rotate: 3deg; }
+
+/* ── Sections on the desk ─────────────────────────────────────────────── */
+.hm-section { padding-top: var(--section-gap); }
+.hm-section h2 { color: var(--color-desk-ink); }
+.hm-section .lead { margin-top: var(--space-md); color: var(--color-desk-ink); }
+
+.hm-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); margin: var(--space-2xl) 0 0; padding: 0; list-style: none; counter-reset: step; }
+.hm-step { display: flex; flex-direction: column; gap: var(--space-lg); counter-increment: step; }
+.hm-step:nth-child(1) .hm-sheet { rotate: -1.2deg; }
+.hm-step:nth-child(2) .hm-sheet { rotate: 0.8deg; }
+.hm-step:nth-child(3) .hm-sheet { rotate: -0.6deg; }
+.hm-step .hm-frame { padding: var(--space-sm); border-radius: var(--radius-card); aspect-ratio: 4 / 3.4; display: flex; align-items: center; justify-content: center; }
+.hm-step .hm-frame img { max-height: 100%; width: auto; max-width: 100%; object-fit: contain; }
+.hm-step-text { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2xs) var(--space-md); color: var(--color-desk-ink); }
+.hm-step-text::before { content: counter(step); grid-row: span 2; font-weight: 800; font-size: 2.5rem; line-height: 1; color: var(--color-desk-ink); }
+.hm-step-text h3 { color: var(--color-desk-ink); }
+.hm-step-text p { font-size: var(--text-md); line-height: 1.55; color: var(--color-desk-ink); max-width: 38ch; }
+
+.hm-why { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: center; }
+.hm-why-text { display: flex; flex-direction: column; gap: var(--space-xl); }
+.hm-why-text .hm-note { max-width: 330px; rotate: -1.5deg; }
+.hm-why .hm-sheet { rotate: 1deg; }
+.hm-why .hm-frame { padding: var(--space-md); border-radius: var(--radius-card); }
+
+.hm-privacy .hm-paper { background: var(--grain), var(--fibre), var(--color-band); color: var(--color-band-ink); padding: var(--space-3xl) var(--space-2xl); display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--space-2xl); align-items: center; }
+.hm-privacy h2 { color: var(--color-band-ink); }
+.hm-privacy p { margin-top: var(--space-md); color: var(--color-band-ink); line-height: 1.65; max-width: 48ch; }
+.hm-privacy a { color: var(--color-band-ink); font-weight: 800; text-underline-offset: 4px; }
+.hm .hm-privacy a:focus-visible { outline-color: var(--color-band-tick); }
+.hm-ticks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md) var(--space-lg); margin: 0; padding: 0; list-style: none; font-size: var(--text-md); font-weight: 700; }
+.hm-ticks li { display: flex; align-items: center; gap: var(--space-sm); color: var(--color-band-ink); }
+.hm-ticks svg { flex: none; color: var(--color-band-tick); }
+
+/* ── The close: the sunset photograph on a torn band ──────────────────── */
+.hm-close { margin-top: var(--section-gap); }
+.hm-close .hm-paper { padding: 0; background: var(--color-sun-2); }
+.hm .hm-close-photo { position: absolute; inset: 0; }
+.hm-close-photo > img { object-position: 50% 62%; }
+.hm-close-scrim { position: absolute; inset: 0; z-index: 2; background: linear-gradient(90deg, var(--color-scrim) 0%, var(--color-scrim) 30%, var(--color-scrim-0) 72%); }
+.hm-close-body { position: relative; z-index: 3; min-height: 620px; display: flex; flex-direction: column; justify-content: center; gap: var(--space-lg); color: var(--color-on-photo); }
+.hm-close h2 { max-width: 14ch; color: var(--color-on-photo); }
+.hm-close p { max-width: 34ch; font-size: var(--text-lead); color: var(--color-on-photo); }
+
+/* ── Footer: a mast on the desk ───────────────────────────────────────── */
+.hm-footer { color: var(--color-desk-ink); background: var(--fibre), repeating-linear-gradient(0deg, var(--color-thread) 0 1px, transparent 1px 3px), repeating-linear-gradient(90deg, var(--color-thread) 0 1px, transparent 1px 3px), var(--color-desk); font-family: var(--font-body); }
+.hm-footer-inner { max-width: var(--container); margin: 0 auto; padding: var(--space-3xl) var(--gutter) var(--space-xl); display: flex; flex-direction: column; gap: var(--space-md); }
+.hm-footer-mark { margin: 0; font-weight: 800; font-size: clamp(3rem, 7vw, 6rem); letter-spacing: -0.04em; line-height: 1; }
+.hm-footer .footer-links { font-weight: 700; }
+.hm-footer a { color: var(--color-desk-ink); }
+.hm-footer a:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.hm-footer-small { margin: 0; font-size: var(--text-sm); color: var(--color-desk-muted); }
+
+/* ── Phones and small tablets ─────────────────────────────────────────── */
+@media (max-width: 60rem) {
+  .hm-hero-paper { padding: var(--space-md) var(--space-lg) var(--space-xl); }
+  .hm-hero-grid, .hm-why, .hm-privacy .hm-paper { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  .hm .hm-nav .hm-link--wide { display: none; }
+  .hm-week { margin-top: calc(var(--space-lg) * -1); }
+  .hm-week .hm-frame { padding: var(--space-xl) var(--space-xs) var(--space-md); }
+  .hm-week .hm-note { position: relative; inset: auto; width: auto; max-width: 340px; margin: var(--space-lg) var(--space-md) 0; }
+  .hm-steps { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
+  .hm-privacy .hm-paper { padding: var(--space-2xl) var(--space-lg); }
+  .hm-ticks { grid-template-columns: minmax(0, 1fr); }
+  .hm-close-body { min-height: 520px; }
+  .hm .hm-terms { margin-top: var(--space-xl); }
+  .hm-week picture .hm-shot { max-width: 360px; margin-inline: auto; }
+  .hm-close-scrim { background: linear-gradient(180deg, var(--color-scrim) 0%, var(--color-scrim) 55%, var(--color-scrim-0) 100%); }
+}
+@media (max-width: 40rem) {
+  .hm .hm-nav .hm-btn--sm { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm .hm-btn, .hm .hm-iconbtn { transition: none; }
+  .hm .hm-btn:active, .hm .hm-iconbtn:active { transform: none; }
+}
+
+/* Narrow screens: a tighter gutter for the whole page. */
+@media (max-width: 60rem) { .hm { --gutter: 20px; --section-gap: 96px; } }

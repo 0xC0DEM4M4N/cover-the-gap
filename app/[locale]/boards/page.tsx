@@ -43,6 +43,7 @@ export default function BoardsPage() {
 
   return (
     <div className="pl-page min-h-screen">
+      <a href="#main" className="pl-skip">{ct('skipToContent')}</a>
       <header className="pl-glass sticky top-0 z-30" style={{ boxShadow: 'none' }}>
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-4 px-4 py-3 sm:px-6">
           <Link href={`/${locale}/calendar`} className="flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-pl-accent no-underline"><Icon name="chevronLeft" size={18} />{pt('backToPlan')}</Link>
@@ -50,7 +51,7 @@ export default function BoardsPage() {
           <AuthButton variant="dark" />
         </div>
       </header>
-      <main className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 py-6 sm:px-6">
+      <main id="main" tabIndex={-1} className="mx-auto flex max-w-[1200px] flex-col gap-8 px-4 py-6 outline-none sm:px-6">
         <p className="m-0 text-sm text-pl-muted">{t('localNotice')}</p>
 
         <section aria-labelledby="local-title">

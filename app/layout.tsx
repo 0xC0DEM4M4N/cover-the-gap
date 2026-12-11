@@ -3,7 +3,6 @@ import { Inter, Space_Grotesk } from 'next/font/google'
 import './globals.css'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import Auth0Provider from '@/components/Auth0Provider'
-import { BmcWidget } from '@/components/BmcWidget'
 import { isIndexable, siteConfig } from '@/lib/site'
 import enMessages from '@/messages/en.json'
 
@@ -38,7 +37,6 @@ export const metadata: Metadata = {
   },
   robots: isIndexable() ? { index: true, follow: true } : { index: false, follow: false },
   metadataBase: new URL(siteUrl),
-  alternates: { canonical: '/' },
   icons: {
     icon: [{ url: '/favicon.ico', sizes: '48x48' }, { url: '/icon.svg', type: 'image/svg+xml' }],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
@@ -55,11 +53,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" data-theme="light" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css" />
         <link rel="alternate" hrefLang="en" href="/en" />
         <link rel="alternate" hrefLang="fr" href="/fr" />
         <link rel="alternate" hrefLang="x-default" href="/en" />
-        <meta name="keywords" content="Breeze, parents holiday planner, school holiday planner, camp planner, activity scheduler, childcare planner, holiday planner" />
       </head>
       <body className={`${inter.className} ${display.variable} bg-page dark:bg-page-dark text-primary dark:text-primary-dark min-h-screen`}>
         <ThemeProvider>
@@ -67,7 +63,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             {children}
           </Auth0Provider>
         </ThemeProvider>
-        <BmcWidget />
       </body>
     </html>
   )
