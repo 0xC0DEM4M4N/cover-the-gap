@@ -1,7 +1,7 @@
 'use client'
 
 import { usePathname } from 'next/navigation'
-import { locales, type Locale } from '@/lib/i18n'
+import { locales, rememberLocale, type Locale } from '@/lib/i18n'
 import { useTranslations } from 'next-intl'
 
 const localeLabels: Record<string, string> = {
@@ -31,6 +31,7 @@ export default function LocaleSwitcher({ className }: LocaleSwitcherProps) {
       value={activeLocale}
       onChange={e => {
         const newLocale = e.target.value
+        if (locales.includes(newLocale as Locale)) rememberLocale(newLocale as Locale)
         const segments = pathname.split('/').filter(Boolean)
         if (locales.includes(segments[0] as Locale)) segments[0] = newLocale
         else segments.unshift(newLocale)

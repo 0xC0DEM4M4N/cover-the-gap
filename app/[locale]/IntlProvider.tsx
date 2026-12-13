@@ -15,7 +15,7 @@ export default function IntlProvider({ children }: { children: React.ReactNode }
   const msgs = allMessages[locale as string] || allMessages.en
 
   return (
-    <NextIntlClientProvider locale={locale as string} messages={msgs} timeZone={locale === "fr" ? "Europe/Paris" : "Europe/London"}>
+    <NextIntlClientProvider locale={locale as string} messages={msgs} timeZone={locale === 'fr' ? 'Europe/Paris' : 'Europe/London'}>
       {children}
     </NextIntlClientProvider>
   )

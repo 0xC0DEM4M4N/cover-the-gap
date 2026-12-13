@@ -1,0 +1,12 @@
+# Security headers for the static export. Cloudflare applies these to the
+# assets in ./out; API responses get the same treatment in worker/index.js.
+#
+# If Auth0 uses a custom domain, add it to connect-src below (replace the
+# *.auth0.com wildcard or add the domain alongside it).
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; img-src 'self' data: blob: https://upload.wikimedia.org; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://*.auth0.com https://date.nager.at; manifest-src 'self'; media-src 'none'; worker-src 'self'; frame-src 'none'

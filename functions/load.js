@@ -1,4 +1,5 @@
 import { corsFor } from './_shared/origin.js'
+import { checkRateLimit } from './_shared/rate-limit.js'
 
 const TTL_SECONDS = 60 * 60 * 24 * 400
 const REFRESH_AFTER_SECONDS = 60 * 60 * 24 * 7 // don't rewrite on every single view
@@ -9,6 +10,14 @@ export async function onRequest(context) {
   const cors = corsFor(request, env, 'GET, OPTIONS')
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors })
   if (request.method !== 'GET') return new Response('Method not allowed', { status: 405, headers: cors })
+
+  const rate = await checkRateLimit(request, env, { binding: 'RATE_LIMITER_API', prefix: 'load', limit: 120 })
+  if (!rate.ok) {
+    return new Response('Too many requests', {
+      status: 429,
+      headers: { ...cors, 'Retry-After': String(rate.retryAfter) },
+    })
+  }
 
   const id = new URL(request.url).searchParams.get('id') || ''
   if (!ID.test(id)) return new Response('Missing or invalid id', { status: 400, headers: cors })

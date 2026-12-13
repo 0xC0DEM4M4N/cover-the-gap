@@ -1,4 +1,5 @@
 import { corsFor } from './_shared/origin.js'
+import { checkRateLimit } from './_shared/rate-limit.js'
 
 // Encrypted share blobs. The browser encrypts the plan and keeps the key in the
 // link, so this endpoint only ever sees ciphertext.
@@ -23,6 +24,14 @@ export async function onRequest(context) {
   // Browsers always send Origin on cross-site POSTs; refuse other sites.
   const origin = request.headers.get('Origin')
   if (origin && !cors['Access-Control-Allow-Origin']) return reply('Forbidden', 403, cors)
+
+  // Unauthenticated uploads need a ceiling: 20 a minute per IP is well above
+  // what a person sharing plans will ever do. Check the origin first so a
+  // hostile page cannot burn a visitor's allowance.
+  const rate = await checkRateLimit(request, env, { binding: 'RATE_LIMITER_STORE', prefix: 'store', limit: 20 })
+  if (!rate.ok) {
+    return reply('Too many requests', 429, { ...cors, 'Retry-After': String(rate.retryAfter) })
+  }
 
   const length = Number(request.headers.get('Content-Length') || 0)
   if (length > MAX_CIPHERTEXT_HEX + 1024) return reply('Too large', 413, cors)

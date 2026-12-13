@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useParams, usePathname } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { isLocale, rememberLocale } from '@/lib/i18n'
 import { siteConfig } from '@/lib/site'
 
 /** The home page photograph's credit (CC BY 2.0 asks for it). */
@@ -32,7 +33,7 @@ export default function SiteFooter({ variant = 'app' }: { variant?: 'app' | 'hom
       <li><Link href={`/${locale}/terms`} className="inline-block py-2.5 underline-offset-4 hover:underline">{t('terms')}</Link></li>
       <li><Link href={`/${locale}/demo`} className="inline-block py-2.5 underline-offset-4 hover:underline">{t('example')}</Link></li>
       <li><Link href={`/${locale}/boards`} className="inline-block py-2.5 underline-offset-4 hover:underline">{t('plans')}</Link></li>
-      <li><a href={otherPath} lang={t('otherLangCode')} hrefLang={t('otherLangCode')} className="inline-block py-2.5 underline-offset-4 hover:underline">{t('otherLang')}</a></li>
+      <li><a href={otherPath} lang={t('otherLangCode')} hrefLang={t('otherLangCode')} onClick={() => { const code = t('otherLangCode'); if (isLocale(code)) rememberLocale(code) }} className="inline-block py-2.5 underline-offset-4 hover:underline">{t('otherLang')}</a></li>
       <li>
         <a
           href={siteConfig.buyMeACoffeeUrl}

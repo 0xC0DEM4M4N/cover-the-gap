@@ -26,8 +26,11 @@ export async function onRequest(context) {
     return errorResponse('Database binding missing', 500, corsHeaders(request, env))
   }
 
-  const user = await getOrCreateUser(env, claims.sub, claims.email)
+  const user = await getOrCreateUser(env, claims.sub, claims.email, claims.emailVerified)
   if (!user) {
+    if (!claims.emailVerified) {
+      return errorResponse('Please verify your email address before using your account', 403, corsHeaders(request, env))
+    }
     return errorResponse('Unable to load user', 500, corsHeaders(request, env))
   }
 

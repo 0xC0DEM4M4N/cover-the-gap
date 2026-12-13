@@ -104,8 +104,12 @@ export async function verifyAuth0Token(request, env) {
 
   const now = Math.floor(Date.now() / 1000)
   if (payload.exp && payload.exp < now) return null
+  if (payload.nbf && payload.nbf > now) return null
   if (payload.iss !== `https://${domain}/`) return null
-  if (env.AUTH0_AUDIENCE && payload.aud !== env.AUTH0_AUDIENCE) return null
+  if (env.AUTH0_AUDIENCE) {
+    const audiences = Array.isArray(payload.aud) ? payload.aud : [payload.aud]
+    if (!audiences.includes(env.AUTH0_AUDIENCE)) return null
+  }
 
   const jwks = await getAuth0JWKS(domain)
   const key = jwks.keys.find(k => k.kid === header.kid)
@@ -127,34 +131,40 @@ export async function verifyAuth0Token(request, env) {
   return {
     sub: payload.sub,
     email: payload.email,
+    emailVerified: payload.email_verified === true,
   }
 }
 
-export async function getOrCreateUser(env, sub, email) {
+export async function getOrCreateUser(env, sub, email, emailVerified = false) {
   if (!sub || !email) return null
 
   const normalizedEmail = normalizeEmail(email)
 
-  // Find by Auth0 sub first.
+  // Find by Auth0 sub first. A sub already bound to a user is proof enough:
+  // the account has been used before under this identity.
   let user = await env.COVER_THE_GAP_DB.prepare(
     'SELECT id, email FROM users WHERE auth0_sub = ?1'
   ).bind(sub).first()
 
   if (user) return user
 
-  // Existing user with the same email — link Auth0 sub.
+  // Existing user with the same email — link Auth0 sub, but only when Auth0
+  // has verified the address. Otherwise a new sign-up could attach itself to
+  // someone else's account and take over their saved plans.
   user = await env.COVER_THE_GAP_DB.prepare(
     'SELECT id, email FROM users WHERE email = ?1'
   ).bind(normalizedEmail).first()
 
   if (user) {
+    if (!emailVerified) return null
     await env.COVER_THE_GAP_DB.prepare(
       'UPDATE users SET auth0_sub = ?1 WHERE id = ?2'
     ).bind(sub, user.id).run()
     return user
   }
 
-  // Create new user.
+  // Create new user. New accounts are allowed before verification: there is
+  // no existing data to take over, and blocking here would break sign-up.
   const id = generateId('usr')
   await env.COVER_THE_GAP_DB.prepare(
     'INSERT INTO users (id, email, auth0_sub, created_at) VALUES (?1, ?2, ?3, ?4)'

@@ -20,7 +20,7 @@ import {
 } from '@/lib/plan/edit'
 import { formatTime, parseTime } from '@/lib/plan/time'
 import { deleteSave, listSaves, loadSave, saveCurrent } from '@/lib/plan/storage'
-import { saveCloudBoard } from '@/lib/cloud-boards'
+import { deleteAccount, saveCloudBoard } from '@/lib/cloud-boards'
 import { PERSON_COLOURS, personColor, shortLabels } from '@/lib/plan/people'
 import { textOn } from '@/lib/plan/color'
 
@@ -444,10 +444,11 @@ function DisplaySection() {
 
 function AccountSection({ plan, locale }: { plan: PlanV2 | null; locale: string }) {
   const t = useTranslations('planner.settingsPage')
-  const { user } = useAuth()
+  const { user, logout } = useAuth()
   const { replace } = usePlan()
   const [saves, setSaves] = useState(() => listSaves())
   const [sync, setSync] = useState<'idle' | 'busy' | 'done' | 'failed'>('idle')
+  const [deleteState, setDeleteState] = useState<'idle' | 'busy' | 'failed'>('idle')
 
   const exportAll = () => {
     const data = { exportedAt: new Date().toISOString(), current: plan, saved: saves.map(s => ({ name: s.name, plan: loadSave(s.name) })) }
@@ -467,6 +468,17 @@ function AccountSection({ plan, locale }: { plan: PlanV2 | null; locale: string 
     } catch { setSync('failed') }
   }
 
+  const removeAccount = async () => {
+    if (!window.confirm(t('deleteAccountConfirm'))) return
+    setDeleteState('busy')
+    try {
+      await deleteAccount()
+      logout()
+    } catch {
+      setDeleteState('failed')
+    }
+  }
+
   return (
     <>
       <Section id="account-title" title={t('accountTitle')}>
@@ -479,6 +491,17 @@ function AccountSection({ plan, locale }: { plan: PlanV2 | null; locale: string 
             <Button onClick={syncAll} disabled={sync === 'busy'}>{t('syncSaves')}</Button>
             {sync === 'done' && <span role="status" className="text-sm font-semibold text-pl-ok">{t('syncDone')}</span>}
             {sync === 'failed' && <span role="alert" className="text-sm font-semibold text-pl-gap">{t('syncFailed')}</span>}
+          </div>
+        )}
+        {user && (
+          <div className="mt-4 rounded-xl border border-pl-gap p-3.5">
+            <p className="m-0 text-sm text-pl-ink2">{t('deleteAccountHint')}</p>
+            <div className="mt-2.5 flex flex-wrap items-center gap-3">
+              <Button variant="danger" onClick={removeAccount} disabled={deleteState === 'busy'}>
+                {deleteState === 'busy' ? t('deleting') : t('deleteAccount')}
+              </Button>
+              {deleteState === 'failed' && <span role="alert" className="text-sm font-semibold text-pl-gap">{t('deleteAccountFailed')}</span>}
+            </div>
           </div>
         )}
       </Section>

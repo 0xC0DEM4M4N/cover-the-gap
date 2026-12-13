@@ -1,5 +1,33 @@
 # Changes from the original code
 
+## 13 December 2026: language follows the browser
+
+- `/` now sends visitors straight to the best language: an explicit choice saved in `localStorage` (`locale`), then the first supported browser language, then English. The old root page also had a bug that made the browser-language branch unreachable, so it always chose English.
+- Removed the language splash screen from `/`. The redirect is an inline script that runs before paint; only visitors with JavaScript off see the language links, as a `<noscript>` fallback.
+- Every language control (`LocaleSwitcher`, the home page EN | FR links, the footer's other-language link) now remembers the choice, so `Français`/`English` sticks on the next visit to `/`. No cookie, so the privacy promise is unchanged.
+- Added `pickLocale`, `isLocale` and `rememberLocale` to `lib/i18n.ts` with tests.
+
+## 12 December 2026: P0 hardening
+
+**Abuse and transport**
+- Added Cloudflare Rate Limiting bindings (`RATE_LIMITER_STORE`, `RATE_LIMITER_API`) and a small fallback limiter (`functions/_shared/rate-limit.js`). `/store` is capped at 20 requests a minute per IP; `/api/*` and `/load` at 120. 429 responses carry `Retry-After`.
+- Added `public/_headers` (CSP, HSTS, frame denial, referrer and permissions policy) for the static export, and `functions/_shared/headers.js` for Worker responses.
+
+**Accounts**
+- `getOrCreateUser` now requires a verified email before linking an existing account. The token check also validates `email_verified`, `nbf` and array-valued `aud`. Unverified users get a 403 instead of a silent account link.
+- Added `DELETE /api/me` and a Settings → Account → Delete account action. It deletes the user’s boards and user row, then best-effort deletes the Auth0 identity via an optional M2M app (`AUTH0_MGMT_CLIENT_ID` / `AUTH0_MGMT_CLIENT_SECRET`). Local browser plans are left alone and the UI says so.
+- Added English and French copy for account deletion.
+
+**Config and docs**
+- Fixed two pre-existing ESLint quote errors (`app/layout.tsx`, `app/[locale]/IntlProvider.tsx`) that made `next build` fail at the lint step.
+- Updated the privacy notice to say an account can be closed in Settings.
+- Wired `NEXT_PUBLIC_BUY_ME_A_COFFEE_URL` through `siteConfig` and cleaned the stale “breeze” audience placeholders in the example env files.
+- Documented the new secrets, rate-limit bindings, security headers and Auth0 email verification in `README.md` and `AGENTS.md`.
+
+**Before deploying**
+- Confirm `public/_headers` is applied by Workers static assets (check response headers on a deployed page).
+- Configure the two rate-limit bindings in `wrangler.toml` and, if you want full identity deletion, the Auth0 M2M app with `delete:users`.
+
 ## Clean-up and fixes
 
 **Removed**

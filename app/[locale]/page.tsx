@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { Fredoka, Shantell_Sans } from 'next/font/google'
 import BrandMark from '@/components/BrandMark'
 import HomeCta from '@/components/home/HomeCta'
+import HomeLanguageLinks from '@/components/home/HomeLanguageLinks'
 import ThemeSwitch from '@/components/home/ThemeSwitch'
 import SiteFooter from '@/components/SiteFooter'
 import { torn, commonsThumb } from '@/components/home/torn'
@@ -110,21 +111,7 @@ export default function HomePage({ params }: { params: { locale: string } }) {
                 <a href="#how" className="hm-link hm-link--wide">{h.nav.how}</a>
                 <a href="#privacy" className="hm-link hm-link--wide">{h.nav.privacy}</a>
                 <Link href={`/${locale}/boards`} className="hm-link">{h.nav.plans}</Link>
-                <ul aria-label={h.nav.language} className="hm-seg">
-                  {(['en', 'fr'] as const).map(code => (
-                    <li key={code}>
-                      <a
-                        href={`/${code}`}
-                        lang={code}
-                        hrefLang={code}
-                        aria-current={code === locale ? 'page' : undefined}
-                        aria-label={code === 'en' ? 'English' : 'Français'}
-                      >
-                        {code.toUpperCase()}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
+                <HomeLanguageLinks locale={locale} label={h.nav.language} />
                 <ThemeSwitch toDark={h.nav.toDark} toLight={h.nav.toLight} />
                 <Link href={`/${locale}/calendar`} className="hm-btn hm-btn--primary hm-btn--sm">{h.nav.start}</Link>
               </nav>

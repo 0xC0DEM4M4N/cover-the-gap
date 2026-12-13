@@ -23,6 +23,7 @@ const seo = enMessages.seo
 const siteUrl = siteConfig.url
 
 // Sets the theme before first paint so there is no flash of the wrong one.
+// eslint-disable-next-line quotes -- an inline bootstrap script is clearer as a template
 const themeScript = `(function(){try{var p=localStorage.getItem('campCalendarTheme');var d=p==='dark'||((!p||p==='system')&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light')}catch(e){}})()`
 
 export const metadata: Metadata = {

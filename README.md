@@ -50,7 +50,7 @@ The site is a Cloudflare **Worker** (`wrangler.toml` has `main` and `[assets]`).
    npx wrangler d1 execute cover-the-gap-db --remote --file=./migrations/002_auth0.sql
    ```
 
-2. Auth0: create a **Single Page Application** and an **API**. Add `http://localhost:3000/auth/callback`, `http://localhost:8787/auth/callback` and `https://<your-site>/auth/callback` to the allowed callback URLs, and the same origins to logout URLs and web origins. Under the API's **Machine to Machine Applications** tab, toggle your SPA **ON**, or login fails with `invalid_request`.
+2. Auth0: create a **Single Page Application** and an **API**. Add `http://localhost:3000/auth/callback`, `http://localhost:8787/auth/callback` and `https://<your-site>/auth/callback` to the allowed callback URLs, and the same origins to logout URLs and web origins. Under the API's **Machine to Machine Applications** tab, toggle your SPA **ON**, or login fails with `invalid_request`. Turn on **email verification** for the database connection: the API will not link an existing account to an unverified email address.
 
 3. Server secrets (each prompts for the value):
 
@@ -59,7 +59,16 @@ The site is a Cloudflare **Worker** (`wrangler.toml` has `main` and `[assets]`).
    npx wrangler secret put AUTH0_AUDIENCE   # the API identifier, exactly as in Auth0
    ```
 
-4. Build variables: in the dashboard, Workers & Pages → cover-the-gap → Settings → Build → Variables and secrets, add `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_AUTH0_DOMAIN`, `NEXT_PUBLIC_AUTH0_CLIENT_ID` and `NEXT_PUBLIC_AUTH0_AUDIENCE`. They are read by `next build`, not at runtime.
+   Optional but recommended, so deleting an account also removes the Auth0 identity (a Machine to Machine app with the `delete:users` scope):
+
+   ```bash
+   npx wrangler secret put AUTH0_MGMT_CLIENT_ID
+   npx wrangler secret put AUTH0_MGMT_CLIENT_SECRET
+   ```
+
+4. Build variables: in the dashboard, Workers & Pages → cover-the-gap → Settings → Build → Variables and secrets, add `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_AUTH0_DOMAIN`, `NEXT_PUBLIC_AUTH0_CLIENT_ID` and `NEXT_PUBLIC_AUTH0_AUDIENCE`. They are read by `next build`, not at runtime. `NEXT_PUBLIC_BUY_ME_A_COFFEE_URL` is optional.
+
+5. Security: `public/_headers` sets CSP, HSTS and the other security headers for the static export; `worker/index.js` sets them for `/api/*`, `/store` and `/load`. The `RATE_LIMITER_STORE` and `RATE_LIMITER_API` bindings in `wrangler.toml` cap share uploads and API calls per IP. If you use Auth0's custom domain, add it to `connect-src` in `public/_headers`.
 
 ### Deploy by hand
 

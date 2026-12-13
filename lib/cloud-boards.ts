@@ -61,3 +61,11 @@ export async function deleteCloudBoard(id: string): Promise<void> {
     throw new Error(data.error || 'Failed to delete board')
   }
 }
+
+/** Delete the signed-in account and every plan saved to it. */
+export async function deleteAccount(): Promise<{ identityDeleted: boolean }> {
+  const resp = await authFetch('/api/me', { method: 'DELETE' })
+  const data = await resp.json().catch(() => ({}))
+  if (!resp.ok) throw new Error(data.error || 'Failed to delete account')
+  return { identityDeleted: !!data.identityDeleted }
+}
