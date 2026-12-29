@@ -16,6 +16,8 @@ export function pageMetadata({ locale, path, title, description, noindex = false
 }): Metadata {
   const full = `${title} · ${siteConfig.name}`
   const url = `/${locale}${path}`
+  // Set here because a page's own openGraph replaces the app-level one, image included.
+  const image = { url: '/opengraph-image.png', width: 1200, height: 630, alt: siteConfig.name }
   return {
     title: { absolute: full },
     description,
@@ -30,8 +32,9 @@ export function pageMetadata({ locale, path, title, description, noindex = false
       url,
       siteName: siteConfig.name,
       locale: locale === 'fr' ? 'fr_FR' : 'en_GB',
+      images: [image],
     },
-    twitter: { card: 'summary_large_image', title: full, description },
+    twitter: { card: 'summary_large_image', title: full, description, images: [image] },
     ...(noindex ? { robots: { index: false, follow: true } } : {}),
   }
 }

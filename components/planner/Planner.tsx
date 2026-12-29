@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import LocaleSwitcher from '@/components/LocaleSwitcher'
@@ -8,7 +8,7 @@ import { useTheme } from '@/components/ThemeProvider'
 import type { PlanV2 } from '@/lib/plan/types'
 import { planSummary } from '@/lib/plan/coverage'
 import { formatDuration, formatTime } from '@/lib/plan/time'
-import { fmtDate, formatMoney, monthStart, rangeLabel, toDate, weekStart } from '@/lib/plan/format'
+import { fmtDate, formatMoney, monthStart, rangeLabel, toDate, toISO, weekStart } from '@/lib/plan/format'
 import { usePlan } from './PlanProvider'
 import { usePlannerView, type ViewMode } from './usePlannerView'
 import WeekView from './WeekView'
@@ -19,10 +19,16 @@ import DayPanel from './DayPanel'
 import MultiDayPanel from './MultiDayPanel'
 import type { Selection, SelectMods } from './usePlannerView'
 import ActivitiesPanel from './ActivitiesPanel'
+import LeavePanel from './LeavePanel'
+import RequestsPanel from './RequestsPanel'
+import RemindersPanel from './RemindersPanel'
+import AskDialog, { type AskFor } from './AskDialog'
+import CalendarDialog from './CalendarDialog'
 import StartScreen from './StartScreen'
 import { SaveDialog, ShareDialog } from './dialogs'
 import { Button, Icon, PersonDot } from './ui'
 import BrandMark from '@/components/BrandMark'
+import { fetchAnswers, mergeAnswers } from '@/lib/plan/requests'
 import { personColor } from '@/lib/plan/people'
 import { textOn } from '@/lib/plan/color'
 
@@ -87,7 +93,9 @@ function Board({ plan, locale }: { plan: PlanV2; locale: string }) {
   const v = usePlannerView(plan, plan.savedName || plan.name || 'current')
   // Shift/ctrl-click picks several days; not in read-only plans.
   const onSelect = (sel: Selection, mods?: SelectMods, opts?: { wholeDay?: boolean }) => v.select(sel, readOnly ? undefined : mods, opts)
-  const [dialog, setDialog] = useState<'share' | 'save' | null>(null)
+  const [dialog, setDialog] = useState<'share' | 'save' | 'calendar' | null>(null)
+  const [ask, setAsk] = useState<AskFor | null>(null)
+  const canAsk = mode === 'local' && !readOnly
   const [notice, setNotice] = useState<string | null>(null)
   const [phoneDay, setPhoneDay] = useState<string | null>(null)
   const ids = v.visiblePeople.map(p => p.id)
@@ -119,6 +127,26 @@ function Board({ plan, locale }: { plan: PlanV2; locale: string }) {
     { id: 'month', label: t('viewMonth'), icon: 'calendar' },
     { id: 'list', label: t('viewList'), icon: 'list' },
   ]
+
+  // Look for helpers' answers when the plan opens and whenever the person comes back to it.
+  const [checking, setChecking] = useState(false)
+  const checkAnswers = async () => {
+    const today = toISO(new Date())
+    const open = (plan.requests || []).filter(r => r.slots.some(s => s.date >= today))
+    if (!open.length) return
+    setChecking(true)
+    const changed = await fetchAnswers(open)
+    setChecking(false)
+    if (changed.length) update(p => mergeAnswers(p, changed))
+  }
+  const requestIds = canAsk ? (plan.requests || []).map(r => r.id).join(',') : ''
+  useEffect(() => {
+    if (!requestIds) return
+    checkAnswers()
+    const onShow = () => { if (document.visibilityState === 'visible') checkAnswers() }
+    document.addEventListener('visibilitychange', onShow)
+    return () => document.removeEventListener('visibilitychange', onShow)
+  }, [requestIds]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const flash = (msg: string) => { setNotice(msg); window.setTimeout(() => setNotice(null), 3500) }
 
@@ -199,8 +227,8 @@ function Board({ plan, locale }: { plan: PlanV2; locale: string }) {
         </div>
 
         {/* Board + side panels */}
-        <div className="mt-6 flex flex-wrap items-start gap-6">
-          <div className="min-w-0 flex-[999_1_640px]">
+        <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(290px,330px)] lg:grid-rows-[auto_1fr]">
+          <div className="min-w-0">
             {v.view === 'week' && (
               <>
                 <div className="pl-card hidden p-4 md:block"><WeekView plan={plan} dates={v.weekDates} people={v.visiblePeople} selection={v.selection} onSelect={onSelect} isSelected={v.isSelected} multi={v.isMulti} locale={locale} /></div>
@@ -213,7 +241,7 @@ function Board({ plan, locale }: { plan: PlanV2; locale: string }) {
             {v.view === 'list' && <ListView plan={plan} dates={v.allDates} people={v.visiblePeople} selection={v.selection} onSelect={onSelect} isSelected={v.isSelected} multi={v.isMulti} locale={locale} />}
             {!v.selection && <p className="mb-0 mt-3 text-sm text-pl-muted no-print">{readOnly ? t('hintReadOnly') : t('hintSelect')}</p>}
           </div>
-          <aside className="flex min-w-[280px] flex-[1_1_320px] flex-col gap-5 no-print" aria-label={t('details')}>
+          <aside className="flex min-w-0 flex-col gap-5 no-print lg:row-span-2" aria-label={t('details')}>
             {v.selection && v.isMulti && (
               <MultiDayPanel plan={plan} cells={v.selectedCells} locale={locale}
                 touchMode={v.multiMode} onClose={() => v.endMulti()} />
@@ -221,10 +249,17 @@ function Board({ plan, locale }: { plan: PlanV2; locale: string }) {
             {v.selection && !v.isMulti && (
               <DayPanel plan={plan} selection={v.selection} locale={locale} onClose={() => v.select(null)}
                 onSelectSeveral={readOnly ? undefined : v.startMulti}
+                onAsk={canAsk ? slot => setAsk({ slot }) : undefined}
                 weekDates={v.weekDates.length ? v.weekDates : [v.selection.date]} />
             )}
             <ActivitiesPanel plan={plan} minutesInView={inView.minutesByActivity} locale={locale} inDemo={mode === 'demo'} />
           </aside>
+          {/* Under the board on wide screens; after the day's details on phones. */}
+          <div className="grid min-w-0 items-start gap-5 no-print [grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))]">
+            {canAsk && <RequestsPanel plan={plan} locale={locale} checking={checking} onCheck={checkAnswers} onAsk={() => setAsk({})} onResend={request => setAsk({ request })} onNotice={flash} />}
+            <LeavePanel plan={plan} locale={locale} canManage={canAsk} />
+            <RemindersPanel plan={plan} locale={locale} canManage={canAsk} canTick={!readOnly} onCalendar={() => setDialog('calendar')} />
+          </div>
         </div>
       </main>
 
@@ -232,6 +267,8 @@ function Board({ plan, locale }: { plan: PlanV2; locale: string }) {
         {notice && <div className="pl-card pointer-events-auto px-5 py-3 text-sm font-semibold">{notice}</div>}
       </div>
 
+      {ask && <AskDialog plan={plan} ask={ask} locale={locale} onClose={() => setAsk(null)} />}
+      {dialog === 'calendar' && <CalendarDialog plan={plan} onClose={() => setDialog(null)} />}
       {dialog === 'share' && <ShareDialog plan={plan} canEdit={!readOnly && mode !== 'demo'} onClose={() => setDialog(null)} />}
       {dialog === 'save' && (
         <SaveDialog plan={plan} onClose={() => setDialog(null)} onSaved={(name, where) => {

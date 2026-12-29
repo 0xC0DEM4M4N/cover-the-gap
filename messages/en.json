@@ -316,6 +316,10 @@
       "compare": {
         "title": "Compare plans",
         "description": "Compare two school holiday plans side by side, to see which days are covered in both, which still have gaps, and how much each one will cost."
+      },
+      "help": {
+        "title": "Can you help?",
+        "description": "Answer a request to help look after the children in the school holidays: yes or no, with no account needed."
       }
     }
   },
@@ -333,7 +337,9 @@
     "grandma": "Grandma",
     "swim": "Swimming",
     "dad": "Dad off work",
-    "away": "Family holiday"
+    "away": "Family holiday",
+    "mumName": "Mum",
+    "dadName": "Dad"
   },
   "planner": {
     "appName": "Covered",
@@ -485,6 +491,7 @@
         "people": "People & sharing",
         "plan": "Plan & day length",
         "activities": "Activities & prices",
+        "leave": "Time off work",
         "region": "Language & region",
         "display": "Display & accessibility",
         "account": "Account & data"
@@ -596,7 +603,24 @@
         "Ochre",
         "Slate"
       ],
-      "colourCustom": "Pick your own colour"
+      "colourCustom": "Pick your own colour",
+      "offWork": "{name} off work",
+      "leaveTitle": "Time off work",
+      "leaveIntro": "Add yourself and your partner, with the days of annual leave you can use for this plan.",
+      "leaveDays": "Days you can use",
+      "adultPlaceholder": "e.g. Dad",
+      "addAdult": "Add",
+      "removeAdult": "Stop counting {name}'s leave",
+      "removeAdultConfirm": "Stop counting {name}'s leave? Their days off stay in the plan.",
+      "leaveNoteBook": "Everyone you add gets an “off work” activity. Put it in the plan and the days are counted.",
+      "leaveNoteHalf": "Up to half of your day counts as half a day's leave. Weekends and bank holidays count as none.",
+      "leaveNoteBoth": "Family holidays count for everyone. Change that under Activities & prices.",
+      "bookBy": "Book by (optional)",
+      "bookByHint": "You'll see it on the plan until it's booked.",
+      "alreadyBooked": "Already booked",
+      "isBooked": "booked",
+      "bookByShort": "book by {date}",
+      "usesLeave": "Uses annual leave from"
     },
     "thisWeekTitle": "This week",
     "thisMonthTitle": "This month",
@@ -611,7 +635,100 @@
     "stopSelecting": "Stop selecting",
     "bookedDays": "Booked.",
     "clearedDays": "Cleared.",
-    "selectedDaysLabel": "Selected days"
+    "selectedDaysLabel": "Selected days",
+    "leave": {
+      "title": "Time off work",
+      "empty": "See how much annual leave the holidays will use, for you and your partner.",
+      "add": "Count our leave",
+      "left": "{days, plural, =0 {none left} one {# day left} other {# days left}}",
+      "over": "{days, plural, one {# day over} other {# days over}}",
+      "used": "{used} of {allowance, plural, one {# day} other {# days}} used",
+      "together": "{days, plural, =0 {No days when you're both off.} one {# day when you're both off.} other {# days when you're both off.}}",
+      "hintLeft": "{name} will have {days, plural, =0 {no leave} one {# day of leave} other {# days of leave}} left.",
+      "hintOver": "This takes {name} {days, plural, one {# day} other {# days}} over their leave."
+    },
+    "ask": {
+      "title": "Ask for help",
+      "short": "Ask",
+      "open": "Ask someone",
+      "empty": "Send a gap to Grandma, a friend or a neighbour. They answer from a link, with no account.",
+      "check": "Check for answers",
+      "checking": "Checking…",
+      "waiting": "no answer yet",
+      "waitingFor": "Asked {name}, no answer yet",
+      "saidYes": "said yes",
+      "saidNo": "can't make it",
+      "saidSome": "can do some of it",
+      "can": "can do it",
+      "cannot": "can't do it",
+      "addToPlan": "Add to plan",
+      "inPlan": "In your plan",
+      "added": "{added, plural, one {Added to your plan.} other {# times added to your plan.}}",
+      "addedSome": "{added, plural, =0 {Nothing added} one {# time added} other {# times added}}. {skipped, plural, one {# was} other {# were}} already covered.",
+      "withdrawn": "{name} can't do {count, plural, one {this any more, but it's} other {these any more, but they're}} still in your plan.",
+      "takeOut": "Take out of the plan",
+      "sendAgain": "Send link again",
+      "cancel": "Cancel request",
+      "cancelLabel": "Cancel the request to {name}",
+      "cancelConfirm": "Cancel the request to {name}? The link will stop working.",
+      "remove": "Remove",
+      "removeLabel": "Remove {name}'s answer",
+      "removeConfirm": "Remove {name}'s answer from this list? The link will stop working. Anything already in your plan stays.",
+      "failedCancel": "Couldn't do that just now. Check your connection and try again.",
+      "dialogTitle": "Ask someone to help",
+      "helper": "Who are you asking?",
+      "helperPlaceholder": "e.g. Grandma",
+      "from": "Your name",
+      "which": "Which times?",
+      "note": "Add a note (optional)",
+      "notePlaceholder": "e.g. Pick up from the leisure centre",
+      "makeLink": "Make the link",
+      "noGaps": "There are no gaps left to ask about. Everything from today on is covered.",
+      "errorHelper": "Say who you're asking.",
+      "errorFrom": "Add your name, so they know who's asking.",
+      "errorSlots": "Tick at least one time.",
+      "errorSend": "Couldn't make the link just now. Check your connection and try again.",
+      "privacy": "They see only the names, the times you tick and your note, never the rest of your plan. It's encrypted, so we can't read it.",
+      "sendTitle": "Send it to {name}",
+      "sendIntro": "{name} opens the link and taps yes or no. The answer shows up here, sometimes a minute later.",
+      "messageText": "Hi {name}, could you help with the children? The times are here, and you can answer with one tap: {url}",
+      "emailSubject": "Could you help with the children?",
+      "whatsapp": "Send by WhatsApp",
+      "sms": "Text message",
+      "email": "Email",
+      "link": "Link to the question",
+      "linkNote": "Anyone with this link can answer, so send it only to the person you're asking."
+    },
+    "reminders": {
+      "title": "Calendar and reminders",
+      "empty": "Give an activity a “book by” date and it shows here until it's booked.",
+      "setDate": "Set a date",
+      "bookBy": "Book {activity} by {date}",
+      "daysLeft": "{days, plural, one {# day left} other {# days left}}",
+      "today": "Last day to book",
+      "late": "{days, plural, one {# day late} other {# days late}}",
+      "remind": "Remind me",
+      "remindLabel": "Remind me to book {activity}: adds it to your calendar",
+      "booked": "Booked",
+      "bookedLabel": "Mark {activity} as booked",
+      "eventTitle": "Book {activity}",
+      "fileRemind": "book-by-reminder",
+      "toCalendar": "Add to my calendar",
+      "who": "Whose plans?",
+      "alert": "Remind me",
+      "alertHint": "Google Calendar may use its own reminder settings instead.",
+      "alerts": {
+        "evening": "At 7pm the evening before",
+        "hour": "An hour before",
+        "none": "No reminders"
+      },
+      "includeGaps": "Include the gaps nobody is covering",
+      "gapTitle": "Nobody has {names} yet",
+      "count": "{count, plural, =0 {Nothing to add yet.} one {# event to add.} other {# events to add.}}",
+      "download": "Download",
+      "downloaded": "Downloaded. Open the file to add it to your calendar.",
+      "copyNote": "This is a copy. If the plan changes, delete the old events and add it again. On a computer, Google Calendar opens it from Settings, then Import."
+    }
   },
   "home": {
     "metaTitle": "School holiday planner for working parents",
@@ -629,42 +746,12 @@
       "home": "{name} home page"
     },
     "heroTitle": "Every day of the holidays, covered.",
-    "heroText": "Plan camps, clubs and family help hour by hour, for each child. Spot the gaps before they spot you, and know what it'll all cost.",
+    "heroText": "Covered is the free planner that shows who has the children each hour, where nobody does, and what it will all cost.",
     "ctaStart": "Start a plan, it's free",
     "ctaOpen": "Open your plan",
     "ctaExample": "Look at an example",
-    "noSignup": "No sign-up. Your plan stays in this browser until you choose to sync.",
-    "how": {
-      "title": "Three steps, about one evening.",
-      "steps": [
-        {
-          "title": "Set the dates and your day",
-          "text": "Pick the holiday, add each child, and say when you need cover, say 08:00 to 18:00. Bank holidays fill in for you."
-        },
-        {
-          "title": "Drop in what's booked",
-          "text": "Camp 9 till 3, Grandma after. Each activity fills its share of the day, and whatever's left shows up as a gap."
-        },
-        {
-          "title": "Share one link",
-          "text": "Your partner, the grandparents, your ex. Everyone sees the same plan, and you decide who can edit it."
-        }
-      ]
-    },
     "why": {
       "title": "Your calendar shows events. This shows what isn't covered."
-    },
-    "notes": {
-      "gapsTitle": "Gaps to the quarter hour",
-      "gapsText": "Camp ends at 3, Grandma can't come till 4:30. Those 90 minutes show up as a gap, and in the total.",
-      "costTitle": "The cost, before you book",
-      "costText": "Price by the day, the session or the hour. Totals add up per child, per week and for the whole holiday.",
-      "perDay": "about {amount} a day",
-      "kidsTitle": "Every child, one page",
-      "kidsText": "Different camps, different ages. See at a glance where only one of them is sorted.",
-      "maya": "Maya, 9",
-      "leo": "Leo, 6",
-      "add": "+ add"
     },
     "privacy": {
       "title": "Private by default.",
@@ -677,16 +764,104 @@
       ],
       "link": "Read the privacy notice"
     },
-    "final": {
-      "title": "Six weeks of summer. Sorted by bedtime.",
-      "text": "Works for half-term, Easter, Christmas and those surprise inset days too."
-    },
     "shots": {
-      "week": "A week in the planner for Maya and Leo: camp, Grandma and swimming fill most days, and the uncovered hours are marked as gaps.",
-      "start": "Setting up a plan: the holiday dates, each child, and the hours you need cover.",
-      "day": "One day for one child: camp from 9 to 3, then Grandma, with the cost of the day.",
-      "share": "The share menu: a view-only link or a copy someone else can edit.",
-      "month": "The whole month for two children, with each day's cover and the gaps."
+      "week": "A week in the planner for Maya and Leo: camp, Grandma and swimming fill most days, and the uncovered hours are marked as gaps."
+    },
+    "scene": {
+      "problem": {
+        "summer": "School's out for six weeks. Work isn't.",
+        "winter": "School's out for two weeks. Work isn't."
+      },
+      "gets": [
+        "Spot every gap",
+        "Add up the cost",
+        "Share one plan"
+      ],
+      "story": "One day of the holidays, from eight till six. Holiday camp has the children until three, and Grandma can't come until half past four. Covered shows the 90 minutes when nobody has them. Aunty Jo steps in, and the whole day is covered.",
+      "captions": [
+        {
+          "when": "08:00",
+          "title": "Out of the door by eight."
+        },
+        {
+          "when": "09:00 to 15:00",
+          "title": "Holiday camp",
+          "text": {
+            "summer": "Booked, paid for, sunscreen packed.",
+            "winter": "Booked, paid for, gloves on a string."
+          }
+        },
+        {
+          "when": "15:00 to 16:30",
+          "title": "Camp ends. Grandma can't come till half four.",
+          "text": "90 minutes nobody is covering. Covered spots it first."
+        },
+        {
+          "when": "15:00 to 16:30",
+          "title": "Aunty Jo has it.",
+          "text": "Drop someone in, and the gap closes."
+        },
+        {
+          "when": "16:30 to 18:00",
+          "title": {
+            "summer": "Grandma, with tea and a story",
+            "winter": "Grandma, with hot chocolate"
+          }
+        }
+      ],
+      "bar": {
+        "travel": "Travel",
+        "camp": "Holiday camp, 9 till 3",
+        "gran": "Grandma",
+        "nobody": "Nobody",
+        "empty": "8 till 6, and nobody has the children yet"
+      },
+      "jo": "Aunty Jo",
+      "nobodySign": "Nobody, 3 till 4:30",
+      "toCover": "{time} to cover",
+      "allCovered": "All covered",
+      "end": {
+        "title": "That's one day covered.",
+        "text": "Now do the rest. It takes about an evening."
+      },
+      "pause": "Pause motion",
+      "play": "Play motion"
+    },
+    "player": {
+      "title": "Three steps, about one evening.",
+      "s1t": "Set the dates and your day",
+      "s1": "Pick the holiday, add each child, and say when you need cover. Bank holidays fill in for you.",
+      "s2t": "Drop in what's booked",
+      "s2": "Camp 9 till 3, Grandma after. Whatever's left shows up as a gap.",
+      "s3t": "Share one link",
+      "s3": "Your partner, the grandparents, your ex. You decide who can edit it.",
+      "describe": "Animation: a week is set up from Monday to Friday, eight till six. Camp, Grandma, swimming and Dad off work drop into it, Aunty Jo fills the last gap, and the plan is shared with one link.",
+      "bigLabel": "Play how it works, 24 seconds, no sound",
+      "big": "Watch how it works",
+      "small": "24 seconds, no sound",
+      "gap": "Gap: 15:00 to 16:30",
+      "seek": "Position in the animation",
+      "camp": "Holiday camp",
+      "club": "Football club",
+      "dad": "Dad off work",
+      "swim": "Swimming",
+      "jo": "Aunty Jo",
+      "gran": "Grandma",
+      "link": "One link",
+      "left": "left to cover",
+      "edit": "Can edit",
+      "view": "Can view",
+      "maya": "Maya, 9",
+      "leo": "Leo, 6",
+      "mum": "Mum",
+      "play": "Play",
+      "d0": "Mon",
+      "d1": "Tue",
+      "d2": "Wed",
+      "d3": "Thu",
+      "d4": "Fri",
+      "pause": "Pause",
+      "seekText": "{n} of 24 seconds"
     }
   },
   "footer": {
@@ -699,8 +874,7 @@
     "coffeeLabel": "Buy me a coffee (opens in a new tab)",
     "otherLang": "Français",
     "otherLangCode": "fr",
-    "terms": "Terms",
-    "photo": "Photograph:"
+    "terms": "Terms"
   },
   "age": {
     "title": "Before you sign in",
@@ -712,5 +886,35 @@
     "blockedTitle": "Sorry, you can't have an account",
     "blocked": "Covered accounts are for people aged {age} or over. You can still plan without an account: your plan stays in this browser.",
     "close": "Close"
+  },
+  "help": {
+    "skip": "Skip to the question",
+    "loading": "Opening the question…",
+    "title": "{name}, can you help {from}?",
+    "intro": "{from} is looking for someone to have the children {count, plural, one {at this time} other {at these times}}.",
+    "yes": "Yes, I can",
+    "no": "Sorry, I can't",
+    "message": "Add a message (optional)",
+    "send": "Send my answer",
+    "sending": "Sending…",
+    "errorAll": "Choose yes or no for each time.",
+    "errorSend": "Your answer didn't go through. Check your connection and try again.",
+    "thanksYes": "Thank you, {name}!",
+    "thanksNo": "Thanks for letting them know, {name}.",
+    "willSee": "{from} will see your answer. You can close this page.",
+    "youCan": "You said yes",
+    "youCant": "You said you can't",
+    "toCalendar": "Add to my calendar",
+    "change": "Change my answer",
+    "eventTitle": "Looking after {children}",
+    "eventCalendar": "Looking after the children",
+    "file": "looking-after-the-children",
+    "goneTitle": "This question isn't here any more",
+    "goneText": "It may have been cancelled, or part of the link may be missing. Ask the person who sent it for a new one.",
+    "offlineTitle": "We couldn't open the question",
+    "offlineText": "Check your connection and try again.",
+    "retry": "Try again",
+    "about": "Covered is a free planner for childcare in the school holidays. Your answer is encrypted, so only the person who asked can read it.",
+    "privacy": "Privacy"
   }
 }

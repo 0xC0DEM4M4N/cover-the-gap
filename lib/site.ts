@@ -4,7 +4,7 @@
  */
 export const siteConfig = {
   name: 'Covered',
-  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://cover-the-gap.pages.dev').replace(/\/$/, ''),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://covered.hannahredmond.co.uk').replace(/\/$/, ''),
   buyMeACoffeeUrl: process.env.NEXT_PUBLIC_BUY_ME_A_COFFEE_URL || 'https://buymeacoffee.com/hmr0001j',
   buyMeACoffeeId: 'hmr0001j',
 }

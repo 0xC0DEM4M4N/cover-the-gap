@@ -21,6 +21,8 @@ export default function DemoPage() {
     swim: t('swim'),
     dad: t('dad'),
     away: t('away'),
+    mumName: t('mumName'),
+    dadName: t('dadName'),
   }), [t])
   return (
     <PlanProvider demoPlan={plan}>

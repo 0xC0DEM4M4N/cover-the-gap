@@ -8,6 +8,7 @@ import * as store from '../functions/store.js'
 import * as load from '../functions/load.js'
 import * as me from '../functions/api/me.js'
 import * as boards from '../functions/api/boards/index.js'
+import * as requests from '../functions/api/requests.js'
 import * as board from '../functions/api/boards/[id].js'
 import { checkRateLimit } from '../functions/_shared/rate-limit.js'
 import { withSecurityHeaders } from '../functions/_shared/headers.js'
@@ -18,6 +19,9 @@ const routes = [
   { pattern: /^\/load\/?$/, handler: load },
   { pattern: /^\/api\/me\/?$/, handler: me },
   { pattern: /^\/api\/boards\/?$/, handler: boards },
+  { pattern: /^\/api\/requests\/?$/, handler: requests },
+  { pattern: /^\/api\/requests\/([^/]+)\/?$/, handler: requests, params: m => ({ id: m[1] }) },
+  { pattern: /^\/api\/requests\/([^/]+)\/(reply)\/?$/, handler: requests, params: m => ({ id: m[1], action: m[2] }) },
   { pattern: /^\/api\/boards\/([^/]+)\/?$/, handler: board, params: m => ({ id: decodeURIComponent(m[1]) }) },
 ]
 

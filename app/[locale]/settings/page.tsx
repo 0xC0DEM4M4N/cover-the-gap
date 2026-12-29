@@ -23,9 +23,11 @@ import { deleteSave, listSaves, loadSave, saveCurrent } from '@/lib/plan/storage
 import { deleteAccount, saveCloudBoard } from '@/lib/cloud-boards'
 import { PERSON_COLOURS, personColor, shortLabels } from '@/lib/plan/people'
 import { textOn } from '@/lib/plan/color'
+import { addAdult, leaveUse, removeAdult, updateAdult } from '@/lib/plan/leave'
+import { fmtDate } from '@/lib/plan/format'
 
-type Tab = 'people' | 'plan' | 'activities' | 'region' | 'display' | 'account'
-const TABS: Tab[] = ['people', 'plan', 'activities', 'region', 'display', 'account']
+type Tab = 'people' | 'plan' | 'activities' | 'leave' | 'region' | 'display' | 'account'
+const TABS: Tab[] = ['people', 'plan', 'activities', 'leave', 'region', 'display', 'account']
 
 export default function SettingsPage() {
   return (
@@ -77,7 +79,7 @@ function Settings() {
         </nav>
 
         <main id="settings-main" className="flex min-w-0 flex-[999_1_560px] flex-col gap-5">
-          {!plan && ['people', 'plan', 'activities'].includes(tab) ? (
+          {!plan && ['people', 'plan', 'activities', 'leave'].includes(tab) ? (
             <section className="pl-card p-6">
               <p className="m-0 text-[15px]">{t('noPlan')}</p>
               <Link href={`/${locale}/calendar`} className="mt-3 inline-flex min-h-[44px] items-center rounded-[10px] bg-pl-accent px-4 text-sm font-semibold text-pl-onaccent no-underline">{t('createOne')}</Link>
@@ -87,6 +89,7 @@ function Settings() {
               {tab === 'people' && plan && <PeopleSection plan={plan} locale={locale} />}
               {tab === 'plan' && plan && <PlanSection plan={plan} />}
               {tab === 'activities' && plan && <ActivitiesSection plan={plan} locale={locale} />}
+              {tab === 'leave' && plan && <LeaveSection plan={plan} />}
               {tab === 'region' && <RegionSection plan={plan} locale={locale} />}
               {tab === 'display' && <DisplaySection />}
               {tab === 'account' && <AccountSection plan={plan} locale={locale} />}
@@ -311,7 +314,7 @@ function ActivitiesSection({ plan, locale }: { plan: PlanV2; locale: string }) {
               <Swatch color={a.color} size={16} />
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold">{a.name}</span>
-                <span className="text-[13px] text-pl-muted">{priceLabel(a.price, plan, locale, pt)}{a.kind === 'school' ? ` · ${t('kindSchool')}` : ''}</span>
+                <span className="text-[13px] text-pl-muted">{priceLabel(a.price, plan, locale, pt)}{a.kind === 'school' ? ` · ${t('kindSchool')}` : ''}{a.bookBy ? ` · ${a.booked ? t('isBooked') : t('bookByShort', { date: fmtDate(a.bookBy, locale, { day: 'numeric', month: 'short' }) })}` : ''}</span>
               </span>
               <Button size="sm" onClick={() => setEditing(editing === a.id ? null : a.id)} aria-expanded={editing === a.id}>{t('edit')}</Button>
             </div>
@@ -335,11 +338,14 @@ function ActivityEditor({ plan, activity, onDone }: { plan: PlanV2; activity: Ac
   const [per, setPer] = useState<PricePer>(activity.price.per)
   const [amount, setAmount] = useState(activity.price.amount ? String(activity.price.amount) : '')
   const [school, setSchool] = useState(activity.kind === 'school')
+  const [bookBy, setBookBy] = useState(activity.bookBy || '')
+  const [booked, setBooked] = useState(!!activity.booked)
+  const [leaveFor, setLeaveFor] = useState(activity.leaveFor || [])
   const uses = activityUsage(plan, activity.id)
 
   const save = () => {
     const value = per === 'free' ? 0 : Math.max(0, Number(amount.replace(',', '.')) || 0)
-    update(p => updateActivity(p, activity.id, { name: name.trim() || activity.name, color, kind: school ? 'school' : 'care', price: { amount: value, per } }))
+    update(p => updateActivity(p, activity.id, { name: name.trim() || activity.name, color, kind: school ? 'school' : 'care', price: { amount: value, per }, leaveFor: leaveFor.length ? leaveFor : undefined, bookBy: bookBy || undefined, booked: booked || undefined }))
     onDone()
   }
 
@@ -367,6 +373,22 @@ function ActivityEditor({ plan, activity, onDone }: { plan: PlanV2; activity: Ac
         )}</Field>
         <Field label={t('price')}>{id => <input id={id} inputMode="decimal" disabled={per === 'free'} className={inputClass} value={per === 'free' ? '' : amount} onChange={e => setAmount(e.target.value)} />}</Field>
       </div>
+      <div className="grid items-end gap-2.5 sm:grid-cols-2">
+        <Field label={t('bookBy')} hint={t('bookByHint')}>{id => <input id={id} type="date" className={inputClass} value={bookBy} onChange={e => setBookBy(e.target.value)} />}</Field>
+        <label className="flex min-h-[44px] items-center gap-2.5 self-start text-sm sm:mt-6"><input type="checkbox" className="h-5 w-5 accent-[var(--pl-accent)]" checked={booked} onChange={e => setBooked(e.target.checked)} />{t('alreadyBooked')}</label>
+      </div>
+      {(plan.adults || []).length > 0 && (
+        <fieldset className="m-0 border-0 p-0">
+          <legend className="mb-1 p-0 text-[13px] font-semibold">{t('usesLeave')}</legend>
+          <div className="flex flex-wrap gap-x-5">
+            {plan.adults!.map(a => (
+              <label key={a.id} className="flex min-h-[44px] items-center gap-2.5 text-sm">
+                <input type="checkbox" className="h-5 w-5 accent-[var(--pl-accent)]" checked={leaveFor.includes(a.id)} onChange={e => setLeaveFor(e.target.checked ? [...leaveFor, a.id] : leaveFor.filter(x => x !== a.id))} />{a.name}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
       <label className="flex items-start gap-2.5 text-sm">
         <input type="checkbox" className="mt-0.5 h-5 w-5 accent-[var(--pl-accent)]" checked={school} onChange={e => setSchool(e.target.checked)} />
         <span>{t('countsAsSchool')}<span className="block text-xs text-pl-muted">{t('countsAsSchoolHint')}</span></span>
@@ -379,6 +401,51 @@ function ActivityEditor({ plan, activity, onDone }: { plan: PlanV2; activity: Ac
         </Button>
       </div>
     </form>
+  )
+}
+
+// ------------------------------------------------------------------ leave
+
+function LeaveSection({ plan }: { plan: PlanV2 }) {
+  const t = useTranslations('planner.settingsPage')
+  const lt = useTranslations('planner.leave')
+  const { update } = usePlan()
+  const [name, setName] = useState('')
+  const [days, setDays] = useState('')
+  const use = leaveUse(plan)
+
+  const add = () => {
+    if (!name.trim()) return
+    update(p => addAdult(p, name, Number(days.replace(',', '.')), t('offWork', { name: name.trim() })))
+    setName('')
+    setDays('')
+  }
+
+  return (
+    <Section id="leave-title" title={t('leaveTitle')} intro={t('leaveIntro')}>
+      {use.length > 0 && (
+        <ul className="m-0 mb-3 flex list-none flex-col gap-2 p-0">
+          {use.map(u => (
+            <li key={u.adult.id} className="flex flex-wrap items-end gap-2.5 rounded-xl bg-pl-subtle p-3.5">
+              <div className="flex-[2_1_140px]"><Field label={t('name')}>{id => <input id={id} className={inputClass} defaultValue={u.adult.name} onBlur={e => { const v = e.target.value.trim(); if (v && v !== u.adult.name) update(p => updateAdult(p, u.adult.id, { name: v })); else e.target.value = u.adult.name }} />}</Field></div>
+              <div className="flex-[1_1_100px]"><Field label={t('leaveDays')}>{id => <input id={id} type="number" min={0} max={366} step={0.5} inputMode="decimal" className={inputClass} defaultValue={u.adult.allowance} onBlur={e => { const v = Number(e.target.value); if (v !== u.adult.allowance) update(p => updateAdult(p, u.adult.id, { allowance: v })) }} />}</Field></div>
+              <Button variant="danger" onClick={() => { if (window.confirm(t('removeAdultConfirm', { name: u.adult.name }))) update(p => removeAdult(p, u.adult.id)) }} aria-label={t('removeAdult', { name: u.adult.name })}>{t('removePerson')}</Button>
+              <p className={`m-0 basis-full text-[13px] font-semibold ${u.left < 0 ? 'text-pl-gap' : 'text-pl-muted'}`} aria-live="polite">{lt('used', { used: u.used, allowance: u.adult.allowance })} · {u.left < 0 ? lt('over', { days: -u.left }) : lt('left', { days: u.left })}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+      <form className="flex flex-wrap items-end gap-2.5 rounded-xl border border-dashed border-pl-field p-3.5" onSubmit={e => { e.preventDefault(); add() }}>
+        <div className="flex-[2_1_140px]"><Field label={t('name')}>{id => <input id={id} className={inputClass} value={name} placeholder={t('adultPlaceholder')} onChange={e => setName(e.target.value)} />}</Field></div>
+        <div className="flex-[1_1_100px]"><Field label={t('leaveDays')}>{id => <input id={id} type="number" min={0} max={366} step={0.5} inputMode="decimal" className={inputClass} value={days} onChange={e => setDays(e.target.value)} />}</Field></div>
+        <Button variant="primary" type="submit" disabled={!name.trim()}>{t('addAdult')}</Button>
+      </form>
+      <ul className="mb-0 mt-4 flex flex-col gap-1.5 pl-5 text-[13px] text-pl-muted">
+        <li>{t('leaveNoteBook')}</li>
+        <li>{t('leaveNoteHalf')}</li>
+        <li>{t('leaveNoteBoth')}</li>
+      </ul>
+    </Section>
   )
 }
 

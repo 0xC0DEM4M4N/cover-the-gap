@@ -1,4 +1,4 @@
-# Agent Notes: Breeze
+# Agent Notes: Covered
 
 ## Project type
 
@@ -25,6 +25,8 @@ Next.js 14 static export served by a Cloudflare Worker with static assets. No Ne
 - **Local dev**: copy `.dev.vars.example` → `.dev.vars` and `.env.example` → `.env.local`.
 - **Checks**: `npm test` (Vitest) and `npm run typecheck` before committing.
 - **Privacy**: the landing page promises no cookies and no analytics. Don't add tracking without updating that copy.
+- **Home page**: scene markup in `app/[locale]/page.tsx`, motion in `lib/home/motion.ts`, styles in `styles/home/home.css` (scoped to `.pg`), generated artwork in `components/home/art/`.
+- **Helper requests**: encrypted like share links. Never send the key to the server, and strip `plan.requests` from anything shared.
 - **i18n**: all user-facing strings go in `messages/en.json` and `messages/fr.json`. Use `next-intl`'s `useTranslations` in components. `/` picks a language from an explicit choice stored in `localStorage` (`locale`), then the browser's languages, then English — see `pickLocale` in `lib/i18n.ts`. Any new language control must call `rememberLocale()`.
 
 ## Client-side state

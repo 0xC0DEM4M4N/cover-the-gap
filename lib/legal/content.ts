@@ -1,7 +1,8 @@
 /**
  * DRAFT legal text for Covered, written as a starting point and NOT legal
  * advice. Have a lawyer review it before launch. The operator details below
- * were filled in on 11 December 2026. The outside services come from
+ * were filled in on 11 December 2026; version 1.1 (29 December 2026) added
+ * helper requests, annual leave and calendar files. The outside services come from
  * ./subprocessors.ts, so keep that list true.
  */
 import type { Locale } from './subprocessors'
@@ -36,9 +37,11 @@ const privacy: Record<Locale, LegalDoc> = {
       {
         heading: 'What we keep, and where',
         list: [
-          'Your plan, on your device: plan name, dates, the hours you need covered, each child’s first name (and age if you add it), activities, bookings and prices. It is kept in your browser’s storage and never leaves your device unless you share it or sign in.',
+          'Your plan, on your device: plan name, dates, the hours you need covered, each child’s first name (and age if you add it), activities, bookings and prices, and, if you add them, the names of parents and the days of annual leave they can use. It is kept in your browser’s storage and never leaves your device unless you share it or sign in.',
           'Your settings, on your device: theme, language, which children are shown, and whether you have answered the age question for accounts. We never keep the year you enter.',
           'Shared links: when you share a plan, your browser encrypts it and we store only the encrypted copy. The key is in the link itself and never reaches us, so we cannot read it. A link is deleted after about 13 months without being opened.',
+          'Requests to helpers: when you ask someone to cover a time, your browser encrypts your name, theirs, the children’s names, the times and your note, and their answer is encrypted too. The key is in the link, so we cannot read either. Both are deleted when you cancel or remove the request, or otherwise about two weeks after the last date asked about (at least 30 days, at most about 13 months, after you sent it).',
+          'Calendar files: made on your device when you download them. Once you add one to a calendar, that calendar’s own privacy policy applies.',
           'Accounts (optional): if you sign in, we keep your email address, an account ID, and the plans you save to your account, until you delete them, close your account in Settings, or ask us to close it.',
         ],
       },
@@ -46,7 +49,7 @@ const privacy: Record<Locale, LegalDoc> = {
       { heading: 'Why we use it', paragraphs: ['We use your data only to run the planner you asked for: to show and save your plan, to share it with the people you choose, and to keep your account working. The legal basis is providing the service you request (contract) and, for keeping the service secure, our legitimate interests. We do not sell your data, show ads, or use analytics or tracking.'] },
       { heading: 'Services that see your data', paragraphs: ['These outside services process data for us. Each has its own privacy policy.'], services: true },
       { heading: 'Cookies and storage', paragraphs: ['Covered sets no advertising or analytics cookies. It uses your browser’s storage to keep your plan and settings, and, if you sign in, Auth0 stores what it needs to keep you signed in. All of this is needed for the planner to work, so there is nothing to opt in to. The coffee link in the footer simply opens Buy Me a Coffee’s own site.'] },
-      { heading: 'How long we keep it', list: ['Plans and settings on your device: until you clear them (Settings › Account & data) or clear your browser.', 'Shared links: about 13 months after they were last opened.', 'Account data: until you delete your plans, close your account in Settings, or ask us to close it.'] },
+      { heading: 'How long we keep it', list: ['Plans and settings on your device: until you clear them (Settings › Account & data) or clear your browser.', 'Shared links: about 13 months after they were last opened.', 'Requests to helpers: until you cancel or remove them, or about two weeks after the last date asked about (at least 30 days).', 'Account data: until you delete your plans, close your account in Settings, or ask us to close it.'] },
       { heading: 'Your rights', paragraphs: ['You can ask to see, correct, export or delete the data we hold about you, or object to how we use it. Email contact@hannahredmond.co.uk and we will reply within one month. You can also complain to your data protection authority (in the UK, the ICO; in France, the CNIL).'] },
       { heading: 'Changes', paragraphs: ['If this policy changes, we will update the date and version above, and tell signed-in users of any important change.'] },
     ],
@@ -61,9 +64,11 @@ const privacy: Record<Locale, LegalDoc> = {
       {
         heading: 'Ce que nous conservons, et où',
         list: [
-          'Votre planning, sur votre appareil : nom, dates, heures à couvrir, prénom de chaque enfant (et son âge si vous l’ajoutez), activités, réservations et tarifs. Il est conservé dans le stockage de votre navigateur et ne quitte votre appareil que si vous le partagez ou vous connectez.',
+          'Votre planning, sur votre appareil : nom, dates, heures à couvrir, prénom de chaque enfant (et son âge si vous l’ajoutez), activités, réservations et tarifs, et, si vous les ajoutez, le nom des parents et leurs jours de congé disponibles. Il est conservé dans le stockage de votre navigateur et ne quitte votre appareil que si vous le partagez ou vous connectez.',
           'Vos réglages, sur votre appareil : thème, langue, enfants affichés, et si vous avez répondu à la question d’âge pour les comptes. Nous ne conservons jamais l’année saisie.',
           'Liens partagés : quand vous partagez un planning, votre navigateur le chiffre et nous ne stockons que la copie chiffrée. La clé se trouve dans le lien lui-même et ne nous parvient jamais : nous ne pouvons pas le lire. Un lien est supprimé après environ 13 mois sans être ouvert.',
+          'Demandes de coup de main : quand vous demandez à quelqu’un de couvrir un créneau, votre navigateur chiffre votre prénom, le sien, ceux des enfants, les horaires et votre mot ; la réponse est chiffrée elle aussi. La clé se trouve dans le lien : nous ne pouvons lire ni l’une ni l’autre. Les deux sont supprimées quand vous annulez ou retirez la demande, ou sinon environ deux semaines après la dernière date demandée (au moins 30 jours, au plus 13 mois environ, après l’envoi).',
+          'Fichiers d’agenda : créés sur votre appareil au moment du téléchargement. Une fois ajoutés à un agenda, c’est la politique de confidentialité de cet agenda qui s’applique.',
           'Comptes (facultatifs) : si vous vous connectez, nous conservons votre adresse e-mail, un identifiant de compte et les plannings enregistrés dans votre compte, jusqu’à ce que vous les supprimiez, fermiez votre compte dans les réglages, ou nous demandiez de le fermer.',
         ],
       },
@@ -71,7 +76,7 @@ const privacy: Record<Locale, LegalDoc> = {
       { heading: 'Pourquoi nous les utilisons', paragraphs: ['Nous utilisons vos données uniquement pour faire fonctionner le planning demandé : l’afficher et l’enregistrer, le partager avec les personnes de votre choix et faire fonctionner votre compte. La base légale est la fourniture du service demandé (contrat) et, pour la sécurité du service, notre intérêt légitime. Nous ne vendons pas vos données, n’affichons pas de publicité et n’utilisons ni statistiques ni pistage.'] },
       { heading: 'Les services qui voient vos données', paragraphs: ['Ces services externes traitent des données pour nous. Chacun a sa propre politique de confidentialité.'], services: true },
       { heading: 'Cookies et stockage', paragraphs: ['Covered ne dépose aucun cookie publicitaire ni de mesure d’audience. Il utilise le stockage de votre navigateur pour conserver votre planning et vos réglages et, si vous vous connectez, Auth0 conserve ce qui est nécessaire pour vous garder connecté. Tout cela est indispensable au fonctionnement du planning : il n’y a donc rien à accepter. Le lien « café » du pied de page ouvre simplement le site de Buy Me a Coffee.'] },
-      { heading: 'Durée de conservation', list: ['Plannings et réglages sur votre appareil : jusqu’à ce que vous les effaciez (Réglages › Compte et données) ou vidiez votre navigateur.', 'Liens partagés : environ 13 mois après leur dernière ouverture.', 'Données du compte : jusqu’à ce que vous supprimiez vos plannings, fermiez votre compte dans les réglages, ou nous demandiez de le fermer.'] },
+      { heading: 'Durée de conservation', list: ['Plannings et réglages sur votre appareil : jusqu’à ce que vous les effaciez (Réglages › Compte et données) ou vidiez votre navigateur.', 'Liens partagés : environ 13 mois après leur dernière ouverture.', 'Demandes de coup de main : jusqu’à ce que vous les annuliez ou les retiriez, ou environ deux semaines après la dernière date demandée (au moins 30 jours).', 'Données du compte : jusqu’à ce que vous supprimiez vos plannings, fermiez votre compte dans les réglages, ou nous demandiez de le fermer.'] },
       { heading: 'Vos droits', paragraphs: ['Vous pouvez demander à consulter, corriger, exporter ou supprimer vos données, ou vous opposer à leur utilisation. Écrivez à contact@hannahredmond.co.uk : nous répondrons sous un mois. Vous pouvez aussi saisir l’autorité de protection des données (en France, la CNIL ; au Royaume-Uni, l’ICO).'] },
       { heading: 'Modifications', paragraphs: ['Si cette politique change, nous mettrons à jour la date et la version ci-dessus, et préviendrons les utilisateurs connectés de tout changement important.'] },
     ],

@@ -14,6 +14,8 @@ export async function createShareUrl(plan: PlanV2, opts: { editable?: boolean; b
   const payload: PlanV2 = { ...plan, lastUpdated: new Date().toISOString() }
   if (opts.editable) payload.editKey = generateEditKey()
   else delete payload.editKey
+  // The keys to questions sent to helpers stay with the person who asked.
+  delete payload.requests
 
   const encrypted = await encryptData(payload)
   const resp = await fetch('/store', {

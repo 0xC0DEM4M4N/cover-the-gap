@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useId, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
+import { useTranslations } from 'next-intl'
 import { textOn } from '@/lib/plan/color'
 
 type Variant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'gap'
@@ -28,13 +29,17 @@ export function Button({ variant = 'secondary', className = '', size = 'md', ...
 export function Dialog({ title, onClose, children, footer, wide = false }: { title: string; onClose: () => void; children: ReactNode; footer?: ReactNode; wide?: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const titleId = useId()
+  const t = useTranslations('common')
+  // Kept in a ref so a re-render of the page behind never moves the focus.
+  const close = useRef(onClose)
+  close.current = onClose
   useEffect(() => {
     const previous = document.activeElement as HTMLElement | null
     const el = ref.current
     const focusables = () => Array.from(el?.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])') || []).filter(x => !x.hasAttribute('disabled'))
     ;(focusables()[0] || el)?.focus()
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { e.preventDefault(); onClose(); return }
+      if (e.key === 'Escape') { e.preventDefault(); close.current(); return }
       if (e.key !== 'Tab') return
       const f = focusables()
       if (!f.length) return
@@ -43,14 +48,14 @@ export function Dialog({ title, onClose, children, footer, wide = false }: { tit
     }
     document.addEventListener('keydown', onKey)
     return () => { document.removeEventListener('keydown', onKey); previous?.focus?.() }
-  }, [onClose])
+  }, [])
   return (
     <div className="fixed inset-0 z-[1000] flex items-end sm:items-center justify-center bg-black/45 p-0 sm:p-4" onMouseDown={e => { if (e.target === e.currentTarget) onClose() }}>
       <div ref={ref} role="dialog" aria-modal="true" aria-labelledby={titleId} tabIndex={-1}
         className={`pl-card w-full ${wide ? 'sm:max-w-[640px]' : 'sm:max-w-[460px]'} max-h-[92vh] overflow-y-auto rounded-b-none sm:rounded-[22px] p-5 sm:p-6 text-pl-ink`}>
         <div className="flex items-start justify-between gap-4 mb-4">
           <h2 id={titleId} className="font-display text-xl font-bold m-0">{title}</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="w-10 h-10 -mr-2 -mt-1 rounded-lg flex items-center justify-center hover:bg-pl-subtle">
+          <button type="button" onClick={onClose} aria-label={t('close')} className="w-11 h-11 -mr-2 -mt-1 rounded-lg flex items-center justify-center hover:bg-pl-subtle">
             <Icon name="close" />
           </button>
         </div>
@@ -96,6 +101,8 @@ const paths: Record<string, ReactNode> = {
   list: <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />,
   alert: <><circle cx="12" cy="12" r="9" /><path d="M12 7v6M12 16.5v.5" /></>,
   info: <><circle cx="12" cy="12" r="9" /><path d="M12 11v6M12 7.5v.5" /></>,
+  hand: <><path d="M20.8 5.6a5.3 5.3 0 0 0-7.6 0L12 6.9l-1.200-1.300a5.300 5.300 0 0 0-7.600 7.500L12 21l8.800-7.900a5.300 5.300 0 0 0 0-7.500z" /></>,
+  bell: <><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8" /><path d="M10 20a2.200 2.200 0 0 0 4 0" /></>,
   check: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   compare: <path d="M4 4h7v16H4zM13 4h7v16h-7z" />,
 }

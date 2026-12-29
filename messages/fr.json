@@ -316,6 +316,10 @@
       "compare": {
         "title": "Comparer des plannings",
         "description": "Comparez deux plannings de vacances côte à côte pour voir les jours couverts dans les deux, ceux qui ont des trous, et la différence de coût."
+      },
+      "help": {
+        "title": "Un coup de main ?",
+        "description": "Répondez à une demande de garde pour les vacances scolaires : oui ou non, sans créer de compte."
       }
     }
   },
@@ -333,7 +337,9 @@
     "grandma": "Mamie",
     "swim": "Piscine",
     "dad": "Papa en congé",
-    "away": "Vacances en famille"
+    "away": "Vacances en famille",
+    "mumName": "Maman",
+    "dadName": "Papa"
   },
   "planner": {
     "appName": "Covered",
@@ -485,6 +491,7 @@
         "people": "Personnes et partage",
         "plan": "Planning et horaires",
         "activities": "Activités et prix",
+        "leave": "Congés",
         "region": "Langue et région",
         "display": "Affichage et accessibilité",
         "account": "Compte et données"
@@ -596,7 +603,24 @@
         "Ocre",
         "Ardoise"
       ],
-      "colourCustom": "Choisir votre couleur"
+      "colourCustom": "Choisir votre couleur",
+      "offWork": "Congé {name}",
+      "leaveTitle": "Congés",
+      "leaveIntro": "Ajoutez-vous, avec votre partenaire, et le nombre de jours de congé que vous pouvez poser pour ce planning.",
+      "leaveDays": "Jours disponibles",
+      "adultPlaceholder": "ex. Papa",
+      "addAdult": "Ajouter",
+      "removeAdult": "Ne plus compter les congés de {name}",
+      "removeAdultConfirm": "Ne plus compter les congés de {name} ? Ses jours restent dans le planning.",
+      "leaveNoteBook": "Chaque personne ajoutée reçoit une activité « Congé ». Placez-la dans le planning et les jours sont comptés.",
+      "leaveNoteHalf": "Jusqu'à la moitié de votre journée compte pour une demi-journée. Les week-ends et jours fériés ne comptent pas.",
+      "leaveNoteBoth": "Les vacances en famille comptent pour tout le monde. À changer dans Activités et tarifs.",
+      "bookBy": "À réserver avant le (facultatif)",
+      "bookByHint": "La date s'affiche dans le planning jusqu'à la réservation.",
+      "alreadyBooked": "Déjà réservé",
+      "isBooked": "réservé",
+      "bookByShort": "à réserver avant le {date}",
+      "usesLeave": "Utilise les congés de"
     },
     "thisWeekTitle": "Cette semaine",
     "thisMonthTitle": "Ce mois-ci",
@@ -611,7 +635,100 @@
     "stopSelecting": "Arrêter la sélection",
     "bookedDays": "Réservé.",
     "clearedDays": "Vidé.",
-    "selectedDaysLabel": "Jours sélectionnés"
+    "selectedDaysLabel": "Jours sélectionnés",
+    "leave": {
+      "title": "Congés",
+      "empty": "Voyez combien de jours de congé les vacances vont utiliser, pour vous et votre partenaire.",
+      "add": "Compter nos congés",
+      "left": "{days, plural, =0 {plus aucun jour} one {reste # jour} other {reste # jours}}",
+      "over": "{days, plural, one {# jour de trop} other {# jours de trop}}",
+      "used": "{used} sur {allowance, plural, one {# jour} other {# jours}}",
+      "together": "{days, plural, =0 {Aucun jour de congé en commun.} one {# jour de congé en commun.} other {# jours de congé en commun.}}",
+      "hintLeft": "Il restera à {name} {days, plural, =0 {zéro jour de congé} one {# jour de congé} other {# jours de congé}}.",
+      "hintOver": "{name} dépasse ses congés de {days, plural, one {# jour} other {# jours}}."
+    },
+    "ask": {
+      "title": "Demander de l'aide",
+      "short": "Demander",
+      "open": "Demander à quelqu'un",
+      "empty": "Envoyez un trou à Mamie, à un ami ou à un voisin. Réponse par un simple lien, sans compte.",
+      "check": "Voir les réponses",
+      "checking": "Vérification…",
+      "waiting": "pas encore de réponse",
+      "waitingFor": "Demandé à {name}, pas encore de réponse",
+      "saidYes": "a dit oui",
+      "saidNo": "ne peut pas",
+      "saidSome": "peut en partie",
+      "can": "possible",
+      "cannot": "pas possible",
+      "addToPlan": "Ajouter au planning",
+      "inPlan": "Dans votre planning",
+      "added": "{added, plural, one {Ajouté à votre planning.} other {# créneaux ajoutés à votre planning.}}",
+      "addedSome": "{added, plural, =0 {Rien d'ajouté} one {# créneau ajouté} other {# créneaux ajoutés}}. {skipped, plural, one {# était déjà couvert} other {# étaient déjà couverts}}.",
+      "withdrawn": "{name} ne peut plus, mais {count, plural, one {ce créneau est} other {ces créneaux sont}} encore dans votre planning.",
+      "takeOut": "Retirer du planning",
+      "sendAgain": "Renvoyer le lien",
+      "cancel": "Annuler la demande",
+      "cancelLabel": "Annuler la demande à {name}",
+      "cancelConfirm": "Annuler la demande à {name} ? Le lien ne marchera plus.",
+      "remove": "Retirer",
+      "removeLabel": "Retirer la réponse de {name}",
+      "removeConfirm": "Retirer la réponse de {name} de cette liste ? Le lien ne marchera plus. Ce qui est déjà dans votre planning y reste.",
+      "failedCancel": "Impossible pour le moment. Vérifiez votre connexion et réessayez.",
+      "dialogTitle": "Demander un coup de main",
+      "helper": "À qui demandez-vous ?",
+      "helperPlaceholder": "ex. Mamie",
+      "from": "Votre prénom",
+      "which": "Quels créneaux ?",
+      "note": "Ajouter un mot (facultatif)",
+      "notePlaceholder": "ex. À récupérer au centre de loisirs",
+      "makeLink": "Créer le lien",
+      "noGaps": "Plus aucun trou à combler. Tout est couvert à partir d'aujourd'hui.",
+      "errorHelper": "Indiquez à qui vous demandez.",
+      "errorFrom": "Ajoutez votre prénom, pour qu'on sache qui demande.",
+      "errorSlots": "Cochez au moins un créneau.",
+      "errorSend": "Impossible de créer le lien pour le moment. Vérifiez votre connexion et réessayez.",
+      "privacy": "Cette personne voit seulement les prénoms, les créneaux cochés et votre mot, jamais le reste du planning. C'est chiffré : nous ne pouvons pas le lire.",
+      "sendTitle": "À envoyer à {name}",
+      "sendIntro": "{name} ouvre le lien et répond oui ou non. La réponse s'affiche ici, parfois une minute plus tard.",
+      "messageText": "Bonjour {name}, pourrais-tu nous aider avec les enfants ? Les horaires sont ici, et tu peux répondre d'un seul geste : {url}",
+      "emailSubject": "Un coup de main avec les enfants ?",
+      "whatsapp": "Envoyer par WhatsApp",
+      "sms": "SMS",
+      "email": "E-mail",
+      "link": "Lien vers la demande",
+      "linkNote": "Toute personne qui a ce lien peut répondre : envoyez-le seulement à la personne concernée."
+    },
+    "reminders": {
+      "title": "Agenda et rappels",
+      "empty": "Donnez à une activité une date limite de réservation : elle s'affiche ici jusqu'à ce que ce soit fait.",
+      "setDate": "Fixer une date",
+      "bookBy": "{activity} : à réserver avant le {date}",
+      "daysLeft": "{days, plural, one {reste # jour} other {reste # jours}}",
+      "today": "Dernier jour pour réserver",
+      "late": "{days, plural, one {# jour de retard} other {# jours de retard}}",
+      "remind": "Me le rappeler",
+      "remindLabel": "Me rappeler de réserver {activity} : l'ajoute à votre agenda",
+      "booked": "Réservé",
+      "bookedLabel": "Marquer {activity} comme réservé",
+      "eventTitle": "Réserver : {activity}",
+      "fileRemind": "rappel-reservation",
+      "toCalendar": "Ajouter à mon agenda",
+      "who": "Pour qui ?",
+      "alert": "Me prévenir",
+      "alertHint": "Google Agenda peut appliquer ses propres rappels à la place.",
+      "alerts": {
+        "evening": "La veille à 19 h",
+        "hour": "Une heure avant",
+        "none": "Aucun rappel"
+      },
+      "includeGaps": "Inclure les trous que personne ne couvre",
+      "gapTitle": "Personne pour {names}",
+      "count": "{count, plural, =0 {Rien à ajouter pour l'instant.} one {# événement à ajouter.} other {# événements à ajouter.}}",
+      "download": "Télécharger",
+      "downloaded": "Téléchargé. Ouvrez le fichier pour l'ajouter à votre agenda.",
+      "copyNote": "C'est une copie. Si le planning change, supprimez les anciens événements et ajoutez-le à nouveau. Sur ordinateur, Google Agenda l'ouvre depuis Paramètres, puis Importer."
+    }
   },
   "home": {
     "metaTitle": "Planning des vacances scolaires pour parents qui travaillent",
@@ -629,42 +746,12 @@
       "home": "Accueil {name}"
     },
     "heroTitle": "Chaque jour des vacances, couvert.",
-    "heroText": "Prévoyez stages, clubs et coups de main de la famille, heure par heure et pour chaque enfant. Repérez les trous avant qu'ils ne vous surprennent, et sachez ce que tout cela va coûter.",
+    "heroText": "Covered est le planning gratuit qui montre qui garde les enfants à chaque heure, quand il n'y a personne, et ce que tout cela va coûter.",
     "ctaStart": "Créer un planning, c'est gratuit",
     "ctaOpen": "Ouvrir votre planning",
     "ctaExample": "Voir un exemple",
-    "noSignup": "Sans inscription. Votre planning reste dans ce navigateur jusqu'à ce que vous choisissiez de le synchroniser.",
-    "how": {
-      "title": "Trois étapes, une soirée à peu près.",
-      "steps": [
-        {
-          "title": "Fixez les dates et votre journée",
-          "text": "Choisissez les vacances, ajoutez chaque enfant et indiquez quand il vous faut une solution, par exemple de 08:00 à 18:00. Les jours fériés se remplissent tout seuls."
-        },
-        {
-          "title": "Ajoutez ce qui est réservé",
-          "text": "Stage de 9 h à 15 h, Mamie ensuite. Chaque activité occupe sa part de la journée, et ce qui reste apparaît comme un trou."
-        },
-        {
-          "title": "Partagez un seul lien",
-          "text": "Votre partenaire, les grands-parents, votre ex. Tout le monde voit le même planning, et vous décidez qui peut le modifier."
-        }
-      ]
-    },
     "why": {
       "title": "Votre agenda montre des événements. Ici, vous voyez ce qui n'est pas couvert."
-    },
-    "notes": {
-      "gapsTitle": "Les trous au quart d'heure près",
-      "gapsText": "Le stage finit à 15 h, Mamie ne peut venir qu'à 16 h 30. Ces 90 minutes apparaissent comme un trou, et dans le total.",
-      "costTitle": "Le coût, avant de réserver",
-      "costText": "Tarif à la journée, à la séance ou à l'heure. Les totaux s'additionnent par enfant, par semaine et pour toutes les vacances.",
-      "perDay": "environ {amount} par jour",
-      "kidsTitle": "Tous les enfants, une seule page",
-      "kidsText": "Stages différents, âges différents. Voyez d'un coup d'œil quand un seul des deux est casé.",
-      "maya": "Maya, 9 ans",
-      "leo": "Léo, 6 ans",
-      "add": "+ ajouter"
     },
     "privacy": {
       "title": "Privé par défaut.",
@@ -677,16 +764,104 @@
       ],
       "link": "Lire la politique de confidentialité"
     },
-    "final": {
-      "title": "Six semaines d'été. Bouclées avant le coucher.",
-      "text": "Marche aussi pour la Toussaint, Noël, Pâques et les journées pédagogiques surprises."
-    },
     "shots": {
-      "week": "Une semaine du planning pour Maya et Léo : stage, Mamie et piscine remplissent la plupart des jours, et les heures sans solution sont marquées comme des trous.",
-      "start": "La création d'un planning : les dates des vacances, chaque enfant et les heures où il vous faut une solution.",
-      "day": "Une journée pour un enfant : stage de 9 h à 15 h, puis Mamie, avec le coût de la journée.",
-      "share": "Le menu de partage : un lien en lecture seule ou une copie modifiable.",
-      "month": "Le mois entier pour deux enfants, avec la couverture de chaque jour et les trous."
+      "week": "Une semaine du planning pour Maya et Léo : stage, Mamie et piscine remplissent la plupart des jours, et les heures sans solution sont marquées comme des trous."
+    },
+    "scene": {
+      "problem": {
+        "summer": "Huit semaines sans école. Mais pas sans travail.",
+        "winter": "Deux semaines sans école. Mais pas sans travail."
+      },
+      "gets": [
+        "Repérer chaque trou",
+        "Calculer le coût",
+        "Partager un planning"
+      ],
+      "story": "Une journée de vacances, de huit heures à dix-huit heures. Le stage garde les enfants jusqu'à quinze heures, et Mamie ne peut venir qu'à seize heures trente. Covered montre les 90 minutes où personne n'est là. Tata Jo prend le relais, et toute la journée est couverte.",
+      "captions": [
+        {
+          "when": "08:00",
+          "title": "Départ à huit heures pile."
+        },
+        {
+          "when": "9 h à 15 h",
+          "title": "Stage de vacances",
+          "text": {
+            "summer": "Réservé, payé, crème solaire dans le sac.",
+            "winter": "Réservé, payé, gants dans les poches."
+          }
+        },
+        {
+          "when": "15 h à 16 h 30",
+          "title": "Le stage finit. Mamie n'arrive qu'à 16 h 30.",
+          "text": "90 minutes sans personne. Covered les repère avant vous."
+        },
+        {
+          "when": "15 h à 16 h 30",
+          "title": "Tata Jo s'en occupe.",
+          "text": "Ajoutez quelqu'un, et le trou se referme."
+        },
+        {
+          "when": "16 h 30 à 18 h",
+          "title": {
+            "summer": "Mamie, un goûter et une histoire",
+            "winter": "Mamie et son chocolat chaud"
+          }
+        }
+      ],
+      "bar": {
+        "travel": "Trajet",
+        "camp": "Stage, 9 h à 15 h",
+        "gran": "Mamie",
+        "nobody": "Personne",
+        "empty": "De 8 h à 18 h, et personne pour les enfants"
+      },
+      "jo": "Tata Jo",
+      "nobodySign": "Personne !",
+      "toCover": "{time} à couvrir",
+      "allCovered": "Tout est couvert",
+      "end": {
+        "title": "Et voilà une journée couverte.",
+        "text": "Au tour des autres. Comptez une soirée."
+      },
+      "pause": "Arrêter l'animation",
+      "play": "Relancer l'animation"
+    },
+    "player": {
+      "title": "Trois étapes, une soirée à peu près.",
+      "s1t": "Fixez les dates et votre journée",
+      "s1": "Choisissez les vacances, ajoutez chaque enfant et indiquez vos horaires. Les jours fériés se remplissent tout seuls.",
+      "s2t": "Ajoutez ce qui est réservé",
+      "s2": "Stage de 9 h à 15 h, Mamie ensuite. Ce qui reste apparaît comme un trou.",
+      "s3t": "Partagez un seul lien",
+      "s3": "Votre partenaire, les grands-parents, votre ex. Vous décidez qui peut le modifier.",
+      "describe": "Animation : une semaine s'installe, du lundi au vendredi, de huit heures à dix-huit heures. Le stage, Mamie, la piscine et le congé de Papa s'y placent, Tata Jo comble le dernier trou, et le planning se partage avec un seul lien.",
+      "bigLabel": "Voir comment ça marche, 24 secondes, sans son",
+      "big": "Voir comment ça marche",
+      "small": "24 secondes, sans son",
+      "gap": "Trou : 15:00 à 16:30",
+      "seek": "Position dans l'animation",
+      "camp": "Stage",
+      "club": "Foot",
+      "dad": "Congé Papa",
+      "swim": "Piscine",
+      "jo": "Tata Jo",
+      "gran": "Mamie",
+      "link": "Un seul lien",
+      "left": "à couvrir",
+      "edit": "Peut modifier",
+      "view": "Peut voir",
+      "maya": "Maya",
+      "leo": "Léo",
+      "mum": "Maman",
+      "play": "Lecture",
+      "d0": "Lun",
+      "d1": "Mar",
+      "d2": "Mer",
+      "d3": "Jeu",
+      "d4": "Ven",
+      "pause": "Pause",
+      "seekText": "{n} secondes sur 24"
     }
   },
   "footer": {
@@ -699,8 +874,7 @@
     "coffeeLabel": "Offrez-moi un café (s'ouvre dans un nouvel onglet)",
     "otherLang": "English",
     "otherLangCode": "en",
-    "terms": "Conditions",
-    "photo": "Photographie :"
+    "terms": "Conditions"
   },
   "age": {
     "title": "Avant de vous connecter",
@@ -712,5 +886,35 @@
     "blockedTitle": "Désolé, vous ne pouvez pas créer de compte",
     "blocked": "Les comptes Covered sont réservés aux personnes de {age} ans ou plus. Vous pouvez quand même planifier sans compte : votre planning reste dans ce navigateur.",
     "close": "Fermer"
+  },
+  "help": {
+    "skip": "Aller à la question",
+    "loading": "Ouverture de la demande…",
+    "title": "{name}, un coup de main pour {from} ?",
+    "intro": "{from} cherche quelqu'un pour garder les enfants {count, plural, one {sur ce créneau} other {sur ces créneaux}}.",
+    "yes": "Oui, je peux",
+    "no": "Désolé, impossible",
+    "message": "Ajouter un message (facultatif)",
+    "send": "Envoyer ma réponse",
+    "sending": "Envoi…",
+    "errorAll": "Répondez oui ou non pour chaque créneau.",
+    "errorSend": "Votre réponse n'est pas partie. Vérifiez votre connexion et réessayez.",
+    "thanksYes": "Merci, {name} !",
+    "thanksNo": "Merci d'avoir répondu, {name}.",
+    "willSee": "{from} verra votre réponse. Vous pouvez fermer cette page.",
+    "youCan": "Vous avez dit oui",
+    "youCant": "Vous ne pouvez pas",
+    "toCalendar": "Ajouter à mon agenda",
+    "change": "Modifier ma réponse",
+    "eventTitle": "Garder {children}",
+    "eventCalendar": "Garde des enfants",
+    "file": "garde-des-enfants",
+    "goneTitle": "Cette demande n'existe plus",
+    "goneText": "Elle a peut-être été annulée, ou il manque une partie du lien. Demandez-en un nouveau à la personne qui vous l'a envoyé.",
+    "offlineTitle": "Impossible d'ouvrir la demande",
+    "offlineText": "Vérifiez votre connexion et réessayez.",
+    "retry": "Réessayer",
+    "about": "Covered est un planning gratuit pour la garde des enfants pendant les vacances scolaires. Votre réponse est chiffrée : seule la personne qui a demandé peut la lire.",
+    "privacy": "Confidentialité"
   }
 }

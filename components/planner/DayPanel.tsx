@@ -13,6 +13,8 @@ import { personName } from './MonthView'
 import { Button, Field, Icon, PersonDot, Swatch, inputClass } from './ui'
 import { personColor } from '@/lib/plan/people'
 import { textOn } from '@/lib/plan/color'
+import { leaveUse } from '@/lib/plan/leave'
+import { pendingFor } from '@/lib/plan/requests'
 
 interface Props {
   plan: PlanV2
@@ -22,6 +24,8 @@ interface Props {
   onClose: () => void
   /** Start picking several days (for touch, where there is no shift key). */
   onSelectSeveral?: () => void
+  /** Ask a helper to cover this time. Left out where questions can't be sent. */
+  onAsk?: (slot: { date: string; start: number; end: number }) => void
 }
 
 interface Draft {
@@ -36,7 +40,7 @@ interface Draft {
 
 const NEW = '__new__'
 
-export default function DayPanel({ plan, selection, weekDates, locale, onClose, onSelectSeveral }: Props) {
+export default function DayPanel({ plan, selection, weekDates, locale, onClose, onSelectSeveral, onAsk }: Props) {
   const t = useTranslations('planner')
   const { update, readOnly } = usePlan()
   const [draft, setDraft] = useState<Draft | null>(null)
@@ -63,6 +67,17 @@ export default function DayPanel({ plan, selection, weekDates, locale, onClose, 
   }
 
   const firstGap = cov.segments.find(s => !s.activityId)
+
+  // What this booking would do to anyone's annual leave, worked out by trying it.
+  const leaveHints = useMemo(() => {
+    if (!draft || draft.activityId === NEW) return []
+    const act = plan.activities.find(a => a.id === draft.activityId)
+    const start = parseTime(draft.start), end = parseTime(draft.end)
+    if (!act?.leaveFor?.length || start == null || end == null || end <= start || !draft.personIds.length) return []
+    const without = draft.bookingId ? deleteBooking(plan, draft.bookingId) : plan
+    const next = paintBookings(without, [selection.date, ...draft.alsoOn], { personIds: draft.personIds, activityId: act.id, start, end })
+    return leaveUse(next).filter(u => act.leaveFor!.includes(u.adult.id))
+  }, [draft, plan, selection.date])
 
   const save = () => {
     if (!draft) return
@@ -110,13 +125,15 @@ export default function DayPanel({ plan, selection, weekDates, locale, onClose, 
             {cov.segments.map((s, i) => {
               const a = s.activityId ? acts.get(s.activityId) : null
               const b = bookingFor(s)
+              const asked = !a && !readOnly ? pendingFor(plan, selection.date, s.start, s.end, selection.personId) : undefined
               const shared = b && b.personIds.length > 1 ? b.personIds.filter(id => id !== selection.personId).map(id => personName(plan, id, t)).join(', ') : ''
               return (
-                <li key={i} className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 ${a ? 'bg-pl-subtle' : 'bg-pl-gapbg'}`}>
+                <li key={i} className={`flex flex-wrap items-center gap-2.5 rounded-xl px-3 py-2.5 ${a ? 'bg-pl-subtle' : 'bg-pl-gapbg'}`}>
                   <Swatch color={a?.color} gap={!a} />
                   <span className="min-w-0 flex-1">
                     <span className={`block text-sm font-semibold ${a ? '' : 'text-pl-gap'}`}>{a ? a.name : t('uncovered')}</span>
                     <span className="text-[13px] text-pl-muted">{formatTime(s.start)}–{formatTime(s.end)} · {formatDuration(s.end - s.start)}{shared ? ` · ${t('withPeople', { names: shared })}` : ''}</span>
+                    {asked && <span className="block text-[13px] font-semibold text-pl-ink2">{t('ask.waitingFor', { name: asked.helper })}</span>}
                   </span>
                   {!readOnly && (a && b ? (
                     <span className="flex gap-1">
@@ -124,7 +141,10 @@ export default function DayPanel({ plan, selection, weekDates, locale, onClose, 
                       <button type="button" onClick={() => remove(b.id)} aria-label={t('removeBooking', { activity: a.name })} className="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-pl-surface"><Icon name="trash" size={18} /></button>
                     </span>
                   ) : !a && (
-                    <Button variant="gap" size="sm" onClick={() => startDraft(s.start, s.end)}>{t('fillGap')}</Button>
+                    <span className="flex gap-1.5">
+                      {onAsk && !asked && <Button size="sm" onClick={() => onAsk({ date: selection.date, start: s.start, end: s.end })}>{t('ask.short')}</Button>}
+                      <Button variant="gap" size="sm" onClick={() => startDraft(s.start, s.end)}>{t('fillGap')}</Button>
+                    </span>
                   ))}
                 </li>
               )
@@ -190,6 +210,11 @@ export default function DayPanel({ plan, selection, weekDates, locale, onClose, 
                   </div>
                 </fieldset>
               )}
+              {leaveHints.map(u => (
+                <p key={u.adult.id} aria-live="polite" className={`m-0 text-sm font-semibold ${u.left < 0 ? 'text-pl-gap' : 'text-pl-ink2'}`}>
+                  {u.left < 0 ? t('leave.hintOver', { name: u.adult.name, days: -u.left }) : t('leave.hintLeft', { name: u.adult.name, days: u.left })}
+                </p>
+              ))}
               {error && <p role="alert" className="m-0 text-sm font-semibold text-pl-gap">{error}</p>}
               <div className="flex flex-wrap gap-2">
                 <Button variant="primary" type="submit">{t('saveBooking')}</Button>

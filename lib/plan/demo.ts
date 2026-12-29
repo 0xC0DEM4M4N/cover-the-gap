@@ -13,6 +13,8 @@ export interface DemoNames {
   swim: string
   dad: string
   away: string
+  mumName: string
+  dadName: string
 }
 
 const h = (hh: number, mm = 0) => hh * 60 + mm
@@ -38,13 +40,13 @@ export function createDemoPlan(names: DemoNames, today = new Date()): PlanV2 {
     return iso(d)
   }
   const activities: Activity[] = [
-    { id: 'camp', name: names.camp, color: '#2B5FD9', kind: 'care', price: { amount: 40, per: 'day' } },
+    { id: 'camp', name: names.camp, color: '#2B5FD9', kind: 'care', price: { amount: 40, per: 'day' }, bookBy: day(-8, 4), booked: true },
     { id: 'gym', name: names.gym, color: '#5C6AC4', kind: 'care', price: { amount: 35, per: 'day' } },
-    { id: 'tennis', name: names.tennis, color: '#2F7D32', kind: 'care', price: { amount: 30, per: 'day' } },
+    { id: 'tennis', name: names.tennis, color: '#2F7D32', kind: 'care', price: { amount: 30, per: 'day' }, bookBy: day(-1, 4) },
     { id: 'gran', name: names.grandma, color: '#7C4DDB', kind: 'care', price: { amount: 0, per: 'free' } },
     { id: 'swim', name: names.swim, color: '#0B7C8C', kind: 'care', price: { amount: 8, per: 'session' } },
-    { id: 'dad', name: names.dad, color: '#B07A12', kind: 'care', price: { amount: 0, per: 'free' } },
-    { id: 'away', name: names.away, color: '#C2255C', kind: 'care', price: { amount: 0, per: 'free' } },
+    { id: 'dad', name: names.dad, color: '#B07A12', kind: 'care', price: { amount: 0, per: 'free' }, leaveFor: ['dad'] },
+    { id: 'away', name: names.away, color: '#C2255C', kind: 'care', price: { amount: 0, per: 'free' }, leaveFor: ['mum', 'dad'] },
   ]
   let n = 0
   const bookings: Booking[] = []
@@ -85,6 +87,7 @@ export function createDemoPlan(names: DemoNames, today = new Date()): PlanV2 {
     day: { start: h(8), end: h(18) },
     people: [{ id: 'maya', name: names.maya, age: 9 }, { id: 'leo', name: names.leo, age: 6 }],
     activities,
+    adults: [{ id: 'mum', name: names.mumName, allowance: 8 }, { id: 'dad', name: names.dadName, allowance: 12 }],
     bookings,
     locked: {},
     region: 'auto',

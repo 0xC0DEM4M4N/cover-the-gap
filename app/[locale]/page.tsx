@@ -3,23 +3,26 @@ import Link from 'next/link'
 import { Fredoka, Shantell_Sans } from 'next/font/google'
 import BrandMark from '@/components/BrandMark'
 import HomeCta from '@/components/home/HomeCta'
-import HomeLanguageLinks from '@/components/home/HomeLanguageLinks'
+import HomeLanguageLink from '@/components/home/HomeLanguageLink'
+import HomeScene from '@/components/home/HomeScene'
 import ThemeSwitch from '@/components/home/ThemeSwitch'
+import player from '@/components/home/art/player'
 import SiteFooter from '@/components/SiteFooter'
-import { torn, commonsThumb } from '@/components/home/torn'
+import { seasonFor } from '@/lib/home/season'
 import { pageMetadata } from '@/lib/seo'
 import { siteConfig } from '@/lib/site'
 import enMessages from '@/messages/en.json'
 import frMessages from '@/messages/fr.json'
 import '@/styles/home/home.css'
 
-// Fredoka for the page; Shantell Sans, a marker hand, only on the post-its.
+// Fredoka for the page; Shantell Sans, a marker hand, only for Aunty Jo.
 const fredoka = Fredoka({ subsets: ['latin'], weight: ['400', '600', '700'], display: 'swap', variable: '--font-fredoka' })
-const shantell = Shantell_Sans({ subsets: ['latin'], weight: ['400', '800'], display: 'swap', variable: '--font-shantell' })
+const shantell = Shantell_Sans({ subsets: ['latin'], weight: ['800'], display: 'swap', variable: '--font-shantell' })
 
 type Home = typeof enMessages.home
 const homeByLocale: Record<string, Home> = { en: enMessages.home, fr: frMessages.home as Home }
 const fill = (s: string, v: Record<string, string>) => s.replace(/\{(\w+)\}/g, (_, k) => v[k] ?? '')
+const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
 
 export function generateMetadata({ params }: { params: { locale: string } }): Metadata {
   const locale = params.locale === 'fr' ? 'fr' : 'en'
@@ -27,59 +30,35 @@ export function generateMetadata({ params }: { params: { locale: string } }): Me
   return pageMetadata({ locale, path: '', title: h.metaTitle, description: h.metaDescription })
 }
 
-/** Torn edges, fixed per sheet so the server and the browser agree. */
-const TEAR = {
-  hero: torn(11, ['top', 'right', 'bottom', 'left'], 7),
-  week: torn(23, ['bottom'], 9),
-  step: [torn(31, ['top', 'right', 'bottom', 'left'], 5), torn(37, ['top', 'right', 'bottom', 'left'], 5), torn(41, ['top', 'right', 'bottom', 'left'], 5)],
-  month: torn(47, ['top', 'right', 'bottom', 'left'], 6),
-  privacy: torn(53, ['top', 'bottom'], 10),
-  close: torn(59, ['top', 'bottom'], 12),
-}
-
-/** The stand-in photograph, hotlinked from Wikimedia Commons (credited in the footer). */
-const SUNSET = '6/65/Mother_holding_child_while_walking_through_a_field_during_golden_hour_undefined.jpg'
-
-/** Real captures from the app, per language (public/home/<locale>/). Sizes are the 2x files. */
-const SHOT = {
-  planner: { w: 2880, h: 1444 },
-  start: { w: 1252, h: 1358 },
-  day: { w: 642, h: 1002 },
-  share: { w: 872, h: 344 },
-  month: { w: 2016, h: 1322 },
-}
-
-function Shot({ locale, name, alt, priority = false }: { locale: string; name: keyof typeof SHOT; alt: string; priority?: boolean }) {
-  const { w, h } = SHOT[name]
-  return (
-    // Static export has no image optimiser; these are already sized webp captures.
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={`/home/${locale}/${name}.webp`}
-      alt={alt}
-      width={w / 2}
-      height={h / 2}
-      className="hm-shot"
-      loading={priority ? 'eager' : 'lazy'}
-      fetchPriority={priority ? 'high' : undefined}
-      decoding="async"
-    />
-  )
-}
+const icon = { width: 24, height: 24, viewBox: '0 0 24 24', fill: 'none', stroke: '#1E2230', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
+const GETS = [
+  <svg key="gap" {...icon}><rect x="3" y="5" width="18" height="16" rx="3" fill="#FFFDF6" /><path d="M8 3v4M16 3v4M3 10h18" /><path d="M11 13h6v5h-6z" fill="#FF8A70" /></svg>,
+  <svg key="cost" {...icon}><circle cx="12" cy="12" r="9.5" fill="#FFE45C" /><path d="M15 9.2c-.6-1.7-4.8-1.9-4.8 1 0 2.3.8 4-1 6h6M8.6 12.8h4.4" /></svg>,
+  <svg key="share" {...icon}><path d="M8.5 10.7l7-3.8M8.5 13.3l7 3.8" /><circle cx="6" cy="12" r="3" fill="#FFFDF6" /><circle cx="18" cy="5.8" r="3" fill="#8EC5FF" /><circle cx="18" cy="18.2" r="3" fill="#CDB6FF" /></svg>,
+]
 
 function Tick() {
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+    <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true">
       <circle cx="12" cy="12" r="11" fill="currentColor" />
-      <path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="var(--color-band)" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#1E2230" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }
 
+/** Two wordings, one shown: the season decides (see lib/home/season.ts). */
+function Seasonal({ words }: { words: { summer: string; winter: string } }) {
+  if (words.summer === words.winter) return <>{words.summer}</>
+  return <><span className="on-summer">{words.summer}</span><span className="on-winter">{words.winter}</span></>
+}
+
 export default function HomePage({ params }: { params: { locale: string } }) {
   const locale = params.locale === 'fr' ? 'fr' : 'en'
+  const other = locale === 'fr' ? 'en' : 'fr'
   const h = homeByLocale[locale]
+  const s = h.scene
   const name = siteConfig.name
+  const playerHtml = player.replace(/\{\{(\w+)\}\}/g, (_, k: string) => escapeHtml((h.player as Record<string, string>)[k] ?? k))
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -93,151 +72,108 @@ export default function HomePage({ params }: { params: { locale: string } }) {
     offers: { '@type': 'Offer', price: '0', priceCurrency: locale === 'fr' ? 'EUR' : 'GBP' },
   }
 
-  return (
-    <div className={`hm ${fredoka.variable} ${shantell.variable}`}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
-      <a href="#start" className="pl-skip">{h.skip}</a>
-
-      <main>
-      <div className="container hm-hero">
-        <div className="hm-sheet hm-hero-sheet">
-          <div className="hm-paper hm-hero-paper" style={{ ['--tear' as string]: TEAR.hero }}>
-            <header>
-              <nav aria-label={h.nav.label} className="hm-nav">
-                <Link href={`/${locale}`} aria-label={fill(h.nav.home, { name })} className="hm-wordmark">
-                  <BrandMark size={36} />
-                  <span>{name}</span>
-                </Link>
-                <a href="#how" className="hm-link hm-link--wide">{h.nav.how}</a>
-                <a href="#privacy" className="hm-link hm-link--wide">{h.nav.privacy}</a>
-                <Link href={`/${locale}/boards`} className="hm-link">{h.nav.plans}</Link>
-                <HomeLanguageLinks locale={locale} label={h.nav.language} />
-                <ThemeSwitch toDark={h.nav.toDark} toLight={h.nav.toLight} />
-                <Link href={`/${locale}/calendar`} className="hm-btn hm-btn--primary hm-btn--sm">{h.nav.start}</Link>
-              </nav>
-            </header>
-
-            <div id="start" tabIndex={-1} className="hm-hero-grid outline-none">
-              <h1 id="hero-title">{h.heroTitle}</h1>
-              <div className="hm-hero-side">
-                <p className="lead">{h.heroText}</p>
-                <div className="hm-actions">
-                  <HomeCta locale={locale} startLabel={h.ctaStart} openLabel={h.ctaOpen} className="hm-btn hm-btn--primary" />
-                  <Link href={`/${locale}/demo`} className="hm-btn">{h.ctaExample}</Link>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-          <div className="hm-week">
-            <div className="hm-sheet">
-              <div className="hm-frame" style={{ ['--tear' as string]: TEAR.week }}>
-                <picture>
-                  {/* Phones get the planner as it looks on a phone; the full week is unreadable that small. */}
-                  <source media="(max-width: 40rem)" srcSet={`/home/${locale}/phone.webp`} width={390} height={844} />
-                  <Shot locale={locale} name="planner" alt={h.shots.week} priority />
-                </picture>
-              </div>
-            </div>
-            <aside className="hm-note hm-note--yellow hm-note--gap" aria-labelledby="note-gap">
-              <span className="hm-pin hm-pin--1" aria-hidden="true" />
-              <h2 id="note-gap">{h.notes.gapsTitle}</h2>
-              <p>{h.notes.gapsText}</p>
-            </aside>
-            <aside className="hm-note hm-note--pink hm-note--cost" aria-labelledby="note-cost">
-              <span className="hm-pin hm-pin--2" aria-hidden="true" />
-              <h2 id="note-cost">{h.notes.costTitle}</h2>
-              <p>{h.notes.costText}</p>
-            </aside>
-          </div>
-          <p className="hm-terms">{h.noSignup}</p>
-
-          <section id="how" aria-labelledby="how-title" className="hm-section">
-            <h2 id="how-title">{h.how.title}</h2>
-            <ol className="hm-steps">
-              {h.how.steps.map((s, i) => {
-                const shot = (['start', 'day', 'share'] as const)[i]
-                return (
-                  <li key={s.title} className="hm-step">
-                    <div className="hm-sheet">
-                      <div className="hm-frame" style={{ ['--tear' as string]: TEAR.step[i] }}>
-                        <Shot locale={locale} name={shot} alt={h.shots[shot]} />
-                      </div>
-                    </div>
-                    <div className="hm-step-text">
-                      <h3>{s.title}</h3>
-                      <p>{s.text}</p>
-                    </div>
-                  </li>
-                )
-              })}
-            </ol>
-          </section>
-
-          <section aria-labelledby="why-title" className="hm-section hm-why">
-            <div className="hm-why-text">
-              <h2 id="why-title">{h.why.title}</h2>
-              <div className="hm-note hm-note--blue">
-                <span className="hm-pin hm-pin--3" aria-hidden="true" />
-                <h3>{h.notes.kidsTitle}</h3>
-                <p>{h.notes.kidsText}</p>
-              </div>
-            </div>
-            <div className="hm-sheet">
-              <div className="hm-frame" style={{ ['--tear' as string]: TEAR.month }}>
-                <Shot locale={locale} name="month" alt={h.shots.month} />
-              </div>
-            </div>
-          </section>
-
-          <section id="privacy" aria-labelledby="privacy-title" className="hm-section hm-privacy">
-            <div className="hm-sheet">
-              <div className="hm-paper" style={{ ['--tear' as string]: TEAR.privacy }}>
-                <div>
-                  <h2 id="privacy-title">{h.privacy.title}</h2>
-                  <p>{h.privacy.text}</p>
-                  <p><Link href={`/${locale}/privacy`}>{h.privacy.link}</Link></p>
-                </div>
-                <ul className="hm-ticks">
-                  {h.privacy.badges.map(b => (
-                    <li key={b}><Tick />{b}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </section>
+  const stage = (
+    <>
+      <div className="navw">
+        <nav aria-label={h.nav.label} className="nav">
+          <Link href={`/${locale}`} aria-label={fill(h.nav.home, { name })} className="mark"><BrandMark size={40} /><span>{name}</span></Link>
+          <a href="#how" className="nl">{h.nav.how}</a>
+          <a href="#privacy" className="nl">{h.nav.privacy}</a>
+          <Link href={`/${locale}/boards`} className="nl">{h.nav.plans}</Link>
+          <HomeLanguageLink to={other} />
+          <ThemeSwitch toDark={h.nav.toDark} toLight={h.nav.toLight} />
+          <Link href={`/${locale}/calendar`} className="btn btn-s">{h.nav.start}</Link>
+        </nav>
       </div>
 
-      <section aria-labelledby="final-title" className="hm-close">
-        <div className="hm-sheet">
-          <div className="hm-paper" style={{ ['--tear' as string]: TEAR.close }}>
-            <div className="hm-close-photo" data-slot="close" data-kind="photo">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={commonsThumb(SUNSET, 1280)}
-                srcSet={[960, 1280, 1920].map(w => `${commonsThumb(SUNSET, w)} ${w}w`).join(', ')}
-                sizes="100vw"
-                alt=""
-                loading="lazy"
-                decoding="async"
-                referrerPolicy="no-referrer"
-              />
+      <div className="intro" id="start" tabIndex={-1}>
+        <h1>{h.heroTitle}</h1>
+        <p className="prob"><Seasonal words={s.problem} /></p>
+        <p>{h.heroText}</p>
+        <div className="cta">
+          <HomeCta locale={locale} startLabel={h.ctaStart} openLabel={h.ctaOpen} className="btn btn-p" />
+          <Link href={`/${locale}/demo`} className="btn">{h.ctaExample}</Link>
+        </div>
+        <ul className="gets">{s.gets.map((g, i) => <li key={g}>{GETS[i]}{g}</li>)}</ul>
+      </div>
+
+      <p className="sr-only">{s.story}</p>
+      <div aria-hidden="true">
+        <div className="clock" data-clock>08:00</div>
+        {(['a', 'b', 'c', 'd', 'e'] as const).map((k, i) => {
+          const c = s.captions[i] as { when: string; title: string | { summer: string; winter: string }; text?: string | { summer: string; winter: string } }
+          const both = (v: string | { summer: string; winter: string }) => (typeof v === 'string' ? v : <Seasonal words={v} />)
+          return (
+            <div key={k} className={`cap cap-${k}`}>
+              <span className="when">{c.when}</span>
+              <p className="t">{both(c.title)}</p>
+              {c.text && <p className="x">{both(c.text)}</p>}
             </div>
-            <div className="hm-close-scrim" aria-hidden="true" />
-            <div className="container hm-close-body">
-              <h2 id="final-title">{h.final.title}</h2>
-              <p>{h.final.text}</p>
-              <div>
-                <HomeCta locale={locale} startLabel={h.ctaStart} openLabel={h.ctaOpen} className="hm-btn" />
-              </div>
+          )
+        })}
+        <div className="day">
+          <div className="track">
+            <div className="blk" data-from="0" data-to=".1" style={{ left: 0, width: '10%', background: '#FFA98F' }} /><div className="lbl" data-from="0" data-to=".1" style={{ left: 0 }}>{s.bar.travel}</div>
+            <div className="blk" data-from=".1" data-to=".7" style={{ left: '10%', width: '60%', background: '#8EC5FF' }} /><div className="lbl" data-from=".1" data-to=".24" style={{ left: '10%' }}>{s.bar.camp}</div>
+            <div className="blk" data-jo="1" style={{ left: '70%', width: '15%', background: '#FFE45C' }} /><div className="lbl hand" data-jo="1" style={{ left: '70%' }}>{s.jo}</div>
+            <div className="blk" data-gr="1" style={{ left: '85%', width: '15%', background: '#CDB6FF' }} /><div className="lbl" data-gr="1" style={{ left: '85%' }}>{s.bar.gran}</div>
+            <div className="nogap">{s.bar.nobody}</div>
+            <div className="none">{s.bar.empty}</div>
+            <div className="head" />
+          </div>
+          <div className="need" data-need>{fill(s.toCover, { time: '10 h' })}</div>
+        </div>
+      </div>
+
+      <div className="end">
+        <h2>{s.end.title}</h2>
+        <p>{s.end.text}</p>
+        <div className="cta"><HomeCta locale={locale} startLabel={h.ctaStart} openLabel={h.ctaOpen} className="btn btn-p" /></div>
+      </div>
+    </>
+  )
+
+  return (
+    <>
+      <a href="#start" className="pl-skip">{h.skip}</a>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <HomeScene
+        built={seasonFor(new Date())}
+        className={`${fredoka.variable} ${shantell.variable}`}
+        words={{ toCover: s.toCover, allCovered: s.allCovered, play: h.player.play, pause: h.player.pause, seekText: h.player.seekText }}
+        artWords={{ nobody: s.nobodySign, jo: s.jo }}
+        pauseLabel={s.pause}
+        playLabel={s.play}
+        stage={stage}
+        footer={<SiteFooter variant="home" />}
+      >
+        <div dangerouslySetInnerHTML={{ __html: playerHtml }} />
+
+        <section className="real" aria-labelledby="why-title">
+          <h2 id="why-title">{h.why.title}</h2>
+          <div>
+            <div data-rv="" className="leaf" style={{ ['--fold' as string]: '50deg', ['--from' as string]: '0%', ['--r' as string]: '-.8deg' }}>
+              <picture>
+                {/* Phones get the planner as it looks on a phone; the full week is unreadable that small. */}
+                <source media="(max-width: 40rem)" srcSet={`/home/${locale}/phone.webp`} width={390} height={844} />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="shot" src={`/home/${locale}/planner.webp`} alt={h.shots.week} width={1440} height={722} loading="lazy" decoding="async" />
+              </picture>
             </div>
           </div>
-        </div>
-      </section>
-      </main>
+        </section>
 
-      <SiteFooter variant="home" />
-    </div>
+        <section id="privacy" className="dark" aria-labelledby="privacy-title">
+          <div>
+            <div>
+              <h2 id="privacy-title">{h.privacy.title}</h2>
+              <p style={{ marginTop: 22 }}>{h.privacy.text}</p>
+              <p><Link href={`/${locale}/privacy`}>{h.privacy.link}</Link></p>
+            </div>
+            <ul className="ticks">{h.privacy.badges.map(b => <li key={b}><Tick />{b}</li>)}</ul>
+          </div>
+        </section>
+      </HomeScene>
+    </>
   )
 }

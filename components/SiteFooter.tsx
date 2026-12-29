@@ -6,18 +6,10 @@ import { useTranslations } from 'next-intl'
 import { isLocale, rememberLocale } from '@/lib/i18n'
 import { siteConfig } from '@/lib/site'
 
-/** The home page photograph's credit (CC BY 2.0 asks for it). */
-export const HOME_PHOTO_CREDIT = {
-  author: 'Shixart1985',
-  page: 'https://commons.wikimedia.org/wiki/File:Mother_holding_child_while_walking_through_a_field_during_golden_hour_undefined.jpg',
-  licence: 'CC BY 2.0',
-  licenceUrl: 'https://creativecommons.org/licenses/by/2.0/',
-}
-
 /**
  * The one footer, on every page under /en and /fr. The app pages get a slim
  * strip in the planner colours from the locale layout; the home page renders
- * the linen-desk variant itself, inside its .hm wrapper.
+ * its own variant itself, inside its .pg wrapper.
  */
 export default function SiteFooter({ variant = 'app' }: { variant?: 'app' | 'home' }) {
   const t = useTranslations('footer')
@@ -59,11 +51,6 @@ export default function SiteFooter({ variant = 'app' }: { variant?: 'app' | 'hom
           {links}
           <p className="hm-footer-small">
             © {year} {siteConfig.name} · {t('madeBy')}
-          </p>
-          <p className="hm-footer-small" data-credits>
-            {t('photo')}{' '}
-            <a href={HOME_PHOTO_CREDIT.page} target="_blank" rel="noopener noreferrer">{HOME_PHOTO_CREDIT.author}</a>,{' '}
-            <a href={HOME_PHOTO_CREDIT.licenceUrl} target="_blank" rel="noopener noreferrer">{HOME_PHOTO_CREDIT.licence}</a>, Wikimedia Commons
           </p>
         </div>
       </footer>

@@ -106,7 +106,7 @@ describe('people, activities and settings', () => {
 
 describe('demo plan', () => {
   it('matches the numbers shown in the designs', () => {
-    const p = createDemoPlan({ planName: 'Summer', maya: 'Maya', leo: 'Leo', camp: 'Camp', gym: 'Gym', tennis: 'Tennis', grandma: 'Grandma', swim: 'Swim', dad: 'Dad', away: 'Away' }, new Date(2026, 0, 1))
+    const p = createDemoPlan({ planName: 'Summer', maya: 'Maya', leo: 'Leo', camp: 'Camp', gym: 'Gym', tennis: 'Tennis', grandma: 'Grandma', swim: 'Swim', dad: 'Dad', away: 'Away', mumName: 'Mum', dadName: 'Dad' }, new Date(2026, 0, 1))
     expect(p.startDate).toBe('2026-07-20')
     const s = planSummary(p)
     expect(s.uncoveredMinutes).toBe(h(11, 30))

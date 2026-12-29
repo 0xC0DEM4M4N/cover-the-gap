@@ -1,5 +1,34 @@
 # Changes from the original code
 
+## 29 December 2026: "Walk through the day", leave, asking for help, calendar
+
+**Home page**
+- A paper-cut scene that moves with the page's own scroll (`lib/home/motion.ts`), a 24-second silent "how it works" player, the real planner and privacy. English and French, light and dark.
+- Winter clothes and snow from November to February, summer the rest of the year (`lib/home/season.ts`). Add `?season=summer` or `?season=winter` to see the other one.
+- With reduced motion the scene is one still picture. Everyone else gets a pause button, and the player only starts when pressed.
+- The language link remembers the choice, like every other language control.
+- The artwork in `components/home/art/` is generated: replace the files rather than editing them by hand.
+- Replaces the torn-paper page, its Wikimedia photograph and four unused screenshots.
+
+**Annual leave** (`lib/plan/leave.ts`, Settings > Time off work)
+- Each adult has a number of days. Bookings of an activity marked as using their leave are counted: up to half the plan's day is half a day; weekends and bank holidays are free.
+
+**Asking for help** (`lib/plan/requests.ts`, `functions/api/requests.js`, `/help`)
+- Send one or more gaps to a helper by link. They answer yes or no with no account, and a yes goes into the plan with one tap.
+- Question and answer are encrypted in the browser. The key is only in the link's hash. Stored in the existing `CALENDAR_DATA` KV namespace, so there is no migration to run. New questions share the 20-a-minute upload limit (`RATE_LIMITER_STORE`).
+- A plan's request keys are removed before it is shared.
+
+**Calendar and reminders** (`lib/plan/ics.ts`)
+- Download the plan as a calendar file, with optional alerts and the uncovered gaps. Activities can have a "book by" date, with a reminder file of its own.
+- The file is a copy, not a live feed: a feed would need the server to be able to read the plan.
+
+**Also**
+- Every page has its sharing image again, and the default site address is https://covered.hannahredmond.co.uk.
+- Wikimedia is out of the content security policy, since nothing loads from it now.
+- Privacy policy 1.1 covers the new features. It is still a draft for legal review.
+
+**Checked**: 47 unit tests (requests run through the real worker), typecheck, lint, build, an end-to-end run of all three features against a local worker, and axe on 14 pages in light and dark at 1440, 375 and 320 px.
+
 ## 13 December 2026: language follows the browser
 
 - `/` now sends visitors straight to the best language: an explicit choice saved in `localStorage` (`locale`), then the first supported browser language, then English. The old root page also had a bug that made the browser-language branch unreachable, so it always chose English.
