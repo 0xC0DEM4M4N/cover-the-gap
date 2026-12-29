@@ -27,6 +27,10 @@
 - Wikimedia is out of the content security policy, since nothing loads from it now.
 - Privacy policy 1.1 covers the new features. It is still a draft for legal review.
 
+**Builds and previews**
+- The four fonts ship with the site (`app/fonts`, Open Font Licence) instead of being downloaded from Google during the build. Google now returns some addresses Next.js 14 can't read, which broke the build.
+- Branch previews have their own `[previews]` settings in `wrangler.toml`, with a separate KV namespace. Sign-in is off on previews.
+
 **Checked**: 47 unit tests (requests run through the real worker), typecheck, lint, build, an end-to-end run of all three features against a local worker, and axe on 14 pages in light and dark at 1440, 375 and 320 px.
 
 ## 13 December 2026: language follows the browser

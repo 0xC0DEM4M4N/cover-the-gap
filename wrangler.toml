@@ -34,3 +34,20 @@ simple = { limit = 20, period = 60 }
 name = "RATE_LIMITER_API"
 namespace_id = "1002"
 simple = { limit = 120, period = 60 }
+
+# Branch previews (`npx wrangler preview`) do not inherit anything above. They
+# get their own KV namespace, so testing never touches real shared links or
+# requests. D1 and Auth0 are left out: sign-in is off on previews.
+[[previews.kv_namespaces]]
+binding = "CALENDAR_DATA"
+id = "8280662aa4d04b5bba39b64959e952b5"
+
+[[previews.ratelimits]]
+name = "RATE_LIMITER_STORE"
+namespace_id = "2001"
+simple = { limit = 20, period = 60 }
+
+[[previews.ratelimits]]
+name = "RATE_LIMITER_API"
+namespace_id = "2002"
+simple = { limit = 120, period = 60 }

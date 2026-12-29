@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Fredoka, Shantell_Sans } from 'next/font/google'
+import localFont from 'next/font/local'
 import BrandMark from '@/components/BrandMark'
 import HomeCta from '@/components/home/HomeCta'
 import HomeLanguageLink from '@/components/home/HomeLanguageLink'
@@ -16,8 +16,16 @@ import frMessages from '@/messages/fr.json'
 import '@/styles/home/home.css'
 
 // Fredoka for the page; Shantell Sans, a marker hand, only for Aunty Jo.
-const fredoka = Fredoka({ subsets: ['latin'], weight: ['400', '600', '700'], display: 'swap', variable: '--font-fredoka' })
-const shantell = Shantell_Sans({ subsets: ['latin'], weight: ['800'], display: 'swap', variable: '--font-shantell' })
+const fredoka = localFont({
+  src: [
+    { path: '../fonts/fredoka-400.woff2', weight: '400' },
+    { path: '../fonts/fredoka-600.woff2', weight: '600' },
+    { path: '../fonts/fredoka-700.woff2', weight: '700' },
+  ],
+  display: 'swap',
+  variable: '--font-fredoka',
+})
+const shantell = localFont({ src: '../fonts/shantell-sans-800.woff2', weight: '800', display: 'swap', variable: '--font-shantell' })
 
 type Home = typeof enMessages.home
 const homeByLocale: Record<string, Home> = { en: enMessages.home, fr: frMessages.home as Home }

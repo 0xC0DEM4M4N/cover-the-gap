@@ -1,20 +1,28 @@
 import type { Metadata } from 'next'
-import { Inter, Space_Grotesk } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import Auth0Provider from '@/components/Auth0Provider'
 import { isIndexable, siteConfig } from '@/lib/site'
 import enMessages from '@/messages/en.json'
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+// The font files live in app/fonts, so a build never depends on Google Fonts.
+const inter = localFont({
+  src: [
+    { path: './fonts/inter-400.woff2', weight: '400' },
+    { path: './fonts/inter-500.woff2', weight: '500' },
+    { path: './fonts/inter-600.woff2', weight: '600' },
+    { path: './fonts/inter-700.woff2', weight: '700' },
+  ],
   display: 'swap',
 })
 
-const display = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
+const display = localFont({
+  src: [
+    { path: './fonts/space-grotesk-500.woff2', weight: '500' },
+    { path: './fonts/space-grotesk-600.woff2', weight: '600' },
+    { path: './fonts/space-grotesk-700.woff2', weight: '700' },
+  ],
   display: 'swap',
   variable: '--font-display',
 })
