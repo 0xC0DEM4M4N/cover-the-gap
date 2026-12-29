@@ -148,7 +148,7 @@ export default function HomePage({ params }: { params: { locale: string } }) {
       <HomeScene
         built={seasonFor(new Date())}
         className={`${fredoka.variable} ${shantell.variable}`}
-        words={{ toCover: s.toCover, allCovered: s.allCovered, play: h.player.play, pause: h.player.pause, seekText: h.player.seekText }}
+        words={{ toCover: s.toCover, allCovered: s.allCovered, play: h.player.play, pause: h.player.pause, seekText: h.player.seekText, money: h.player.money }}
         artWords={{ nobody: s.nobodySign, jo: s.jo }}
         pauseLabel={s.pause}
         playLabel={s.play}

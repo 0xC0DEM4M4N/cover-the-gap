@@ -10,6 +10,9 @@
 - The artwork in `components/home/art/` is generated: replace the files rather than editing them by hand.
 - Replaces the torn-paper page, its Wikimedia photograph and four unused screenshots.
 
+- The player shows what the cover costs: prices on the paid blocks and a running total for both children (`home.player` in the messages; amounts are in the player's `data-b` values).
+- The sun and moon keep clear of the opening words.
+
 **Annual leave** (`lib/plan/leave.ts`, Settings > Time off work)
 - Each adult has a number of days. Bookings of an activity marked as using their leave are counted: up to half the plan's day is half a day; weekends and bank holidays are free.
 

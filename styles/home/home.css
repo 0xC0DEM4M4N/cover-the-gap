@@ -312,6 +312,21 @@ html, body { overflow-x: clip; }
 }
 .calm.b .pause { display: none; }
 
+/* The player's running cost. */
+.hw .fr em { display: block; white-space: nowrap; margin-top: 5px; font-style: normal; font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; }
+.hw .sm .fr em { margin: 0 0 0 auto; }
+.hw .cost { position: absolute; left: 50%; bottom: 12px; display: flex; align-items: baseline; gap: 9px; padding: 7px 18px 8px; border-radius: 999px; background: #FFFBF0; color: #1E2230; font-weight: 600; font-size: 16px; line-height: 1.1; white-space: nowrap; opacity: var(--i, 1); transform: translateX(-50%); transition: background-color .3s; }
+.hw .cost b { font-size: 25px; font-variant-numeric: tabular-nums; }
+.hw .cost.done { background: #FFE45C; }
+.hw .share .sum { margin: -4px 0 12px; font-weight: 600; font-size: 18px; color: #1F6E46; }
+@media (max-width: 760px) {
+  .hw .fr em { margin-top: 3px; font-size: 12px; }
+  .hw .sm .fr em { display: none; }
+  .hw .cost { font-size: 14px; }
+  .hw .cost b { font-size: 21px; }
+  .hw .share .sum { margin: -3px 0 8px; font-size: 15px; }
+}
+
 /* ---------- dark theme: the same day, seen by lamplight ---------- */
 html[data-theme="dark"] .pg { background: #171B2A; color: #F6EFDF; color-scheme: dark; }
 html[data-theme="dark"] .pg a { color: inherit; }

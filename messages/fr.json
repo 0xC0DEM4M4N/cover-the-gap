@@ -832,10 +832,10 @@
       "s1t": "Fixez les dates et votre journée",
       "s1": "Choisissez les vacances, ajoutez chaque enfant et indiquez vos horaires. Les jours fériés se remplissent tout seuls.",
       "s2t": "Ajoutez ce qui est réservé",
-      "s2": "Stage de 9 h à 15 h, Mamie ensuite. Ce qui reste apparaît comme un trou.",
+      "s2": "Stage de 9 h à 15 h, Mamie ensuite. Ce qui reste apparaît comme un trou, et le coût s'additionne au fur et à mesure.",
       "s3t": "Partagez un seul lien",
       "s3": "Votre partenaire, les grands-parents, votre ex. Vous décidez qui peut le modifier.",
-      "describe": "Animation : une semaine s'installe, du lundi au vendredi, de huit heures à dix-huit heures. Le stage, Mamie, la piscine et le congé de Papa s'y placent, Tata Jo comble le dernier trou, et le planning se partage avec un seul lien.",
+      "describe": "Animation : une semaine s'installe, du lundi au vendredi, de huit heures à dix-huit heures. Le stage, Mamie, la piscine et le congé de Papa s'y placent, et un total additionne ce qu'ils coûtent pour les deux enfants. Tata Jo comble le dernier trou, la semaine revient à 388 €, et le planning se partage avec un seul lien.",
       "bigLabel": "Voir comment ça marche, 24 secondes, sans son",
       "big": "Voir comment ça marche",
       "small": "24 secondes, sans son",
@@ -861,7 +861,14 @@
       "d3": "Jeu",
       "d4": "Ven",
       "pause": "Pause",
-      "seekText": "{n} secondes sur 24"
+      "seekText": "{n} secondes sur 24",
+      "p_camp": "80 €",
+      "p_swim": "16 €",
+      "p_club": "36 €",
+      "money0": "0 €",
+      "money": "{n} €",
+      "soFar": "pour les deux cette semaine",
+      "sum": "Tout est couvert : 388 € la semaine"
     }
   },
   "footer": {

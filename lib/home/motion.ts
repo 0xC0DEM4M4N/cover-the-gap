@@ -11,6 +11,8 @@ export interface MotionWords {
   pause: string
   /** "{n} of 24 seconds" */
   seekText: string
+  /** "£{n}" */
+  money: string
 }
 
 export interface HomeMotion {
@@ -33,12 +35,19 @@ export function startHome(root: HTMLElement, words: MotionWords): HomeMotion {
   const on = { signal: off.signal, passive: true } as AddEventListenerOptions
   const set = (k: string, v: string | number) => st.style.setProperty(k, String(v))
   let paused = false, visible = true
+  let measured = 0, clear = 0
   let raf = 0, loop = 0, last = 0
   let mx = 0, tx = 0, drift = 0
 
   function draw() {
     const calm = mq.matches
     const H = st.clientHeight, W = st.clientWidth
+    if (W !== measured) {
+      measured = W
+      const intro = st.querySelector<HTMLElement>('.intro')!
+      // Where the opening words end, so the sun or moon never sits behind them.
+      clear = W > 760 ? intro.offsetLeft + Math.max(...Array.from(intro.querySelectorAll<HTMLElement>('h1, p'), el => el.offsetWidth)) + 24 : 0
+    }
     const p = calm ? 0 : clamp(-scene.getBoundingClientRect().top / Math.max(1, scene.offsetHeight - H))
     const win = (a: number, b: number, c: number, d: number) => Math.min(span(p, a, b), 1 - span(p, c, d))
 
@@ -53,7 +62,7 @@ export function startHome(root: HTMLElement, words: MotionWords): HomeMotion {
     set('--p', u.toFixed(4))
     set('--noon', span(u, 0.02, 0.2)); set('--gold', span(u, 0.55, 0.8)); set('--dusk', span(u, 0.86, 1))
     const arc = Math.PI * (0.16 + u * 0.78)
-    set('--sx', (W * (0.545 + u * 0.36) - H * 0.07).toFixed(1) + 'px')
+    set('--sx', Math.max(clear, W * (0.545 + u * 0.36) - H * 0.07).toFixed(1) + 'px')
     set('--sy', (H * (0.64 - Math.sin(arc) * 0.5)).toFixed(1) + 'px')
     const jo = span(p, 0.7, 0.755)
     set('--jo', jo)
@@ -158,11 +167,13 @@ function startPlayer(root: HTMLElement, words: MotionWords, signal: AbortSignal)
     timed.forEach(e => e.style.setProperty('--i', span(t, Number(e.dataset.in), Number(e.dataset.in) + 0.5).toFixed(3)))
     q('[data-tot]').style.setProperty('--i', (span(t, 5, 5.5) * (1 - sh)).toFixed(3))
     const BW = box.clientWidth, BH = box.clientHeight, WW = wk.offsetWidth, WH = wk.offsetHeight
-    let left = 0
+    let left = 0, cost = 0, full = 0
     blocks.forEach((b, i) => {
-      const [x, y, z, rx, ry, rz, at, hrs] = b.v
+      const [x, y, z, rx, ry, rz, at, hrs, price] = b.v
       const s = b.el.parentElement!, inn = span(t, 5.6 + i * 0.09, 6.7 + i * 0.09), k = span(t, at, at + 1.25), r = 1 - k
       if (k < 0.97) left += hrs
+      cost += price * span(t, at + 0.8, at + 1.3)
+      full += price
       const cx = s.offsetLeft + s.offsetWidth / 2 - WW / 2, cy = s.offsetTop + s.offsetHeight / 2 - WH / 2
       const far = 1 + (1 - inn) * 1.5, arc = Math.sin(k * Math.PI) * 110
       const X = ((x / 100) * BW * far - cx + Math.sin(t * 0.8 + i) * 9) * r, Y = ((y / 100) * BH * far - cy + Math.cos(t * 0.9 + i * 1.7) * 11) * r - arc * 0.35
@@ -170,6 +181,10 @@ function startPlayer(root: HTMLElement, words: MotionWords, signal: AbortSignal)
       b.el.style.transform = `translate3d(${X.toFixed(1)}px,${Y.toFixed(1)}px,${(z * r + arc).toFixed(1)}px) rotateX(${((rx + Math.sin(t * 0.7 + i) * 9) * r).toFixed(1)}deg) rotateY(${((ry + Math.sin(t * 0.6 + i * 2) * 13) * r).toFixed(1)}deg) rotateZ(${((rz + Math.cos(t * 0.6 + i) * 7) * r).toFixed(1)}deg)`
     })
     q('[data-left]').textContent = left % 1 ? `${Math.floor(left)} h 30` : `${left} h`
+    q('[data-money]').textContent = words.money.replace('{n}', String(Math.round(cost)))
+    const pill = q('[data-cost]')
+    pill.style.setProperty('--i', (span(t, 6.8, 7.4) * (1 - sh)).toFixed(3))
+    pill.classList.toggle('done', cost >= full)
     const gap = q('[data-gap]')
     gap.style.setProperty('--gp', (span(t, 12.9, 13.3) * (1 - span(t, 14.9, 15.3))).toFixed(3))
     gap.style.setProperty('--gs', Math.max(0, Math.sin((t - 13.3) * 5)).toFixed(3))

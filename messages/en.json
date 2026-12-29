@@ -832,10 +832,10 @@
       "s1t": "Set the dates and your day",
       "s1": "Pick the holiday, add each child, and say when you need cover. Bank holidays fill in for you.",
       "s2t": "Drop in what's booked",
-      "s2": "Camp 9 till 3, Grandma after. Whatever's left shows up as a gap.",
+      "s2": "Camp 9 till 3, Grandma after. Whatever's left shows up as a gap, and the cost adds up as you go.",
       "s3t": "Share one link",
       "s3": "Your partner, the grandparents, your ex. You decide who can edit it.",
-      "describe": "Animation: a week is set up from Monday to Friday, eight till six. Camp, Grandma, swimming and Dad off work drop into it, Aunty Jo fills the last gap, and the plan is shared with one link.",
+      "describe": "Animation: a week is set up from Monday to Friday, eight till six. Camp, Grandma, swimming and Dad off work drop into it, and a running total adds up what they cost for both children. Aunty Jo fills the last gap, the week comes to £388, and the plan is shared with one link.",
       "bigLabel": "Play how it works, 24 seconds, no sound",
       "big": "Watch how it works",
       "small": "24 seconds, no sound",
@@ -861,7 +861,14 @@
       "d3": "Thu",
       "d4": "Fri",
       "pause": "Pause",
-      "seekText": "{n} of 24 seconds"
+      "seekText": "{n} of 24 seconds",
+      "p_camp": "£80",
+      "p_swim": "£16",
+      "p_club": "£36",
+      "money0": "£0",
+      "money": "£{n}",
+      "soFar": "for both this week",
+      "sum": "All covered, £388 for the week"
     }
   },
   "footer": {
